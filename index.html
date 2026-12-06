@@ -264,11 +264,18 @@
   .tabs.more-l { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 28px, #000 100%); mask-image: linear-gradient(90deg, transparent 0, #000 28px, #000 100%); }
   .tabs.more-l.more-r { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%); }
   .tabs::-webkit-scrollbar { display: none; }
+  /* 남는 폭은 모든 탭이 똑같이 나눠 가져 오른쪽이 비지 않고 끝까지 꽉 찬다.
+     글자가 잘리지 않게 최소 폭은 내용 폭으로 잡고, 그보다 좁아지면 가로 스크롤로 넘긴다. */
   .tab {
-    position: relative; flex: 0 0 auto; min-width: 0;
+    position: relative; flex: 1 1 auto; min-width: max-content;
     display: flex; flex-direction: column; align-items: center; gap: 2px;
-    padding: 8px 10px 9px; color: #7b808a;
+    padding: 8px 6px 9px; color: #7b808a;
   }
+  /* 8·9탭(34·45·54평)은 360px 폰 폭에서도 한 줄에 다 들어가도록 간격을 줄인다 */
+  .tabs[data-n="8"] .tab { padding-left: 3px; padding-right: 3px; }
+  .tabs[data-n="9"] .tab { padding-left: 3px; padding-right: 3px; }
+  .tabs[data-n="9"] .tab span { font-size: 11px; }
+  .tabs[data-n="9"] .tab i { letter-spacing: 0.1em; }
   .tab i {
     font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
     font-style: normal; font-size: 8px; font-weight: 500; letter-spacing: 0.2em;
@@ -3914,7 +3921,7 @@
   var CONCEPTS = [
     {
       id: 'japandi',
-      n: '젠 스타일',
+      n: '젠 디자인',
       d: '아이보리 회벽 벽지 · 브리즈 오크 마루 · 우물 간접조명 · 허니 오크 도어',
       img: 'images/concept-japandi-living.webp',
       set: {
@@ -3922,12 +3929,13 @@
         brand: 'eo500', door: 'cream', counter: 'acrylic', kwall: 'panel',
         film: 'doors', filmSpec: 'PW974',
         midDoor: 'slim', shoeCab: 'pet', entryTile: 'porcelain', fireDoor: 'film',
-        bathTile: '612542', bathFix: 'standard', bathJoint: 'poly'
+        bathTile: '612542', bathFix: 'standard', bathJoint: 'poly',
+        demol: 'full', carp: 'cove'
       }
     },
     {
       id: 'white',
-      n: '화이트 스타일',
+      n: '화이트 디자인',
       d: '퓨어화이트 실크벽지 · 이모션 블랑 마루 · 화이트 상판과 슬림 중문',
       img: 'images/concept-warm-living.webp',
       set: {
@@ -3935,19 +3943,22 @@
         brand: 'ml100', door: 'cream', counter: 'acrylic', kwall: 'porcelain',
         film: 'doors', filmSpec: 'S208',
         midDoor: 'slim', shoeCab: 'pet', entryTile: 'porcelain', fireDoor: 'film',
-        bathTile: '612541', bathFix: 'standard', bathJoint: 'cera'
+        bathTile: '612541', bathFix: 'standard', bathJoint: 'cera',
+        demol: 'full', carp: 'cove'
       }
     },
     {
       id: 'value',
-      n: '모던 스타일',
-      d: '화이트 합지 벽 · 모로칸 크림 타일마루 · 평탄 다운라이트의 담백한 선',
-      img: 'images/living-white-marble-paper.png',
+      n: '실속형 디자인',
+      d: '거품 뺀 실속 올수리 — 마티스 벽지 · 모로칸 타일마루 · 평탄 다운라이트',
+      img: 'images/concept-modern-living.webp',
       set: {
         wall: '2020-1', floor: 'MOROCCAN', art: 'paper', light: 'flat',
         brand: 'ml100', door: 'cream', counter: 'acrylic', kwall: 'porcelain',
-        film: 'doors', filmSpec: 'S208',
-        bathTile: '612541', bathFix: 'standard', bathJoint: 'poly'
+        film: 'none', filmSpec: 'S245',
+        midDoor: 'slim', shoeCab: 'keep', entryTile: 'porcelain', fireDoor: 'none',
+        bathTile: '66541', bathFix: 'standard', bathJoint: 'poly', bathRoom: '1',
+        doorHandle: 'keep', switchPlate: 'keep', demol: 'full', carp: 'base'
       }
     }
   ];
@@ -3969,7 +3980,7 @@
       lw: '2020-1', lf: 'JG2012'
     },
     value: {
-      living: 'images/concept-value-living.webp',
+      living: 'images/concept-modern-living.webp',
       lw: '2020-1', lf: 'MOROCCAN'
     }
   };
@@ -6049,6 +6060,14 @@
       tabs[i].setAttribute('aria-selected', String(tk === state.view && (tk !== 'room3' || r3on)));
     }
 
+    // 보이는 탭 개수(7·8·9)를 탭 바에 알려 간격·글자 크기를 그 개수에 맞춘다
+    var tabBox = document.querySelector('.tabs');
+    if (tabBox) {
+      var nTab = 0;
+      for (var j = 0; j < tabs.length; j++) if (!tabs[j].hidden) nTab++;
+      tabBox.setAttribute('data-n', String(nTab));
+    }
+
     // 방2 탭 이름 — 드레스룸을 골라도 상단 탭은 항상 '방2'로 고정 (용도는 탭 안 옵션에서 확인)
     var t2sp = document.querySelector('.tab[data-tab="room2"] span');
     if (t2sp && t2sp.textContent !== '방2') t2sp.textContent = '방2';
@@ -7393,7 +7412,7 @@
     struct: { n: '구조변경 · 발코니 확장', d: '거실 확장 · 설비 이동', up: 0.12 },
     import: { n: '수입 타일 · 원목마루', d: '이탈리아·스페인 포세린 · 원목', up: 0.07 }
   };
-  var HEEL_MOOD = { zen: '젠 스타일', white: '화이트 미니멀', dark: '다크 럭셔리' };
+  var HEEL_MOOD = { zen: '젠 디자인', white: '화이트 미니멀', dark: '다크 럭셔리' };
   var heelSel = { scale: 'p60', items: { struct: true, pantry: true }, mood: 'zen' };
 
   function heelTotals() {
@@ -7519,8 +7538,9 @@
     });
     setStateMap(map);
     syncIntroType();
-    setView('living');
-    preloadSpace('living');
+    // 첫 화면 컨셉 카드로 들어오면 늘 현관·중문부터 시작한다 (거실 아님)
+    setView('entry');
+    preloadSpace('entry');
     document.dispatchEvent(new CustomEvent('miri-enter', { detail: { concept: id } }));
   }
 
