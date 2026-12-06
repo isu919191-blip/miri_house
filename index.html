@@ -2269,9 +2269,11 @@
       note: '파노라마 창 · 통합 LDK 대형 거실 · 아일랜드 대형 주방',
       living:  { light: 'living-50p-oak', dark: 'living-50p-walnut' }
     },
+    // 50평대 타워형 — 판상형 컷을 그대로 쓰면 구조를 바꿔도 같은 사진이라
+    // 좌우를 뒤집은 전용 컷(living-50t-*)을 따로 둔다
     'p50-tower': {
-      note: '파노라마 창 · 통합 LDK 대형 거실 · 아일랜드 대형 주방',
-      living:  { light: 'living-50p-oak', dark: 'living-50p-walnut' }
+      note: '코너 파노라마 창 · 통합 LDK 대형 거실 · 아일랜드 대형 주방',
+      living:  { light: 'living-50t-oak', dark: 'living-50t-walnut' }
     }
   };
   var LEGACY_NOTE = '벽지 6톤 × 바닥 × 아트월·도어 컷';
@@ -3829,16 +3831,15 @@
   };
 
   function conceptCut(sp) {
-    // 컨셉 컷은 거실만 쓴다(30평대 판상형 기준). 주방은 실제 선택한 상하부장·상판·문·벽을
-    // 캔버스 마스크로 칠해 보여 주므로 컨셉 컷을 끼우지 않는다.
+    // 컨셉 컷은 '컨셉 카드로 들어온 그 컨셉'에만 쓴다.
+    // (예전에는 벽지·마루 조합만 맞으면 자동으로 컨셉 컷으로 갈아 끼워,
+    //  같은 84㎡ 인데 가구·창호가 다른 방이 뜨고 자재 변경도 반영되지 않았다)
     if (sp !== 'living') return null;
     if (layoutKey() !== 'p30-pan') return null;
-    for (var id in CONCEPT_CUT) {
-      var c = CONCEPT_CUT[id];
-      if (state.wall !== c.lw || state.floor !== c.lf) continue;
-      return c.living;
-    }
-    return null;
+    var c = CONCEPT_CUT[state.acc];
+    if (!c) return null;
+    if (state.wall !== c.lw || state.floor !== c.lf) return null;
+    return c.living;
   }
 
   /* ═══════════ 2. 상태 ═══════════ */
@@ -4168,8 +4169,10 @@
     o.s = '방문·문틀 ' + n + '틀 (무광 필름)';
     var info = INFO['film:doors'];
     if (info) info.s = '방문·문틀 ' + n + '틀 (30평 기준 단가) · 무광 필름';
-    var tile = document.querySelector('[data-set="film"][data-val="doors"] .nm');
-    if (tile && tile.textContent !== o.n) tile.textContent = o.n;
+    var tiles = document.querySelectorAll('[data-set="film"][data-val="doors"] .nm');
+    for (var i = 0; i < tiles.length; i++) {
+      if (tiles[i].textContent !== o.n) tiles[i].textContent = o.n;
+    }
   }
 
   function calc() {
@@ -4443,12 +4446,14 @@
   }
 
   // 간판·주방·욕실·거실 모든 시안의 파일 경로를 한 곳에서 만든다 (뷰어·카드 공용)
+  // 30평대 판상형은 벽지 톤(화이트/그레이) × 바닥 × 아트월 컷을 그대로 쓰고,
+  // 나머지 톤은 컷을 바꾸지 않는다 — 벽 색은 surfCv가 그 위에 칠한다.
+  // (예전에는 톤 전용 컷(living-wall-*)으로 사진을 통째로 갈아, 벽지를 고르면
+  //  고른 마루·아트월이 사진에서 사라지고 오크 바닥으로 되돌아갔다)
   function livingImgPath(sp) {
     sp = sp || state.space;
     var a = state.art === 'paper' ? 'paper' : 'panel';
     var tone = wallToneFor(sp);
-    var toneImg = WALL_TONE_IMG[tone];
-    if (toneImg) return 'images/' + toneImg + '.webp';
     return 'images/living-' + ((tone === 'gray' || tone === 'deepgray') ? 'gray' : 'white') + '-' + floorToneFor(sp) + '-' + a + '.png';
   }
 
@@ -4471,75 +4476,222 @@
      kind:'door'  = 실제 문·붙박이장·문틀 (돋보기에 이 자리를 크게 보여 준다)
      kind:'frame' = 사진에 문이 없어 창호 프레임에 시공한 컷 */
   var DOOR_FILM = {
-    /* 30평대 판상형 기본 컷 16장(벽지 6톤 × 바닥 × 아트월, living-white/gray/wall-*) —
-       복도 끝 방문 + 문틀. 컷마다 문 자리가 같아 한 벌로 쓴다. */
-    living30: { kind: 'door', regions: [
-      { q: [[0.4370, 0.3220], [0.5085, 0.3220], [0.5085, 0.5660], [0.4370, 0.5660]], a: 0.34 },
-      { q: [[0.4435, 0.3695], [0.5055, 0.3695], [0.5055, 0.5585], [0.4435, 0.5585]], a: 0.88 },
-      { q: [[0.4558, 0.3706], [0.4964, 0.3706], [0.4964, 0.5514], [0.4558, 0.5514]], a: 1.00 }
-    ] },
-    /* 20평대 타워형 — 왼쪽 열린 방문 + 문틀 */
-    living20t: { kind: 'door', regions: [
-      { q: [[0.0640, 0.0620], [0.1660, 0.0620], [0.1660, 0.1180], [0.0640, 0.1180]], a: 0.86 },
-      { q: [[0.0640, 0.0620], [0.1070, 0.1120], [0.1040, 0.7830], [0.0610, 0.7550]], a: 0.86 },
-      { q: [[0.1060, 0.1120], [0.1520, 0.1120], [0.1490, 0.7780], [0.1030, 0.7780]], a: 1.00 },
-      { q: [[0.1510, 0.1120], [0.1650, 0.1120], [0.1630, 0.7920], [0.1480, 0.7780]], a: 0.86 }
-    ] },
+    /* 30평대 판상형 기본 컷 12장(벽지 화이트/그레이 × 바닥 × 아트월, living-white/gray-*) —
+       복도 끝 방문 + 문틀. 컷마다 문 자리가 같아 한 벌로 쓴다.
+       frame = 창호·샷시(창호 실내면·문선), mold = 몰딩·걸레받이.
+       시공 범위(방문·문틀 / 창호·샷시 / 전체)에 따라 이 셋을 골라 칠한다. */
+    living30: { kind: 'door',
+      regions: [
+        { q: [[0.4370, 0.3220], [0.5085, 0.3220], [0.5085, 0.5660], [0.4370, 0.5660]], a: 0.34 },
+        { q: [[0.4435, 0.3695], [0.5055, 0.3695], [0.5055, 0.5585], [0.4435, 0.5585]], a: 0.88 },
+        { q: [[0.4558, 0.3706], [0.4964, 0.3706], [0.4964, 0.5514], [0.4558, 0.5514]], a: 1.00 }
+      ],
+      frame: [
+        { q: [[0.6000, 0.1930], [0.6130, 0.1930], [0.6130, 0.8120], [0.6000, 0.8120]], a: 0.95 },
+        { q: [[0.6630, 0.1960], [0.6760, 0.1960], [0.6760, 0.8160], [0.6630, 0.8160]], a: 0.95 },
+        { q: [[0.6000, 0.1920], [0.6760, 0.1920], [0.6760, 0.2100], [0.6000, 0.2100]], a: 0.95 },
+        { q: [[0.8800, 0.0400], [0.8930, 0.0400], [0.8930, 0.8480], [0.8800, 0.8480]], a: 0.95 },
+        { q: [[0.8800, 0.0320], [1.0000, 0.0260], [1.0000, 0.0480], [0.8800, 0.0540]], a: 0.95 },
+        { q: [[0.8800, 0.8360], [1.0000, 0.8300], [1.0000, 0.8520], [0.8800, 0.8580]], a: 0.95 }
+      ],
+      mold: [
+        { q: [[0.0000, 0.8340], [0.0760, 0.8360], [0.0760, 0.8620], [0.0000, 0.8600]], a: 0.85 },
+        { q: [[0.3000, 0.5880], [0.4370, 0.5900], [0.4370, 0.6120], [0.3000, 0.6100]], a: 0.85 },
+        { q: [[0.5080, 0.6240], [0.6550, 0.6280], [0.6550, 0.6500], [0.5080, 0.6460]], a: 0.85 },
+        { q: [[0.6550, 0.6620], [0.8840, 0.6660], [0.8840, 0.6880], [0.6550, 0.6840]], a: 0.85 },
+        { q: [[0.0000, 0.0920], [0.2220, 0.0860], [0.2220, 0.1040], [0.0000, 0.1100]], a: 0.80 }
+      ]
+    },
+    /* 30평대 타워형 — 사진에 방문이 없어 창호 프레임·문선에만 시공한다 */
+    living30t: { kind: 'frame', regions: [],
+      frame: [
+        { q: [[0.0600, 0.1560], [1.0000, 0.1400], [1.0000, 0.1640], [0.0600, 0.1800]], a: 0.95 },
+        { q: [[0.1550, 0.1700], [0.1680, 0.1690], [0.1680, 0.5960], [0.1550, 0.5960]], a: 0.95 },
+        { q: [[0.2960, 0.1580], [0.3090, 0.1570], [0.3090, 0.5900], [0.2960, 0.5900]], a: 0.95 },
+        { q: [[0.5980, 0.1500], [0.6110, 0.1490], [0.6110, 0.5860], [0.5980, 0.5860]], a: 0.95 },
+        { q: [[0.8940, 0.1440], [0.9070, 0.1430], [0.9070, 0.5820], [0.8940, 0.5820]], a: 0.95 },
+        { q: [[0.0600, 0.5760], [1.0000, 0.5600], [1.0000, 0.5820], [0.0600, 0.5980]], a: 0.95 }
+      ],
+      mold: [
+        { q: [[0.0000, 0.6160], [0.1500, 0.6180], [0.1500, 0.6400], [0.0000, 0.6380]], a: 0.85 },
+        { q: [[0.0000, 0.0200], [0.1460, 0.0140], [0.1460, 0.0300], [0.0000, 0.0360]], a: 0.80 }
+      ]
+    },
     /* 20평대 판상형 — 왼쪽으로 트인 방 입구의 문선(문짝 없이 트인 구조) */
-    living20p: { kind: 'frame', regions: [
-      { q: [[0.0130, 0.0200], [0.0310, 0.0200], [0.0310, 0.8000], [0.0130, 0.8000]], a: 0.92 },
-      { q: [[0.0740, 0.1000], [0.0910, 0.1000], [0.0910, 0.7000], [0.0740, 0.7000]], a: 0.92 },
-      { q: [[0.0130, 0.0180], [0.0920, 0.0180], [0.0920, 0.0620], [0.0130, 0.0620]], a: 0.84 }
-    ] },
+    living20p: { kind: 'door',
+      regions: [
+        { q: [[0.0195, 0.0000], [0.0320, 0.0000], [0.0320, 0.7880], [0.0195, 0.7780]], a: 0.92 },
+        { q: [[0.0700, 0.0000], [0.0950, 0.0000], [0.0950, 0.7900], [0.0700, 0.7960]], a: 0.92 },
+        { q: [[0.0320, 0.7600], [0.0700, 0.7600], [0.0700, 0.8000], [0.0320, 0.8000]], a: 0.88 }
+      ],
+      frame: [
+        { q: [[0.3300, 0.1960], [0.6650, 0.1920], [0.6650, 0.2140], [0.3300, 0.2180]], a: 0.95 },
+        { q: [[0.4380, 0.2020], [0.4500, 0.2020], [0.4500, 0.5600], [0.4380, 0.5600]], a: 0.95 },
+        { q: [[0.5980, 0.2000], [0.6100, 0.2000], [0.6100, 0.5580], [0.5980, 0.5580]], a: 0.95 },
+        { q: [[0.3300, 0.5480], [0.6650, 0.5440], [0.6650, 0.5660], [0.3300, 0.5700]], a: 0.95 }
+      ],
+      mold: [
+        { q: [[0.2000, 0.7860], [0.3300, 0.7900], [0.3300, 0.8120], [0.2000, 0.8080]], a: 0.85 },
+        { q: [[0.6650, 0.7840], [0.9320, 0.7880], [0.9320, 0.8100], [0.6650, 0.8060]], a: 0.85 },
+        { q: [[0.1120, 0.1960], [0.3300, 0.1900], [0.3300, 0.2080], [0.1120, 0.2140]], a: 0.80 }
+      ]
+    },
     /* 10평대 판상형 — 왼쪽 벽면을 채운 붙박이장 문짝 */
-    living10pOak: { kind: 'door', regions: [
-      { q: [[0.0000, 0.0000], [0.2040, 0.0000], [0.2040, 0.8620], [0.0000, 0.9280]], a: 0.96 }
-    ] },
-    /* 10평대 판상형(월넛) — 오른쪽 붙박이 수납장 문짝 */
-    living10pWalnut: { kind: 'door', regions: [
-      { q: [[0.7560, 0.0000], [0.9560, 0.0000], [0.9560, 0.7200], [0.7560, 0.7200]], a: 0.92 }
-    ] },
+    living10p: { kind: 'door',
+      regions: [
+        { q: [[0.0000, 0.0000], [0.2040, 0.0000], [0.2040, 0.8420], [0.0000, 0.9240]], a: 0.94 }
+      ],
+      frame: [
+        { q: [[0.3960, 0.1860], [0.6360, 0.1820], [0.6360, 0.2020], [0.3960, 0.2060]], a: 0.95 },
+        { q: [[0.3960, 0.6200], [0.6360, 0.6160], [0.6360, 0.6380], [0.3960, 0.6420]], a: 0.95 },
+        { q: [[0.3940, 0.1900], [0.4060, 0.1900], [0.4060, 0.6340], [0.3940, 0.6340]], a: 0.95 },
+        { q: [[0.6260, 0.1880], [0.6380, 0.1880], [0.6380, 0.6300], [0.6260, 0.6300]], a: 0.95 }
+      ],
+      mold: [
+        { q: [[0.2240, 0.6120], [0.6720, 0.6160], [0.6720, 0.6380], [0.2240, 0.6340]], a: 0.85 },
+        { q: [[0.6720, 0.6100], [1.0000, 0.6140], [1.0000, 0.6360], [0.6720, 0.6320]], a: 0.85 }
+      ]
+    },
     /* 10평대 타워형 — 왼쪽으로 열린 방문 */
-    living10tOak: { kind: 'door', regions: [
-      { q: [[0.0300, 0.0000], [0.1480, 0.0000], [0.1480, 0.7950], [0.0480, 0.8300]], a: 0.95 }
-    ] },
-    /* 10평대 타워형(월넛) — 왼쪽 끝 현관문 */
-    living10tWalnut: { kind: 'door', regions: [
-      { q: [[0.0000, 0.0000], [0.0450, 0.0000], [0.0450, 0.9400], [0.0000, 0.9500]], a: 0.95 }
-    ] },
-    /* 30평대 타워형 3컷 — 사진에 방문이 없어 창호 프레임에 시공 */
-    living30tOak: { kind: 'frame', regions: [
-      { q: [[0.1640, 0.1880], [0.7500, 0.1880], [0.7500, 0.2080], [0.1640, 0.2080]], a: 0.95 },
-      { q: [[0.1640, 0.1900], [0.1780, 0.1900], [0.1780, 0.6220], [0.1640, 0.6220]], a: 0.95 },
-      { q: [[0.4700, 0.1900], [0.4820, 0.1900], [0.4820, 0.6220], [0.4700, 0.6220]], a: 0.95 },
-      { q: [[0.7350, 0.1900], [0.7470, 0.1900], [0.7470, 0.6220], [0.7350, 0.6220]], a: 0.95 },
-      { q: [[0.1780, 0.4700], [0.4300, 0.4700], [0.4300, 0.4830], [0.1780, 0.4830]], a: 0.95 }
-    ] },
-    living30tWalnut: { kind: 'frame', regions: [
-      { q: [[0.2000, 0.2240], [0.7200, 0.2240], [0.7200, 0.2460], [0.2000, 0.2460]], a: 0.95 },
-      { q: [[0.2720, 0.2300], [0.2830, 0.2300], [0.2830, 0.7000], [0.2720, 0.7000]], a: 0.95 },
-      { q: [[0.3820, 0.2300], [0.3930, 0.2300], [0.3930, 0.7000], [0.3820, 0.7000]], a: 0.95 },
-      { q: [[0.6620, 0.2300], [0.6730, 0.2300], [0.6730, 0.7000], [0.6620, 0.7000]], a: 0.95 }
-    ] },
-    living30tGray: { kind: 'frame', regions: [
-      { q: [[0.2430, 0.0150], [0.2560, 0.0150], [0.2560, 0.6250], [0.2430, 0.6250]], a: 0.95 },
-      { q: [[0.6530, 0.0150], [0.6680, 0.0150], [0.6680, 0.6250], [0.6530, 0.6250]], a: 0.95 }
-    ] },
-    /* 40평대 — 왼쪽 다이닝 창호 프레임 */
-    living40p: { kind: 'frame', regions: [
-      { q: [[0.0480, 0.2700], [0.1360, 0.2680], [0.1360, 0.2860], [0.0480, 0.2880]], a: 0.95 },
-      { q: [[0.0825, 0.2720], [0.0905, 0.2720], [0.0905, 0.6180], [0.0825, 0.6180]], a: 0.95 },
-      { q: [[0.0480, 0.4420], [0.1360, 0.4400], [0.1360, 0.4530], [0.0480, 0.4550]], a: 0.95 },
-      { q: [[0.0480, 0.6120], [0.1360, 0.6100], [0.1360, 0.6240], [0.0480, 0.6260]], a: 0.95 }
-    ] },
-    /* 40평대 타워형 — 거실 창호 상부 프레임 + 기둥 */
-    living40t: { kind: 'frame', regions: [
-      { q: [[0.3200, 0.1680], [0.9450, 0.1000], [0.9450, 0.1130], [0.3200, 0.1810]], a: 0.95 },
-      { q: [[0.3200, 0.1700], [0.3320, 0.1690], [0.3320, 0.6200], [0.3200, 0.6200]], a: 0.95 },
-      { q: [[0.4720, 0.2200], [0.4840, 0.2190], [0.4840, 0.6200], [0.4720, 0.6200]], a: 0.95 },
-      { q: [[0.6520, 0.1900], [0.6640, 0.1890], [0.6640, 0.6200], [0.6520, 0.6200]], a: 0.95 },
-      { q: [[0.8550, 0.1400], [0.8670, 0.1390], [0.8670, 0.6200], [0.8550, 0.6200]], a: 0.95 }
-    ] },
+    living10t: { kind: 'door',
+      regions: [
+        { q: [[0.0120, 0.0060], [0.0720, 0.0000], [0.0760, 0.7880], [0.0140, 0.7980]], a: 0.94 },
+        { q: [[0.0740, 0.0040], [0.1000, 0.0020], [0.1020, 0.7900], [0.0780, 0.7920]], a: 0.80 }
+      ],
+      frame: [
+        { q: [[0.3780, 0.0580], [0.6620, 0.0500], [0.6620, 0.0720], [0.3780, 0.0800]], a: 0.95 },
+        { q: [[0.3780, 0.5400], [0.6620, 0.5320], [0.6620, 0.5540], [0.3780, 0.5620]], a: 0.95 },
+        { q: [[0.5020, 0.0560], [0.5140, 0.0550], [0.5140, 0.5480], [0.5020, 0.5480]], a: 0.95 }
+      ],
+      mold: [
+        { q: [[0.1460, 0.5920], [0.5000, 0.5980], [0.5000, 0.6200], [0.1460, 0.6140]], a: 0.85 },
+        { q: [[0.6600, 0.6000], [1.0000, 0.6060], [1.0000, 0.6280], [0.6600, 0.6220]], a: 0.85 }
+      ]
+    },
+    /* 20평대 타워형 — 왼쪽 열린 방문 + 문틀 */
+    living20t: { kind: 'door',
+      regions: [
+        { q: [[0.0100, 0.0080], [0.0620, 0.0000], [0.0660, 0.7520], [0.0120, 0.7600]], a: 0.95 },
+        { q: [[0.0640, 0.0060], [0.0830, 0.0040], [0.0860, 0.7620], [0.0680, 0.7560]], a: 0.80 }
+      ],
+      frame: [
+        { q: [[0.4520, 0.1720], [0.7200, 0.1660], [0.7200, 0.1880], [0.4520, 0.1940]], a: 0.95 },
+        { q: [[0.4520, 0.5820], [0.7200, 0.5760], [0.7200, 0.5980], [0.4520, 0.6040]], a: 0.95 },
+        { q: [[0.5840, 0.1760], [0.5960, 0.1760], [0.5960, 0.5900], [0.5840, 0.5900]], a: 0.95 },
+        { q: [[0.7080, 0.1740], [0.7200, 0.1740], [0.7200, 0.5880], [0.7080, 0.5880]], a: 0.95 }
+      ],
+      mold: [
+        { q: [[0.0950, 0.6100], [0.4520, 0.6060], [0.4520, 0.6280], [0.0950, 0.6320]], a: 0.85 },
+        { q: [[0.7200, 0.6040], [0.9180, 0.6080], [0.9180, 0.6300], [0.7200, 0.6260]], a: 0.85 }
+      ]
+    },
+    /* 40평대 — 사진에 방문이 없어 창호 프레임·문선에 시공한다 */
+    living40p: { kind: 'frame', regions: [],
+      frame: [
+        { q: [[0.0450, 0.2660], [0.1420, 0.2620], [0.1420, 0.2840], [0.0450, 0.2880]], a: 0.95 },
+        { q: [[0.0450, 0.6160], [0.1420, 0.6120], [0.1420, 0.6340], [0.0450, 0.6380]], a: 0.95 },
+        { q: [[0.3840, 0.2920], [0.8800, 0.2860], [0.8800, 0.3080], [0.3840, 0.3140]], a: 0.95 },
+        { q: [[0.3840, 0.6060], [0.8800, 0.6000], [0.8800, 0.6220], [0.3840, 0.6280]], a: 0.95 },
+        { q: [[0.4700, 0.3000], [0.4820, 0.2990], [0.4820, 0.6180], [0.4700, 0.6180]], a: 0.95 },
+        { q: [[0.6600, 0.2960], [0.6720, 0.2950], [0.6720, 0.6140], [0.6600, 0.6140]], a: 0.95 }
+      ],
+      mold: [
+        { q: [[0.0000, 0.8560], [0.8760, 0.8620], [0.8760, 0.8840], [0.0000, 0.8780]], a: 0.85 },
+        { q: [[0.1760, 0.6200], [0.3860, 0.6240], [0.3860, 0.6460], [0.1760, 0.6420]], a: 0.85 },
+        { q: [[0.8760, 0.6360], [1.0000, 0.6400], [1.0000, 0.6620], [0.8760, 0.6580]], a: 0.85 }
+      ]
+    },
+    living40t: { kind: 'frame', regions: [],
+      frame: [
+        { q: [[0.3480, 0.2440], [1.0000, 0.2120], [1.0000, 0.2340], [0.3480, 0.2660]], a: 0.95 },
+        { q: [[0.3480, 0.5900], [1.0000, 0.5580], [1.0000, 0.5800], [0.3480, 0.6120]], a: 0.95 },
+        { q: [[0.5300, 0.2300], [0.5420, 0.2290], [0.5420, 0.5880], [0.5300, 0.5880]], a: 0.95 },
+        { q: [[0.7550, 0.2220], [0.7670, 0.2210], [0.7670, 0.5740], [0.7550, 0.5740]], a: 0.95 }
+      ],
+      mold: [
+        { q: [[0.0000, 0.8580], [0.9000, 0.8640], [0.9000, 0.8860], [0.0000, 0.8800]], a: 0.85 },
+        { q: [[0.1520, 0.5860], [0.3480, 0.5900], [0.3480, 0.6120], [0.1520, 0.6080]], a: 0.85 }
+      ]
+    },
+    /* 50평대 판상형 — 다이닝과 거실을 가르는 키큰 수납장(숨은문) 문짝 */
+    living50p: { kind: 'door',
+      regions: [
+        { q: [[0.2180, 0.3260], [0.2810, 0.3200], [0.2810, 0.6180], [0.2180, 0.6120]], a: 0.95 },
+        { q: [[0.1840, 0.3300], [0.2190, 0.3260], [0.2190, 0.6120], [0.1840, 0.5920]], a: 0.55 }
+      ],
+      frame: [
+        { q: [[0.4100, 0.2820], [1.0000, 0.2420], [1.0000, 0.2640], [0.4100, 0.3040]], a: 0.95 },
+        { q: [[0.5450, 0.2760], [0.5570, 0.2750], [0.5570, 0.6000], [0.5450, 0.6000]], a: 0.95 },
+        { q: [[0.6300, 0.2700], [0.6420, 0.2690], [0.6420, 0.5960], [0.6300, 0.5960]], a: 0.95 },
+        { q: [[0.7180, 0.2640], [0.7300, 0.2630], [0.7300, 0.5920], [0.7180, 0.5920]], a: 0.95 },
+        { q: [[0.7920, 0.2600], [0.8040, 0.2590], [0.8040, 0.5900], [0.7920, 0.5900]], a: 0.95 }
+      ],
+      mold: [
+        { q: [[0.2820, 0.6020], [0.4100, 0.6040], [0.4100, 0.6260], [0.2820, 0.6240]], a: 0.85 },
+        { q: [[0.0000, 0.6960], [0.1800, 0.7000], [0.1800, 0.7220], [0.0000, 0.7180]], a: 0.85 },
+        { q: [[0.0000, 0.2760], [0.2820, 0.2800], [0.2820, 0.2980], [0.0000, 0.2940]], a: 0.80 }
+      ]
+    },
+    /* 50평대 타워형 — 50p 컷을 좌우 반전한 구도라 좌표도 뒤집는다 */
+    living50t: { kind: 'door',
+      regions: [
+        { q: [[0.7190, 0.3260], [0.7820, 0.3200], [0.7820, 0.6180], [0.7190, 0.6120]], a: 0.95 },
+        { q: [[0.7810, 0.3300], [0.8160, 0.3260], [0.8160, 0.6120], [0.7810, 0.5920]], a: 0.55 }
+      ],
+      frame: [
+        { q: [[0.0000, 0.2820], [0.5900, 0.2420], [0.5900, 0.2640], [0.0000, 0.3040]], a: 0.95 },
+        { q: [[0.4430, 0.2760], [0.4550, 0.2750], [0.4550, 0.6000], [0.4430, 0.6000]], a: 0.95 },
+        { q: [[0.3580, 0.2700], [0.3700, 0.2690], [0.3700, 0.5960], [0.3580, 0.5960]], a: 0.95 },
+        { q: [[0.2700, 0.2640], [0.2820, 0.2630], [0.2820, 0.5920], [0.2700, 0.5920]], a: 0.95 },
+        { q: [[0.1960, 0.2600], [0.2080, 0.2590], [0.2080, 0.5900], [0.1960, 0.5900]], a: 0.95 }
+      ],
+      mold: [
+        { q: [[0.5900, 0.6020], [0.7180, 0.6040], [0.7180, 0.6260], [0.5900, 0.6240]], a: 0.85 },
+        { q: [[0.8200, 0.6960], [1.0000, 0.7000], [1.0000, 0.7220], [0.8200, 0.7180]], a: 0.85 },
+        { q: [[0.7180, 0.2760], [1.0000, 0.2800], [1.0000, 0.2980], [0.7180, 0.2940]], a: 0.80 }
+      ]
+    },
+    /* 안방 — 왼쪽에서 열린 방문(문짝이 세로로 길게 잡힌 컷) + 문선 */
+    master: { kind: 'door',
+      regions: [
+        { q: [[0.0000, 0.0000], [0.0600, 0.0000], [0.0600, 0.9960], [0.0000, 1.0000]], a: 0.96 }
+      ],
+      frame: [
+        { q: [[0.0600, 0.0000], [0.0680, 0.0000], [0.0680, 1.0000], [0.0600, 1.0000]], a: 0.90 }
+      ],
+      mold: [
+        { q: [[0.5600, 0.8800], [1.0000, 0.9600], [1.0000, 0.9800], [0.5600, 0.9000]], a: 0.80 }
+      ]
+    },
+    /* 방1 — 왼쪽 붙박이장 문짝(4짝). 아래 바닥·걸레받이는 덮지 않는다 */
+    room1: { kind: 'door',
+      regions: [
+        { q: [[0.0000, 0.0000], [0.5750, 0.0000], [0.5750, 0.7300], [0.0000, 0.9880]], a: 0.94 }
+      ],
+      frame: [
+        { q: [[0.6000, 0.0480], [0.9300, 0.0400], [0.9300, 0.0620], [0.6000, 0.0700]], a: 0.95 },
+        { q: [[0.6000, 0.5600], [0.9300, 0.5520], [0.9300, 0.5740], [0.6000, 0.5820]], a: 0.95 },
+        { q: [[0.5960, 0.0520], [0.6080, 0.0520], [0.6080, 0.5720], [0.5960, 0.5720]], a: 0.95 }
+      ],
+      mold: [
+        { q: [[0.3000, 0.7300], [0.6000, 0.7340], [0.6000, 0.7560], [0.3000, 0.7520]], a: 0.85 }
+      ]
+    },
+    /* 방2 — 창호 실내면 프레임(유리면은 비운다) */
+    room2: { kind: 'frame', regions: [],
+      frame: [
+        { q: [[0.5740, 0.1180], [0.8840, 0.1020], [0.8840, 0.1320], [0.5740, 0.1480]], a: 0.95,
+          h: [[[0.5870, 0.1400], [0.7120, 0.1320], [0.7120, 0.5520], [0.5870, 0.5600]],
+              [[0.7200, 0.1300], [0.8720, 0.1200], [0.8720, 0.5480], [0.7200, 0.5560]]] },
+        { q: [[0.5740, 0.5600], [0.8840, 0.5440], [0.8840, 0.5840], [0.5740, 0.6000]], a: 0.95 },
+        { q: [[0.5740, 0.1200], [0.5860, 0.1200], [0.5860, 0.5960], [0.5740, 0.5960]], a: 0.95 },
+        { q: [[0.8820, 0.1040], [0.8940, 0.1040], [0.8940, 0.5860], [0.8820, 0.5860]], a: 0.95 },
+        { q: [[0.7060, 0.1300], [0.7180, 0.1300], [0.7180, 0.5600], [0.7060, 0.5600]], a: 0.95 }
+      ],
+      mold: [
+        { q: [[0.0000, 0.7000], [0.5600, 0.7040], [0.5600, 0.7260], [0.0000, 0.7220]], a: 0.85 }
+      ]
+    },
     /* 첫 화면 컨셉 컷 — 젠: 오른쪽 오크 간삼(삼) 파티션 (필름 시공 면) */
     conceptJapandi: { kind: 'frame', regions: [
       { q: [[0.7350, 0.0200], [1.0000, 0.0200], [1.0000, 0.9800], [0.7350, 0.9800]], a: 0.55 }
@@ -4556,16 +4708,6 @@
     /* 현관·중문 — 현관 방화문 */
     entry: { kind: 'door', regions: [
       { q: [[0.1680, 0.0120], [0.2620, 0.0950], [0.2745, 0.9000], [0.1665, 0.9120]], a: 1.00 }
-    ] },
-    /* 방1 — 붙박이장 문짝 전체 */
-    room1: { kind: 'door', regions: [
-      { q: [[0.0000, 0.0000], [0.5050, 0.0000], [0.5050, 0.8720], [0.0000, 0.7900]], a: 0.95 }
-    ] },
-    /* 방2 — 창호 실내면 프레임(유리면은 비운다) */
-    room2: { kind: 'frame', regions: [
-      { q: [[0.5720, 0.1050], [0.8780, 0.0920], [0.8780, 0.6000], [0.5720, 0.6150]], a: 0.94,
-        h: [[[0.6120, 0.1280], [0.6570, 0.1260], [0.6570, 0.5450], [0.6120, 0.5480]],
-            [[0.7080, 0.1180], [0.8720, 0.1080], [0.8720, 0.5520], [0.7080, 0.5600]]] }
     ] }
   };
 
@@ -4752,49 +4894,102 @@
     }
   }
 
+  /* 주방 상하부장·상판·주방 벽·주방 문을 고른 자재 색으로 칠한다.
+     문·문틀 필름과 같은 이유로 픽셀을 읽지 않는다 — clip + color/multiply/overlay 합성만 쓴다.
+     (보기 전용 링크의 sandbox iframe에서 getImageData가 막혀도 주방이 그대로 동작한다) */
   function paintKitchenSurfaces(cv, ctx, img) {
     var mask = KITCHEN_MASK[kitchenBaseKey()];
-    var bp = basePixels(img);
-    if (!mask || !bp) return false;
-    var W = bp.w, H = bp.h;
+    if (!mask) return false;
+    var W = img.naturalWidth || img.width, H = img.naturalHeight || img.height;
+    if (!W || !H) return false;
     if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
-    var out = ctx.createImageData(W, H);
-    var od = out.data;
-    paintRegions(od, W, H, bp.d.data, mask.cab, SURFACE_PAINT.brand[state.brand]);
-    paintRegions(od, W, H, bp.d.data, mask.counter, SURFACE_PAINT.counter[state.counter]);
-    paintRegions(od, W, H, bp.d.data, mask.kwall, SURFACE_PAINT.kwall[state.kwall]);
-    paintRegions(od, W, H, bp.d.data, mask.kdoor, SURFACE_PAINT.door[state.door]);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
     ctx.clearRect(0, 0, W, H);
-    ctx.putImageData(out, 0, 0);
+    ctx.drawImage(img, 0, 0, W, H);
+
+    function paintPolys(regs, spec, base, tex, cell, texAlpha) {
+      if (!regs || !regs.length || !spec) return;
+      ctx.save();
+      ctx.beginPath();
+      regs.forEach(function (r) { polyInto(ctx, r.q, 0, 0, W, H); });
+      ctx.clip();
+      ctx.globalCompositeOperation = 'color';
+      ctx.globalAlpha = spec.a == null ? 0.93 : spec.a;
+      ctx.fillStyle = 'rgb(' + spec.c[0] + ',' + spec.c[1] + ',' + spec.c[2] + ')';
+      ctx.fillRect(0, 0, W, H);
+      var k = lumaOf(spec.c) / Math.max(0.2, base || 0.70);
+      ctx.globalAlpha = 1;
+      if (k < 0.985) {
+        var g = Math.round(255 * Math.max(0.16, k));
+        ctx.globalCompositeOperation = 'multiply';
+        ctx.fillStyle = 'rgb(' + g + ',' + g + ',' + g + ')';
+        ctx.fillRect(0, 0, W, H);
+      } else if (k > 1.015) {
+        var d = Math.round(255 * Math.min(0.30, k - 1));
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.fillStyle = 'rgb(' + d + ',' + d + ',' + d + ')';
+        ctx.fillRect(0, 0, W, H);
+      }
+      if (tex) {
+        var sc = (cell || 90) / 128;
+        ctx.globalCompositeOperation = 'overlay';
+        ctx.globalAlpha = texAlpha == null ? 0.5 : texAlpha;
+        ctx.save();
+        ctx.scale(sc, sc);
+        ctx.fillStyle = ctx.createPattern(texCanvas(tex), 'repeat');
+        ctx.fillRect(0, 0, W / sc, H / sc);
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    paintPolys(mask.cab, SURFACE_PAINT.brand[state.brand], 0.70,
+      state.brand === 'custom' ? 'groove' : (state.brand === 'eo500' || state.brand === 'kbach' ? 'filmwood' : null), 70, 0.5);
+    paintPolys(mask.counter, SURFACE_PAINT.counter[state.counter], 0.78,
+      state.counter === 'ceramic' ? 'stone' : 'stone', 120, 0.35);
+    paintPolys(mask.kwall, SURFACE_PAINT.kwall[state.kwall], 0.80,
+      state.kwall === 'porcelain' ? 'tile' : null, 60, 0.55);
+    paintPolys(mask.kdoor, SURFACE_PAINT.door[state.door], 0.72,
+      (state.door === 'woodOak' || state.door === 'woodWalnut') ? 'filmwood' : null, 44, 0.55);
     return true;
   }
 
   function doorFilmFamily(path) {
     if (!path) return null;
     var f = String(path).replace(/^images\//, '').replace(/\.(webp|png|jpe?g)$/i, '');
-    if (/^living-(white|gray)-/.test(f) || /^living-wall-/.test(f)) return 'living30';
+    if (/^living-(white|gray)-/.test(f)) return 'living30';
+    if (/^living-50t-/.test(f)) return 'living50t';
+    if (/^living-50p-/.test(f)) return 'living50p';
     if (/^living-20t-/.test(f)) return 'living20t';
     if (/^living-20p-/.test(f)) return 'living20p';
-    if (/^living-10p-oak/.test(f)) return 'living10pOak';
-    if (/^living-10p-walnut/.test(f)) return 'living10pWalnut';
-    if (/^living-10t-oak/.test(f)) return 'living10tOak';
-    if (/^living-10t-walnut/.test(f)) return 'living10tWalnut';
-    if (/^living-30t-gray/.test(f)) return 'living30tGray';
-    if (/^living-30t-walnut/.test(f)) return 'living30tWalnut';
-    if (/^living-30t-/.test(f)) return 'living30tOak';
+    if (/^living-10p-/.test(f)) return 'living10p';
+    if (/^living-10t-/.test(f)) return 'living10t';
+    if (/^living-30t-/.test(f)) return 'living30t';
     if (/^living-40p-/.test(f)) return 'living40p';
     if (/^living-40t-/.test(f)) return 'living40t';
+    if (/^living-wall-/.test(f)) return 'living30';
     if (/^concept-japandi-living/.test(f)) return 'conceptJapandi';
     if (/^concept-warm-living/.test(f)) return 'conceptWarm';
     if (/^concept-value-living/.test(f)) return 'conceptValue';
     if (/^entry-/.test(f)) return 'entry';
+    if (/^master-/.test(f)) return 'master';
     if (/^room1-/.test(f)) return 'room1';
     if (/^room2-/.test(f)) return 'room2';
     return null;
   }
   function doorFilmEntry(path) { return DOOR_FILM[doorFilmFamily(path)] || null; }
-  function filmRegionsFor(path) { var e = doorFilmEntry(path); return e ? e.regions : null; }
+  /* 시공 범위별로 칠할 영역 — 방문·문틀 / +창호·샷시 / +알판·몰딩 */
+  function filmRegionsFor(path, scope) {
+    var e = doorFilmEntry(path);
+    if (!e) return null;
+    var out = (e.regions || []).slice();
+    if (!out.length && e.frame) out = out.concat(e.frame);   // 문이 없는 컷은 창호가 기준
+    else if (scope === 'window' || scope === 'full') out = out.concat(e.frame || []);
+    if (scope === 'full') out = out.concat(e.mold || []);
+    return out;
+  }
 
   /* 필름 텍스처와 평균색 — 스와치(실물 텍스처)에서 한 번만 뽑아 둔다 */
   var filmTexCache = {};
@@ -5142,8 +5337,9 @@
       return;
     }
     var entry0 = doorFilmEntry(path);
-    var regions = entry0 ? entry0.regions : null;
-    var tex = (state.film === 'none' || !regions) ? null : filmTexOf(state.filmSpec);
+    // 시공 범위 — 방문·문틀 / 창호·샷시 포함 / 전체+알판·몰딩
+    var regions = filmRegionsFor(path, state.film);
+    var tex = (state.film === 'none' || !regions || !regions.length) ? null : filmTexOf(state.filmSpec);
     var img = currentLayerImg();
     if (!tex || !tex.ready || !img || !regions) {
       cv.classList.remove('on');
@@ -5246,7 +5442,8 @@
       gv(wCat, state[wCat]).a * (kitchen ? 0.47 : 1.0) * (isRoom(sp) || entry ? 0.55 : 1.0) * cDim * wfade);
     if (entry) setGradeLayer('gFloor', tintGrad('entryTile', 'floor'), gv('entryTile', state.entryTile).a);
     else setGradeLayer('gFloor', bath ? null : tintGrad(fCat, 'floor'), gv(fCat, state[fCat]).a * 0.95 * cDim * (kitchen ? 0.72 : 1) * wfade);
-    setGradeLayer('gFilm', bath ? null : tintGrad('filmSpec', 'flat'), gv('filmSpec', state.filmSpec).a * 0.72 * cDim * (kitchen ? 0.30 : 1));
+    /* 필름 품번은 문·창호에만 시공된다 — 방 전체를 누렇게 덮는 색막은 두지 않는다 */
+    setGradeLayer('gFilm', null, 0);
     /* 주방 가구 · 안방/방 붙박이장 — 하단 라인을 덮는다 */
     setGradeLayer('gBrand', kitchen ? tintGrad('brand', 'floor') : (room ? tintGrad(cCat, 'left') : null),
       kitchen ? gv('brand', state.brand).a * 0.47 * cDim : (room ? gv(cCat, state[cCat]).a * 1.45 : 0));
@@ -5267,10 +5464,12 @@
     /* 조명 — 거실 대표 조명 / 안방·방 조명 */
     setGradeLayer('gLight', (bath || kitchen) ? null : tintGrad(room ? lCat : 'light', 'top'),
       room ? gv(lCat, state[lCat]).a * 1.1 : gv('light', state.light).a * 1.1);
-    setGradeLayer('gScope', bath ? null : tintGrad('film', 'flat'), gv('film', state.film).a * 0.55);
+    setGradeLayer('gScope', null, 0);
     /* 방 전체에 한 겹 — 벽지·타일 톤이 그 방의 분위기 전체를 바꾸게 한다 */
+    /* 방 전체에 한 겹 — 재조명 캔버스가 벽·바닥을 칠하는 공간은 아주 옅게만 */
     setGradeLayer('gWash', tintGrad(bath ? 'bathTile' : wCat, 'flat'),
-      bath ? gv('bathTile', state.bathTile).a * 0.24 : gv(wCat, state[wCat]).a * (kitchen ? 0.17 : 0.30));
+      bath ? gv('bathTile', state.bathTile).a * 0.24
+        : gv(wCat, state[wCat]).a * (kitchen ? 0.14 : (surfOn ? 0.10 : 0.24)));
     /* 주방 추가 옵션 — 냉장고장은 우측 키큰장, 서랍은 하부장 라인을 밝혀 위치를 보여준다 */
     setGradeLayer('gFridge', (kitchen && on('fridge')) ? 'linear-gradient(90deg, rgba(255,255,255,0) 54%, rgba(255,250,240,1) 64%, rgba(255,250,240,1) 74%, rgba(255,255,255,0) 86%)' : null, 0.16);
     setGradeLayer('gDrawer', (kitchen && on('drawer')) ? 'linear-gradient(0deg, rgba(255,248,236,0) 20%, rgba(255,248,236,1) 32%, rgba(255,248,236,0) 48%)' : null, 0.14);
@@ -5421,11 +5620,11 @@
         });
         return out;
       }
-      var toneImg = WALL_TONE_IMG[wallTone()];
+      var toneImg = null;
       if (toneImg) { out.push('images/' + toneImg + '.webp'); return out; }
       ['marble', 'oak', 'walnut'].forEach(function (f) {
         ['paper', 'panel'].forEach(function (a) {
-          out.push('images/living-' + (wallTone() === 'gray' ? 'gray' : 'white') + '-' + f + '-' + a + '.png');
+          out.push('images/living-' + (wallTone() === 'gray' || wallTone() === 'deepgray' ? 'gray' : 'white') + '-' + f + '-' + a + '.png');
         });
       });
     }
@@ -5937,156 +6136,192 @@
       '</div>';
   }
 
-  /* ═══ 6a. 벽지·바닥 톤 재조명 — 10~50평대 어느 컷이든 벽면·바닥면이 품번 색으로 바뀐다 ═══
-     평형별 컷(LAYOUT_IMAGES · 안방·방1·방2)은 톤이 light/dark 2~3장뿐이라
-     품번을 바꿔도 시안이 거의 그대로였다. 그래서 사진을 다시 그리지 않고,
-     사진 픽셀에서 벽면(상단)·바닥면(하단) 마스크를 뽑아 그 면만 품번 색으로 옮긴다.
-     · 색 기준은 각 품번 스와치의 실제 평균색 — 샘플 색과 시안 톤이 어긋나지 않는다.
-     · 사진의 명암은 비율로 유지하고(화이트밸런스 이동), 다크 가구·TV는 마스크에서 뺀다.
-     · 평형·공간·품번 조합마다 한 번 계산해 캐시한다. */
-
-  // 거실·안방·방 — 벽(상단)과 바닥(하단)이 시작하는 높이(0~1)와 세기
-  var SURF_BAND = {
-    living: { wy0: 0.34, wy1: 0.62, fy0: 0.58, fy1: 0.86, wa: 0.74, fa: 0.82 },
-    master: { wy0: 0.30, wy1: 0.58, fy0: 0.64, fy1: 0.92, wa: 0.70, fa: 0.80 },
-    room:   { wy0: 0.30, wy1: 0.58, fy0: 0.64, fy1: 0.92, wa: 0.70, fa: 0.80 }
-  };
-
-  // 벽지 6톤의 렌더 기준색 — 스와치가 모두 흰색 계열이라 이름값(화이트·아이보리·그레이)이
-  // 화면에서 구분되도록 톤별 기준색·세기(a)·채도(sat)를 따로 둔다
+  /* 벽지 6톤·바닥 10종의 렌더 기준색 — 재조명 캔버스가 이 색으로 벽·바닥을 다시 칠한다.
+     (스와치가 모두 흰색 계열이라 이름값이 화면에서 구분되도록 톤별 기준색을 따로 둔다) */
   var WALL_RENDER = {
     white:    { c: [252, 250, 244], a: 0.52, sat: 1.00 },
     pure:     { c: [247, 251, 255], a: 0.62, sat: 1.00 },
-    ivory:    { c: [255, 242, 215], a: 0.76, sat: 1.06 },
-    warmgray: { c: [226, 218, 205], a: 0.86, sat: 0.92 },
-    gray:     { c: [200, 207, 217], a: 0.90, sat: 0.80 },
-    deepgray: { c: [140, 146, 157], a: 0.94, sat: 0.70 }
+    ivory:    { c: [255, 244, 220], a: 0.76, sat: 1.04 },
+    warmgray: { c: [228, 222, 212], a: 0.86, sat: 0.94 },
+    gray:     { c: [200, 203, 208], a: 0.90, sat: 0.86 },
+    deepgray: { c: [146, 148, 152], a: 0.94, sat: 0.82 }
   };
-  // 같은 톤 안에서도 품번별 온도·밝기 차이를 남긴다 (b = 밝기, t = 색온도 보정)
   var WALL_ITEM_TWEAK = {
-    'PR028-01': { b: 1.00, t: [1, 1, 0] },     // 모던회벽 화이트 — 따뜻한 화이트
-    '82559-01': { b: 1.03, t: [1, 1, 1] },     // 도톰 회벽 저스트화이트
-    '2020-1':   { b: 1.05, t: [-2, -1, 3] },   // 마티스 화이트 — 쿨
-    'PR002-10': { b: 1.06, t: [-3, -1, 7] },   // 회벽 퓨어화이트 — 더 쿨
-    '2020-2':   { b: 1.00, t: [6, 3, -8] },    // 퓨어아이보리
-    'PR018-01': { b: 0.99, t: [8, 4, -10] },   // 핸디코트 화이트 — 크림
-    'PR034-01': { b: 0.94, t: [-4, -4, -2] },  // 리얼 회벽 — 회색
-    '82538-01': { b: 0.97, t: [4, 2, -4] },    // 유백색
-    '82576-01': { b: 0.92, t: [-6, -5, -1] },  // 프레스코 — 쿨그레이
-    '2020-4':   { b: 0.86, t: [-6, -6, -6] }   // 마티스 그레이 — 딥
+    'PR028-01': { b: 1.00, t: [1, 1, 0] },
+    '82559-01': { b: 1.03, t: [1, 1, 1] },
+    '2020-1':   { b: 1.05, t: [-2, -1, 3] },
+    'PR002-10': { b: 1.06, t: [-3, -1, 7] },
+    '2020-2':   { b: 1.00, t: [6, 3, -8] },
+    'PR018-01': { b: 0.99, t: [8, 4, -10] },
+    'PR034-01': { b: 0.94, t: [-4, -4, -2] },
+    '82538-01': { b: 0.97, t: [4, 2, -4] },
+    '82576-01': { b: 0.92, t: [-6, -5, -1] },
+    '2020-4':   { b: 0.86, t: [-6, -6, -6] }
   };
-  /* 바닥 10종 — 스와치 평균색 그대로를 기준색으로 쓴다(샘플 색 = 시안 색).
-     grain: wood(나뭇결) / tile(타일 줄눈·대리석 결) / stone */
   var FLOOR_RENDER = {
-    'JG2006':   { c: [217, 200, 172], g: 'tile' },   // 사하라 라이트
-    'JG2012':   { c: [231, 227, 216], g: 'tile' },   // 이모션 블랑
-    'JG2016':   { c: [235, 231, 220], g: 'tile' },   // 몬테 화이트
-    'JG2014':   { c: [202, 198, 189], g: 'tile' },   // 코지 그레이
-    'EDT7739':  { c: [208, 201, 185], g: 'stone' },  // 스톤 문 스톤
-    'EDW7771':  { c: [216, 193, 154], g: 'wood' },   // 클린 애쉬
-    'EDW7776':  { c: [214, 183, 136], g: 'wood' },   // 브리즈 오크
-    'EDW7782':  { c: [137, 108, 86],  g: 'wood' },   // 스모크 오크
-    'ELIOT':    { c: [218, 188, 138], g: 'wood' },   // 엘리엇 오크
-    'MOROCCAN': { c: [229, 214, 191], g: 'tile' }    // 모로칸 크림
+    'JG2006':   { c: [217, 200, 172], g: 'tile' },
+    'JG2012':   { c: [231, 227, 216], g: 'tile' },
+    'JG2016':   { c: [235, 231, 220], g: 'tile' },
+    'JG2014':   { c: [202, 198, 189], g: 'tile' },
+    'EDT7739':  { c: [208, 201, 185], g: 'stone' },
+    'EDW7771':  { c: [216, 193, 154], g: 'wood' },
+    'EDW7776':  { c: [214, 183, 136], g: 'wood' },
+    'EDW7782':  { c: [137, 108, 86],  g: 'wood' },
+    'ELIOT':    { c: [218, 188, 138], g: 'wood' },
+    'MOROCCAN': { c: [229, 214, 191], g: 'tile' }
   };
 
-  var surfCache = {};
+  /* ═══ 6a. 벽지·바닥 재조명 — 컷 위에 벽면·바닥면만 품번 색으로 다시 칠한다 ═══
+     평형별 컷(LAYOUT_IMAGES · 안방·방1·방2)은 톤이 light/dark 2~3장뿐이라
+     품번을 바꿔도 시안이 거의 그대로였다. 그래서 컷 위에 그 컷의 벽면·바닥면만
+     골라 색과 재질을 다시 입힌다.
+     · 마스크는 컷마다 미리 만들어 둔 알파 PNG(images/surfmask-*.png) —
+       왼쪽 절반이 벽, 오른쪽 절반이 바닥. 실제 사진에서 벽면·바닥면만 오려
+       가장자리를 부드럽게 풀어 두어, 칠해도 사각형 자국이 남지 않는다.
+     · 칠하는 방식은 clip + color/multiply/lighter/overlay 합성뿐이라
+       픽셀을 읽지 않는다 → 보기 전용 링크의 sandbox iframe(cross-origin)에서
+       getImageData가 막혀도 벽·바닥이 그대로 동작한다.
+     · 이미 그 톤인 컷(화이트 벽지 / 같은 마루 톤)은 칠하지 않는다 — 기본 시안은 원본 그대로. */
 
-  function surfBand(sp) {
-    if (sp === 'living') return SURF_BAND.living;
-    if (sp === 'master') return SURF_BAND.master;
-    return SURF_BAND.room;
+  var surfMaskCache = {};
+  function surfMaskImg(fam) {
+    var rec = surfMaskCache[fam];
+    if (rec) return rec;
+    rec = { img: new Image(), ready: false };
+    surfMaskCache[fam] = rec;
+    rec.img.onload = function () { rec.ready = true; paintSurfaces(); };
+    rec.img.onerror = function () { rec.ready = false; };
+    rec.img.src = 'images/surfmask-' + fam + '.png';
+    return rec;
   }
 
-  function makeSurfCanvas(img, sp) {
-    var wCat = spaceWallKey(sp), fCat = spaceFloorKey(sp);
-    var wallId = state[wCat], floorId = state[fCat];
-    var key = (img.getAttribute('src') || '') + '|' + wallId + '|' + floorId + '|' + sp;
-    if (surfCache[key]) return surfCache[key];
-    var bp = basePixels(img);
-    if (!bp) return null;
-    var W = bp.w, H = bp.h, d = bp.d.data;
-    var band = surfBand(sp);
+  /* 컷 파일 이름 → 마스크 패밀리 */
+  function surfFamily(path) {
+    var f = String(path || '').replace(/^images\//, '').replace(/\.(webp|png|jpe?g)$/i, '');
+    if (/^living-50t-/.test(f)) return 'living50t';
+    if (/^living-50p-/.test(f)) return 'living50p';
+    if (/^living-40p-/.test(f)) return 'living40p';
+    if (/^living-40t-/.test(f)) return 'living40t';
+    if (/^living-30t-/.test(f)) return 'living30t';
+    if (/^living-20p-/.test(f)) return 'living20p';
+    if (/^living-20t-/.test(f)) return 'living20t';
+    if (/^living-10p-/.test(f)) return 'living10p';
+    if (/^living-10t-/.test(f)) return 'living10t';
+    if (/^living-(white|gray)-/.test(f) || /^living-wall-/.test(f)) return 'living30';
+    if (/^master-/.test(f)) return 'master';
+    if (/^room1-/.test(f)) return 'room1';
+    if (/^room2-/.test(f)) return 'room2';
+    return null;
+  }
+
+  /* 재질 결 패턴 — 128px 회색 판에 결만 새긴다(overlay로 얹으면 128이 중립) */
+  var texCache = {};
+  function texCanvas(kind) {
+    if (texCache[kind]) return texCache[kind];
+    var c = document.createElement('canvas');
+    c.width = c.height = 128;
+    var x = c.getContext('2d');
+    x.fillStyle = '#808080'; x.fillRect(0, 0, 128, 128);
+    if (kind === 'tile') {
+      x.strokeStyle = '#636363'; x.lineWidth = 4;
+      x.beginPath(); x.moveTo(0, 64); x.lineTo(128, 64); x.moveTo(64, 0); x.lineTo(64, 128); x.stroke();
+      x.strokeStyle = 'rgba(148,148,148,0.55)'; x.lineWidth = 1;
+      for (var k = 0; k < 5; k++) {
+        x.beginPath(); x.moveTo(0, 8 + k * 24);
+        x.bezierCurveTo(40, 2 + k * 24, 84, 16 + k * 24, 128, 6 + k * 24); x.stroke();
+      }
+    } else if (kind === 'wood') {
+      for (var y = 0; y < 128; y++) {
+        var v = 128 + Math.round(16 * Math.sin(y * 0.62) + 7 * Math.sin(y * 0.17));
+        x.fillStyle = 'rgb(' + v + ',' + v + ',' + v + ')';
+        x.fillRect(0, y, 128, 1);
+      }
+      x.fillStyle = 'rgba(88,88,88,0.55)';
+      x.fillRect(0, 41, 128, 2); x.fillRect(0, 87, 128, 2);
+    } else if (kind === 'stone') {
+      x.strokeStyle = 'rgba(150,150,150,0.5)'; x.lineWidth = 1;
+      for (var s = 0; s < 6; s++) {
+        x.beginPath(); x.moveTo(0, 6 + s * 22);
+        x.bezierCurveTo(30, 20 + s * 18, 90, 0 + s * 22, 128, 12 + s * 20); x.stroke();
+      }
+    } else if (kind === 'groove') {
+      x.fillStyle = '#6a6a6a'; x.fillRect(0, 0, 3, 128);
+    } else if (kind === 'filmwood') {
+      for (var vx = 0; vx < 128; vx++) {
+        var w = 128 + Math.round(14 * Math.sin(vx * 0.80) + 6 * Math.sin(vx * 0.21));
+        x.fillStyle = 'rgb(' + w + ',' + w + ',' + w + ')';
+        x.fillRect(vx, 0, 1, 128);
+      }
+    }
+    texCache[kind] = c;
+    return c;
+  }
+
+  function lumaOf(c) { return (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255; }
+
+  /* 레이어 하나를 품번 색·재질로 통째로 칠한다 (마스크는 그 뒤에 알파로 곱한다) */
+  function recolorLayer(ctx, W, H, color, base, strength, tex, texCell, texAlpha) {
+    ctx.globalCompositeOperation = 'color';
+    ctx.globalAlpha = strength == null ? 0.92 : strength;
+    ctx.fillStyle = 'rgb(' + color[0] + ',' + color[1] + ',' + color[2] + ')';
+    ctx.fillRect(0, 0, W, H);
+    var k = lumaOf(color) / Math.max(0.2, base);
+    ctx.globalAlpha = 1;
+    if (k < 0.985) {
+      var g = Math.round(255 * Math.max(0.16, k));
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.fillStyle = 'rgb(' + g + ',' + g + ',' + g + ')';
+      ctx.fillRect(0, 0, W, H);
+    } else if (k > 1.015) {
+      var d = Math.round(255 * Math.min(0.22, k - 1));
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.fillStyle = 'rgb(' + d + ',' + d + ',' + d + ')';
+      ctx.fillRect(0, 0, W, H);
+    }
+    if (tex) {
+      var s = (texCell || 96) / 128;
+      ctx.globalCompositeOperation = 'overlay';
+      ctx.globalAlpha = texAlpha == null ? 0.55 : texAlpha;
+      ctx.save();
+      ctx.scale(s, s);
+      ctx.fillStyle = ctx.createPattern(texCanvas(tex), 'repeat');
+      ctx.fillRect(0, 0, W / s, H / s);
+      ctx.restore();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+  }
+
+  /* 벽지 톤의 실제 색 — 품번별 온도·밝기 보정까지 반영하되, 채도는 눌러
+     '회색 벽지'가 파랗게 뜨지 않게 한다 */
+  function wallPaintColor(wallId) {
     var tone = WALL_TONE[wallId] || 'white';
     var wr = WALL_RENDER[tone] || WALL_RENDER.white;
-    var tw0 = wr.c;
     var twk = WALL_ITEM_TWEAK[wallId] || { b: 1, t: [0, 0, 0] };
-    var tw = [
-      Math.min(255, Math.max(20, (tw0[0] + twk.t[0]) * twk.b)),
-      Math.min(255, Math.max(20, (tw0[1] + twk.t[1]) * twk.b)),
-      Math.min(255, Math.max(20, (tw0[2] + twk.t[2]) * twk.b))
+    var c = [
+      Math.max(20, Math.min(255, Math.round((wr.c[0] + twk.t[0]) * twk.b))),
+      Math.max(20, Math.min(255, Math.round((wr.c[1] + twk.t[1]) * twk.b))),
+      Math.max(20, Math.min(255, Math.round((wr.c[2] + twk.t[2]) * twk.b)))
     ];
-    var fr = FLOOR_RENDER[floorId] || FLOOR_RENDER.JG2006;
-    var tf = fr.c;
-
-    // 1) 마스크 가중 평균 — 사진 자체의 벽·바닥 밝기(명암 기준)를 먼저 안다
-    var awL = 0, awN = 0, afL = 0, afN = 0;
-    var step = 2;
-    for (var y = 0; y < H; y += step) {
-      var ny = y / H;
-      var bw = ny < band.wy0 ? 1 : Math.max(0, 1 - (ny - band.wy0) / (band.wy1 - band.wy0));
-      var bf = ny > band.fy1 ? 1 : Math.max(0, (ny - band.fy0) / (band.fy1 - band.fy0));
-      if (bw <= 0 && bf <= 0) continue;
-      for (var x = 0; x < W; x += step) {
-        var i = (y * W + x) * 4;
-        var L = (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) / 255;
-        if (bw > 0.4 && L > 0.55) { awL += L; awN++; }
-        if (bf > 0.4 && L > 0.18) { afL += L; afN++; }
-      }
-    }
-    awL = awN ? (awL / awN) : 0.72;
-    afL = afN ? (afL / afN) : 0.62;
-
-    var cv = document.createElement('canvas');
-    cv.width = W; cv.height = H;
-    var ctx = cv.getContext('2d');
-    var out = ctx.createImageData(W, H);
-    var od = out.data;
-    for (var y2 = 0; y2 < H; y2++) {
-      var ny2 = y2 / H;
-      var bw2 = ny2 < band.wy0 ? 1 : Math.max(0, 1 - (ny2 - band.wy0) / (band.wy1 - band.wy0));
-      var bf2 = ny2 > band.fy1 ? 1 : Math.max(0, (ny2 - band.fy0) / (band.fy1 - band.fy0));
-      if (bw2 <= 0 && bf2 <= 0) continue;
-      for (var x2 = 0; x2 < W; x2++) {
-        var i2 = (y2 * W + x2) * 4;
-        var r2 = d[i2], g2 = d[i2 + 1], b2 = d[i2 + 2];
-        var L2 = (0.299 * r2 + 0.587 * g2 + 0.114 * b2) / 255;
-        // 벽: 밝은 면만 (TV·다크 가구 제외) / 바닥: 어느 정도 밝기 이상
-        var wm = bw2 * Math.min(1, Math.max(0, (L2 - 0.50) / 0.16));
-        var fm = bf2 * Math.min(1, Math.max(0, (L2 - 0.16) / 0.14));
-        wm *= wr.a; fm *= band.fa;
-        if (wm <= 0.004 && fm <= 0.004) continue;
-        var nr = r2, ng = g2, nb = b2;
-        if (wm > 0) {
-          // 톤 색을 기준으로, 사진의 명암 비율만 살려 칠한다 → 품번 톤이 화면에 그대로 나온다
-          var kw = Math.min(1.9, Math.max(0.30, Math.pow(L2 / awL, 0.92)));
-          var wr2 = Math.min(255, tw[0] * kw), wg2 = Math.min(255, tw[1] * kw), wb2 = Math.min(255, tw[2] * kw);
-          if (wr.sat < 1) {
-            var wl = (0.299 * wr2 + 0.587 * wg2 + 0.114 * wb2);
-            wr2 = wl + (wr2 - wl) * wr.sat;
-            wg2 = wl + (wg2 - wl) * wr.sat;
-            wb2 = wl + (wb2 - wl) * wr.sat;
-          }
-          nr += (wr2 - r2) * wm; ng += (wg2 - g2) * wm; nb += (wb2 - b2) * wm;
-        }
-        if (fm > 0) {
-          // 바닥도 같은 방식 — 스와치 평균색을 기준으로 명암 비율만 유지하고 결을 옅게 얹는다
-          var kf = Math.min(1.9, Math.max(0.26, Math.pow(L2 / afL, 0.92)));
-          var grain = 0;
-          if (fr.g === 'wood') grain = Math.sin(x2 * 0.11 + y2 * 0.9) * 5 + Math.sin(y2 * 2.1) * 2;
-          else if (fr.g === 'tile') grain = Math.sin(y2 * 0.55) * 2.2;
-          else grain = Math.sin(x2 * 0.22 + y2 * 0.18) * 3;
-          nr += (Math.min(255, tf[0] * kf) + grain - r2) * fm;
-          ng += (Math.min(255, tf[1] * kf) + grain - g2) * fm;
-          nb += (Math.min(255, tf[2] * kf) + grain - b2) * fm;
-        }
-        od[i2] = nr; od[i2 + 1] = ng; od[i2 + 2] = nb;
-        od[i2 + 3] = Math.min(255, Math.round(Math.max(wm, fm) * 255));
-      }
-    }
-    ctx.putImageData(out, 0, 0);
-    surfCache[key] = cv;
-    return cv;
+    var L = 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2];
+    var m = 0.45;
+    return [Math.round(c[0] * (1 - m) + L * m), Math.round(c[1] * (1 - m) + L * m), Math.round(c[2] * (1 - m) + L * m)];
+  }
+  function wallPaintId(sp) {
+    var cat = spaceWallKey(sp), id = state[cat];
+    if (id === 'same') id = state.wall;
+    return id;
+  }
+  function floorPaintId(sp) {
+    var cat = spaceFloorKey(sp), id = state[cat];
+    if (id === 'same') id = state.floor;
+    return id;
+  }
+  function cutFloorTone(path) {
+    var f = String(path || '');
+    if (/walnut/.test(f)) return 'walnut';
+    if (/marble/.test(f)) return 'marble';
+    return 'oak';
   }
 
   function paintSurfaces() {
@@ -6096,15 +6331,54 @@
     var use = (state.view !== 'quote') && (sp === 'living' || sp === 'master' || isRoom(sp)) && !conceptCut(sp);
     if (!use) { cv.classList.remove('on'); return; }
     var img = currentLayerImg();
-    if (!img || !img.naturalWidth || (img.getAttribute('src') || '') !== imgPath()) { cv.classList.remove('on'); return; }
-    var made = null;
-    try { made = makeSurfCanvas(img, sp); } catch (e) { made = null; }
-    if (!made) { cv.classList.remove('on'); return; }
-    if (cv.width !== made.width || cv.height !== made.height) { cv.width = made.width; cv.height = made.height; }
+    var path = imgPath();
+    if (!img || !img.naturalWidth || (img.getAttribute('src') || '') !== path) { cv.classList.remove('on'); return; }
+    var fam = surfFamily(path);
+    if (!fam) { cv.classList.remove('on'); return; }
+
+    var wallId = wallPaintId(sp), tone = WALL_TONE[wallId] || 'white';
+    var floorId = floorPaintId(sp);
+    var fr = FLOOR_RENDER[floorId] || FLOOR_RENDER.JG2006;
+    var fTone = (DATA.floor[floorId] && DATA.floor[floorId].tone) || 'oak';
+    var cutTone = cutFloorTone(path);
+
+    var paintWall = (tone !== 'white') && !(tone === 'gray' && /-gray-/.test(path));
+    var paintFloor = (fTone !== cutTone);
+    if (!paintWall && !paintFloor) { cv.classList.remove('on'); return; }
+
+    var mrec = surfMaskImg(fam);
+    if (!mrec || !mrec.ready || !mrec.img.naturalWidth) { cv.classList.remove('on'); return; }
+    var mi = mrec.img;
+
+    var iw = img.naturalWidth, ih = img.naturalHeight;
+    if (cv.width !== iw || cv.height !== ih) { cv.width = iw; cv.height = ih; }
+    var mw = Math.floor(mi.naturalWidth / 2), mh = mi.naturalHeight;
+
     var ctx = cv.getContext('2d');
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, cv.width, cv.height);
-    ctx.drawImage(made, 0, 0);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+    ctx.clearRect(0, 0, iw, ih);
+
+    function layer(sx, color, base, strength, tex, cell, texAlpha) {
+      var off = document.createElement('canvas');
+      off.width = iw; off.height = ih;
+      var oc = off.getContext('2d');
+      oc.drawImage(img, 0, 0, iw, ih);
+      recolorLayer(oc, iw, ih, color, base, strength, tex, cell, texAlpha);
+      oc.globalCompositeOperation = 'destination-in';
+      oc.drawImage(mi, sx, 0, mw, mh, 0, 0, iw, ih);
+      oc.globalCompositeOperation = 'source-over';
+      ctx.drawImage(off, 0, 0);
+    }
+
+    if (paintWall) layer(0, wallPaintColor(wallId), 0.78, 0.92, null);
+    if (paintFloor) {
+      layer(mw, fr.c, 0.62, 0.90,
+        fr.g === 'wood' ? 'wood' : fr.g === 'tile' ? 'tile' : 'stone',
+        Math.round(iw * (fr.g === 'tile' ? 0.11 : 0.13)),
+        fr.g === 'wood' ? 0.55 : 0.75);
+    }
     cv.classList.add('on');
   }
 
