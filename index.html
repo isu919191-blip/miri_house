@@ -213,6 +213,17 @@
   .ubtn[aria-checked="true"] em { color: var(--y); }
   .ubtn.armed { border-color: var(--y); color: var(--y); background: rgba(255,192,0,0.12); }
   .ubtn.done { border-color: var(--y); color: var(--y); }
+  /* 컨셉 모드 칩 — 지금 시안이 어느 컨셉인지 보여 주고, 누르면 컨셉에서 빠져나온다 */
+  .cchip {
+    border-color: rgba(255,192,0,0.5); color: var(--y);
+    font-family: 'Pretendard', sans-serif; font-size: 9.5px; font-weight: 700;
+    letter-spacing: 0.01em; text-transform: none;
+  }
+  .cchip i {
+    width: 5px; height: 5px; border-radius: 50%; background: var(--y);
+    box-shadow: 0 0 6px rgba(255,192,0,0.85); flex: none;
+  }
+  .cchip em { color: rgba(255,192,0,0.72); font-size: 10px; }
 
   /* viewer bottom info */
   .finfo {
@@ -1865,6 +1876,9 @@
       </div>
 
       <div class="util">
+        <button type="button" class="ubtn cchip" id="conceptChip" hidden aria-label="컨셉 시안 종료 · 기본 시안으로">
+          <i aria-hidden="true"></i><span id="conceptChipName">컨셉</span><em aria-hidden="true">✕</em>
+        </button>
         <button type="button" class="ubtn" id="resetBtn" aria-label="자재·옵션 초기화 · 현재 평형 유지" title="자재·옵션만 기본값으로 · 평형과 구조는 그대로">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 3v5h5" fill="none" stroke="currentColor" stroke-width="2"></path></svg>
           <span id="resetLabel">RESET</span>
@@ -2422,7 +2436,7 @@
   var LAYOUT_IMAGES = {
     'p30-tower': {
       note: '코너창 · 거실 3컷 / 주방 상하부장·상판 반영',
-      living:  { light: 'living-30t-oak', gray: 'living-30t-gray', dark: 'living-30t-walnut' }
+      living:  { light: 'living-30t-oak', dark: 'living-30t-walnut' }
     },
     'p20-pan': {
       note: '일자 발코니창 · 거실 2컷 / 주방 상하부장·상판 반영',
@@ -3963,45 +3977,80 @@
     }
   ];
 
-  /* ── 컨셉별 전용 시안 ────────────────────────────────────────────────
-     첫 화면에서 고른 스타일이 거실·주방 뷰어 컷까지 이어진다.
-     컨셉 전용 컷은 34평 판상형(84㎡) 한 세대를 기준으로 만든 사진이라
-     그 평형·구조에서만 쓴다. 10·20·45평나 타워형을 고르면
-     그 평형·구조 전용 컷(LAYOUT_IMAGES)으로 바로 넘어간다.
-     컨셉의 자재 조합이 그대로 남아 있는 동안만 전용 컷을 쓰고,
-     사용자가 벽지·마루·주방 사양을 바꾸면 기존 톤 기반 컷으로 돌아간다. */
+  /* ── 컨셉별 전 공간 시안 ────────────────────────────────────────────────
+     첫 화면에서 고른 스타일이 현관·거실·주방·욕실 컷까지 이어진다.
+     컷은 34평 판상형(84㎡) 한 세대를 기준으로 만든 사진이고, 평형(18·25·34·45·54평)과
+     구조와 상관없이 같은 컷을 쓴다 — 컨셉은 '집 전체의 톤'이라 평형을 바꿔도 유지된다.
+     현관·주방·욕실 컷은 기본 컷(entry-slim · kitchen-l-shape · lbath-standard-light)을
+     같은 구도로 다시 그린 사진이라, 문·문틀 필름 자리와 주방 상하부장 마스크가 그대로 맞는다.
+     그 공간의 핵심 사양(중문 / 주방 구조 / 욕실 칸수·도기 등급)을 바꾸면 그 공간만
+     기본 컷으로 돌아가 고른 사양이 사진에 그대로 보인다. */
   var CONCEPT_CUT = {
     japandi: {
       living: 'images/concept-japandi-living.webp',
-      lw: '2020-2', lf: 'EDW7776'
+      entry: 'images/concept-japandi-entry.webp',
+      kitchen: 'images/concept-japandi-kitchen.webp',
+      bath: 'images/concept-japandi-bath.webp',
+      lw: '2020-2', lf: 'EDW7776', la: 'paper',
+      mid: 'slim', kshape: 'l', bathFix: 'standard', bathRoom: '1'
     },
     white: {
       living: 'images/concept-warm-living.webp',
-      lw: '2020-1', lf: 'JG2012'
+      entry: 'images/concept-white-entry.webp',
+      kitchen: 'images/concept-white-kitchen.webp',
+      bath: 'images/concept-white-bath.webp',
+      lw: '2020-1', lf: 'JG2012', la: 'paper',
+      mid: 'slim', kshape: 'l', bathFix: 'standard', bathRoom: '1'
     },
     value: {
       living: 'images/concept-modern-living.webp',
-      lw: '2020-1', lf: 'MOROCCAN'
+      entry: 'images/concept-value-entry.webp',
+      kitchen: 'images/concept-value-kitchen.webp',
+      bath: 'images/concept-value-bath.webp',
+      lw: '2020-1', lf: 'MOROCCAN', la: 'paper',
+      mid: 'slim', kshape: 'l', bathFix: 'standard', bathRoom: '1'
     }
   };
 
+  function conceptObj() { return CONCEPT_CUT[state.concept] || null; }
+
+  var CONCEPT_NAME = { japandi: '젠 디자인', white: '화이트 디자인', value: '실속형 디자인' };
+
+  // 뷰어 위 컨셉 칩 — 지금 시안이 어느 컨셉인지 보여 준다 (누르면 기본 시안으로)
+  function syncConceptChip() {
+    var btn = $('conceptChip');
+    if (!btn) return;
+    var n = CONCEPT_NAME[state.concept] || '';
+    btn.hidden = !n;
+    if (!n) return;
+    var s = $('conceptChipName');
+    if (s) s.textContent = n;
+    btn.setAttribute('aria-label', n + ' 컨셉 시안 종료 · 기본 시안으로 보기');
+  }
+
   function conceptCut(sp) {
-    // 컨셉 컷은 '컨셉 카드로 들어온 그 컨셉'에만 쓴다.
-    // (예전에는 벽지·마루 조합만 맞으면 자동으로 컨셉 컷으로 갈아 끼워,
-    //  같은 84㎡ 인데 가구·창호가 다른 방이 뜨고 자재 변경도 반영되지 않았다)
-    if (sp !== 'living') return null;
-    if (layoutKey() !== 'p30-pan') return null;
-    var c = CONCEPT_CUT[state.acc];
-    if (!c) return null;
-    if (state.wall !== c.lw || state.floor !== c.lf) return null;
-    return c.living;
+    var c = conceptObj();
+    if (!c || !c[sp]) return null;
+    if (sp === 'living') {
+      // 벽지·마루·아트월이 컨셉 기본값 그대로일 때만 — 바꾸면 그 자재가 보이는 퓤 컷 + 재조명으로 돌아간다
+      return (state.wall === c.lw && state.floor === c.lf && state.art === c.la) ? c.living : null;
+    }
+    if (sp === 'entry') return state.midDoor === c.mid ? c.entry : null;
+    // 주방은 구조(ㅡ자/ㄱ자/ㄷ자)를 골라도 컨셉 주방 컷을 쓴다 — 컷이 ㄱ자 구도라
+    // 상하부장 칠하기 마스크도 ㄱ자 것을 그대로 쓴다 (구조·자재 선택은 견적에 그대로 반영)
+    if (sp === 'kitchen') return c.kitchen;
+    if (sp === 'bath') {
+      var shot = (c.bathRoom === '2') ? 'shower' : 'tub';
+      return (state.bathRoom === c.bathRoom && bathShot() === shot && state.bathFix === c.bathFix) ? c.bath : null;
+    }
+    return null;
   }
 
   /* ═══════════ 2. 상태 ═══════════ */
 
   var LS = 'cfg2_';
   // 시작 탭은 현관·중문 — 평형을 골라 3번째 화면으로 들어오면 늘 여기서 시작한다
-  var state = { view: 'entry', space: 'entry', type: 'p30', struct: 'pan', acc: '', propsPrev: 'living' };
+  var state = { view: 'entry', space: 'entry', type: 'p30', struct: 'pan', acc: '', concept: '', propsPrev: 'living' };
   // 소품 탭에서 미리보는 공간 — 거실 / 주방 / 욕실 / 현관
   var PROP_PREVIEW = ['living', 'kitchen', 'bath', 'entry'];
   var PROP_SPACE_KR = { living: '거실', kitchen: '주방', bath: '욕실', entry: '현관' };
@@ -4060,6 +4109,9 @@
   if (!KITCHENS[state.kitchen]) state.kitchen = KIT_DEFAULT[state.type];
   state.struct = readStored('struct', 'pan');
   if (!STRUCTS[state.struct]) state.struct = 'pan';
+  // 컨셉 모드 — 첫 화면 컨셉 카드로 들어왔을 때만 유지된다 (직접 들어오면 'custom' = 기본 시안)
+  state.concept = read('concept', '');
+  if (!CONCEPT_CUT[state.concept]) state.concept = '';
 
   // 45·54평의 드레스룸은 방3에서 고른다 — 예전에 방2에서 고른 드레스룸은 방3으로 옮겨 온다
   if (state.type === 'p40' || state.type === 'p50') {
@@ -4561,9 +4613,9 @@
   var token = 0;
 
   /* 벽지 10종 → 거실 시안 6톤.
-     화이트·그레이 톤은 기존 24컷(바닥 × 아트월)을 그대로 쓰고,
-     퓨어·아이보리·웜그레이·딥그레이는 전용 거실 컷(living-wall-*.webp)으로 베이스 사진 자체를 바꿔
-     벽지를 누를 때 방의 색과 질감이 한 번에 달라지게 한다. */
+     화이트·그레이 톤은 바닥 × 아트월 6컷 세트를 그대로 쓰고, 나머지 톤은
+     재조명 캔버스(surfCv)가 벽면만 품번 색으로 다시 칠한다 — 사진을 통째로 갈아 끼우면
+     고른 마루·아트월이 사진에서 사라지기 때문이다. */
   var WALL_TONE = {
     'PR028-01': 'white',    // 모던회벽 화이트 — 기본
     '82559-01': 'white',    // 도톰 회벽 저스트화이트
@@ -4576,12 +4628,7 @@
     '82576-01': 'gray',     // 프레스코 회벽
     '2020-4':   'deepgray'  // 마티스 그레이
   };
-  // 화이트·그레이는 바닥×아트월 6컷 세트를 쓰므로 전용 컷이 없다(null)
-  var WALL_TONE_IMG = {
-    pure: 'living-wall-pure', ivory: 'living-wall-ivory',
-    warmgray: 'living-wall-warmgray', deepgray: 'living-wall-deepgray',
-    white: null, gray: null
-  };
+  // 화이트·그레이는 바닥×아트월 6컷 세트를 쓰고, 나머지 톤은 재조명(surfCv)이 벽면을 칠한다
   var WALL_TONE_NAME = {
     white: '화이트', pure: '퓨어화이트', ivory: '아이보리',
     warmgray: '웜그레이', gray: '그레이', deepgray: '딥그레이'
@@ -4641,10 +4688,13 @@
     var tileDark = DATA.bathTile[state.bathTile].tone === 'dark';
     return (state.bathJoint === 'cera' || state.bathJoint === 'ceraFull' || tileDark) ? 'dark' : 'light';
   }
-  /* 1칸 = 욕조 컷(lbath 6컷), 2칸 = 샤워부스 컷(bath 6컷) — 누르면 사진이 통째로 바뀐다 */
+  /* 1칸 = 욕조 컷(lbath), 2칸 = 샤워부스 컷(bath) — 누르면 사진이 통째로 바뀐다
+     기존 상태(욕실 무변경)는 라이트 줄눈 한 장만 둔다 — 공사를 안 하는 욕실이라 줄눈 선택은 사진을 바꾸지 않는다 */
   function bathImgPath(sp) {
-    if (bathShot() === 'shower') return 'images/bath-' + bathFixTone('bath') + '-' + bathJointTone() + '.png';
-    return 'images/lbath-' + bathFixTone('bath') + '-' + bathJointTone() + '.webp';
+    var fix = bathFixTone('bath');
+    var jt = (fix === 'existing') ? 'light' : bathJointTone();
+    if (bathShot() === 'shower') return 'images/bath-' + fix + '-' + jt + '.png';
+    return 'images/lbath-' + fix + '-' + jt + '.webp';
   }
 
   /* 현관·중문 — 중문 선택(없음/3연동/원슬라이딩)이 베이스 사진을 바꾼다 */
@@ -5031,7 +5081,14 @@
     return k;
   }
   function kitchenImgPath() {
+    // 컨셉 주방 컷은 ㄱ자 기본 컷을 같은 구도로 다시 그린 사진 — 상하부장 마스크도 ㄱ자 것을 그대로 쓴다
+    var cc = conceptCut('kitchen');
+    if (cc) return cc;
     return 'images/kitchen-' + kitchenBaseKey() + '.webp';
+  }
+  /* 지금 사진의 상하부장·상판·벽·문 자리 — 컨셉 주방 컷은 ㄱ자 기본 컷 구도라 l-shape 마스크를 쓴다 */
+  function kitchenMaskKey() {
+    return conceptCut('kitchen') ? 'l-shape' : kitchenBaseKey();
   }
 
   function inPoly(x, y, pts) {
@@ -5137,7 +5194,7 @@
      문·문틀 필름과 같은 이유로 픽셀을 읽지 않는다 — clip + color/multiply/overlay 합성만 쓴다.
      (보기 전용 링크의 sandbox iframe에서 getImageData가 막혀도 주방이 그대로 동작한다) */
   function paintKitchenSurfaces(cv, ctx, img) {
-    var mask = KITCHEN_MASK[kitchenBaseKey()];
+    var mask = KITCHEN_MASK[kitchenMaskKey()];
     if (!mask) return false;
     var W = img.naturalWidth || img.width, H = img.naturalHeight || img.height;
     if (!W || !H) return false;
@@ -5212,6 +5269,8 @@
     if (/^concept-japandi-living/.test(f)) return 'conceptJapandi';
     if (/^concept-warm-living/.test(f)) return 'conceptWarm';
     if (/^concept-value-living/.test(f)) return 'conceptValue';
+    /* 컨셉 현관 컷은 entry-slim 을 같은 구도로 다시 그린 사진이라 현관 필름 자리를 그대로 쓴다 */
+    if (/^concept-(japandi|white|value)-entry/.test(f)) return 'entry';
     if (/^entry-/.test(f)) return 'entry';
     if (/^master-/.test(f)) return 'master';
     if (/^room1-/.test(f)) return 'room1';
@@ -5671,7 +5730,8 @@
     var wCat = spaceWallKey(sp), fCat = spaceFloorKey(sp);
     var cCat = room ? spaceClosetKey(sp) : null, lCat = room ? spaceLightKey(sp) : null;
     // 컨셉 전용 컷은 사진 자체가 그 스타일이라 색 틴트를 옅게만 얹는다
-    var cDim = conceptCut(sp) ? 0.35 : 1;
+    var cDim = conceptCut(sp) ? 0.32 : 1;
+    gradeDim = cDim;
 
     /* 벽·바닥 — 7개 공간 공통 (현관은 바닥을 현관 타일로 대신한다)
        거실·안방·방은 캔버스 재조명 레이어(surfCv)가 벽·바닥을 품번 색으로 다시 칠하므로
@@ -5723,12 +5783,14 @@
     if (!first) sweepFrame();
   }
 
+  /* 컨셉 전용 컷에서는 색막을 위에서 한 번 더 옅게 곱한다 (사진이 곹 스타일이라 색막은 변화 신호 정도만) */
+  var gradeDim = 1;
   function setGradeLayer(id, bg, op) {
     var el = $(id);
     if (!el) return;
     if (!bg) { el.style.opacity = '0'; return; }
     el.style.background = bg;
-    el.style.opacity = String(op);
+    el.style.opacity = String(op * gradeDim);
   }
 
   function sweepFrame() {
@@ -5827,15 +5889,22 @@
 
   function allPaths(space) {
     var out = [], walls = ['white'];
+    // 컨셉 모드면 그 공간의 컨셉 컷을 먼저 받아 둔다 (탭을 누르면 바로 뜨게)
+    var cob = conceptObj();
+    if (cob && cob[space]) out.push(cob[space]);
     if (space === 'bath') {
+      for (var cid0 in CONCEPT_CUT) out.push(CONCEPT_CUT[cid0].bath);
       ['lbath-', 'bath-'].forEach(function (pre) {
         var ext = (pre === 'bath-') ? '.png' : '.webp';
-        ['existing', 'standard', 'premium'].forEach(function (f) {
+        ['standard', 'premium'].forEach(function (f) {
           ['light', 'dark'].forEach(function (j) { out.push('images/' + pre + f + '-' + j + ext); });
         });
+        // 기존 상태(욕실 무변경) 컷은 라이트 줄눈 한 장만 남겼다
+        out.push('images/' + pre + 'existing-light' + ext);
       });
       return out;
     } else if (space === 'entry') {
+      for (var cid1 in CONCEPT_CUT) out.push(CONCEPT_CUT[cid1].entry);
       ['none', 'slim', 'slide'].forEach(function (d) { out.push('images/entry-' + d + '.webp'); });
       return out;
     } else if (isRoom(space)) {
@@ -5843,6 +5912,7 @@
       out.push('images/' + rp + '-light.webp', 'images/' + rp + '-dark.webp');
       return out;
     } else if (space === 'kitchen') {
+      for (var cid2 in CONCEPT_CUT) out.push(CONCEPT_CUT[cid2].kitchen);
       out.push(kitchenImgPath());
       return out;
     } else if (space === 'master') {
@@ -6090,10 +6160,13 @@
     // 뷰어 안내 — 지금 시안이 어느 평형·구조의 몇 컷인지
     var ws = layoutSet();
     var mn = $('mbNote');
-    if (mn) mn.textContent = '시안 · ' + r.type.n + ' ' + r.struct.n + ' / ' + (ws ? ws.note : LEGACY_NOTE);
+    var cn = CONCEPT_NAME[state.concept] || '';
+    if (mn) mn.textContent = '시안 · ' + r.type.n + ' ' + r.struct.n + ' / ' +
+      (cn ? cn + ' 컨셉 전 공간' : (ws ? ws.note : LEGACY_NOTE));
 
     // 뷰어
     $('frameCombo').textContent = frameCombo(r);
+    syncConceptChip();
     $('finfoK').textContent = state.view === 'props' ? 'PROPS · 18종 합성 중' : 'CURRENT SPEC · ' + (state.type === 'p10' ? 6 : (hasRoom3() ? 9 : 8)) + '개 공간';
     renderBathCfg(r);
     renderSiteBar(r);
@@ -7511,6 +7584,12 @@
     // 배지에서 열었으면 보던 탭으로, 첫 화면·평형 선택에서 새로 들어왔으면 현관·중문부터
     var back = pickReturnView;
     pickReturnView = null;
+    // 'Miri 보기 →'로 처음 들어오는 길은 컨셉이 없는 기본 시안이다.
+    // (컨셉 모드에서 평형 배지로 평형만 바꾸는 길은 back이 있어 컨셉이 그대로 유지된다)
+    if (!back && state.concept) {
+      state.concept = '';
+      save('concept', '');
+    }
     closePick();
     var v = 'entry';
     if (back) {
@@ -7526,6 +7605,9 @@
     var c = null;
     for (var i = 0; i < CONCEPTS.length; i++) if (CONCEPTS[i].id === id) c = CONCEPTS[i];
     if (!c) return;
+    // 컨셉 카드로 들어오면 그 컨셉 모드로 연다 — 현관·거실·주방·욕실 컷이 모두 이 컨셉으로 바뀐다
+    state.concept = id;
+    save('concept', id);
     // 컨셉 카드 금액은 늘 34평(84㎡) 판상형 기준이라, 카드를 눌러 들어가면 그 기준으로 연다.
     // 타사 비교 시트에서 시작할 때만 그 시트에서 고른 평형·구조를 그대로 받는다.
     var tt = TYPES[type] ? type : 'p30';
@@ -7541,6 +7623,10 @@
     // 첫 화면 컨셉 카드로 들어오면 늘 현관·중문부터 시작한다 (거실 아님)
     setView('entry');
     preloadSpace('entry');
+    // 컨셉의 나머지 공간 컷도 미리 받아 둔다 (탭을 누르면 바로 뜨게)
+    preloadSpace('living');
+    preloadSpace('kitchen');
+    preloadSpace('bath');
     document.dispatchEvent(new CustomEvent('miri-enter', { detail: { concept: id } }));
   }
 
@@ -7779,6 +7865,8 @@
 
   function resetAll() {
     KEYS.forEach(function (k) { state[k] = DEFAULT[k]; save(k, DEFAULT[k]); });
+    // RESET은 자재·옵션을 기본값으로 돌리므로 컨셉 모드도 함께 빠져나간다
+    state.concept = ''; save('concept', '');
     ['demol', 'carp', 'r2Use', 'r3Use'].forEach(function (k) { state[k] = DEFAULT[k]; save(k, DEFAULT[k]); });
     state.kitchen = KIT_DEFAULT[state.type] || 'l'; save('kitchen', state.kitchen);
     // 평형(state.type)·구조(state.struct)는 그대로 둔다 — 자재·옵션·연결 조건만 기본값으로
@@ -8672,7 +8760,7 @@
     var key = (img.currentSrc || img.src) + '|' + state.brand + state.counter + state.kwall + state.door;
     if (kitchenPaintedCache[key]) return kitchenPaintedCache[key];
     var bp = basePixels(img);
-    var mask = KITCHEN_MASK[kitchenBaseKey()];
+    var mask = KITCHEN_MASK[kitchenMaskKey()];
     if (!bp || !mask) return img;
     var W = bp.w, H = bp.h;
     var lay = document.createElement('canvas');
@@ -9009,6 +9097,13 @@
     var cpt = t.closest('[data-concept]');
     if (cpt) { applyConcept(cpt.getAttribute('data-concept')); return; }
 
+    if (t.closest('#conceptChip')) {
+      state.concept = '';
+      save('concept', '');
+      render();
+      showToast('컨셉 시안을 닫았어요. 기본 시안으로 돌아갑니다.');
+      return;
+    }
     var pyc = t.closest('[data-intro-type]');
     if (pyc) {
       var pv = pyc.getAttribute('data-intro-type');
