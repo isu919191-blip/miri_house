@@ -1768,7 +1768,7 @@
         <div class="plate-top">
           <svg class="plate-mark" viewBox="0 0 740 540" aria-hidden="true"><defs><linearGradient id="miriMarkB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3C891"/><stop offset="1" stop-color="#D9B97B"/></linearGradient></defs><path fill="url(#miriMarkB)" d="M208 15 411 199 182 408 182 332 329 200 214 94 88 199 88 534 5 533 5 200Z"/><path fill="#F3EFE2" d="M532 15 329 199 558 408 558 332 411 200 526 94 652 199 652 534 735 533 735 200Z"/><path fill="#D4B472" d="M329 199 370 161 411 199 370 237Z"/></svg>
           <div class="plate-txt">
-            <b id="plateModel">MIRI HOUSE · 30PY</b>
+            <b id="plateModel">MIRI HOUSE · 34평</b>
             <span id="plateSub">판상형 84㎡ · LIVING</span>
           </div>
           <div class="plate-code" id="plateCode">LV·111</div>
@@ -5851,7 +5851,7 @@
 
   function quoteScope() {
     if (state.type === 'p10') return '현관 + 거실 + 주방 + 안방 + 방1';
-    return '현관 + 거실 + 주방 + 안방 + 방1·방2' + (hasRoom3() ? '·방3' : '');
+    return '현관 + 거실 + 주방 + 안방 + 방1·' + (state.r2Use === 'dress' ? '드레스룸' : '방2') + (hasRoom3() ? '·방3' : '');
   }
 
   function frameCombo(r) {
@@ -5990,13 +5990,13 @@
     if (t2sp) t2sp.textContent = (state.type !== 'p10' && state.r2Use === 'dress') ? '드레스룸' : '방2';
 
     // 배지
-    $('plateModel').textContent = 'MIRI HOUSE · ' + r.type.code;
+    $('plateModel').textContent = 'MIRI HOUSE · ' + r.type.n;
     var PLATE_SPACE = {
       entry: 'ENTRY', living: 'LIVING', kitchen: 'KITCHEN', master: 'MASTER',
       mbath: 'MASTER BATH', room1: 'ROOM 1', room2: 'ROOM 2', room3: 'ROOM 3', bath: 'BATH', quote: 'QUOTE'
     };
     var plateSpace = state.view === 'quote' ? 'QUOTE' : (state.view === 'props' ? 'PROPS' : (PLATE_SPACE[state.space] || 'LIVING'));
-    $('plateSub').textContent = r.struct.n + ' ' + r.type.size + ' · ' + plateSpace;
+    $('plateSub').textContent = r.type.code + ' · ' + r.struct.n + ' ' + r.type.size + ' · ' + plateSpace;
     $('plateCode').textContent = comboCode(r);
 
     // 뷰어 안내 — 지금 시안이 어느 평형·구조의 몇 컷인지
