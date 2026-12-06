@@ -1880,8 +1880,8 @@
   <aside class="panel">
     <div class="panel-head">
       <div class="tabs" role="tablist" aria-label="공간 선택">
-        <button type="button" class="tab" role="tab" data-tab="entry" aria-selected="false"><i>ENTRY</i><span>현관·중문</span></button>
-        <button type="button" class="tab" role="tab" data-tab="living" aria-selected="true"><i>LIVING</i><span>거실</span></button>
+        <button type="button" class="tab" role="tab" data-tab="entry" aria-selected="true"><i>ENTRY</i><span>현관·중문</span></button>
+        <button type="button" class="tab" role="tab" data-tab="living" aria-selected="false"><i>LIVING</i><span>거실</span></button>
         <button type="button" class="tab" role="tab" data-tab="kitchen" aria-selected="false"><i>KITCHEN</i><span>주방</span></button>
         <button type="button" class="tab" role="tab" data-tab="master" aria-selected="false"><i>MASTER</i><span>안방</span></button>
         <button type="button" class="tab" role="tab" data-tab="room1" aria-selected="false"><i>ROOM 1</i><span>방1</span></button>
@@ -1895,7 +1895,7 @@
     <div class="panel-scroll" id="panelScroll">
 
       <!-- 현관·중문 -->
-      <div class="view" data-view="entry" hidden>
+      <div class="view" data-view="entry">
         <div class="stephead"><span class="kick">CHECK FIRST · 현장 조건</span></div>
         <div class="sitebar" id="siteBarEntry"></div>
         <p class="lead"><b>중문 · 신발장 · 현관 타일 · 방화문 필름</b>을 고르면 현관 시안과 견적이 바로 바뀝니다. 현관은 세대당 1개소 기준이고 여기에 평형 계수만 적용됩니다. 위에서 정한 <b>철거 범위 · 목공 마감 · 추가 옵션</b>은 집 전체 견적에 그대로 더해집니다.</p>
@@ -1904,7 +1904,7 @@
       </div>
 
       <!-- 거실 -->
-      <div class="view" data-view="living">
+      <div class="view" data-view="living" hidden>
         <div class="modelbar">
           <div class="mb-row">
             <span class="mb-k">구조<br>STRUCTURE</span>
@@ -1941,7 +1941,8 @@
 
       <!-- 방3 (45·54평 전용) -->
       <div class="view" data-view="room3" hidden>
-        <p class="lead">방3은 <b>45·54평 전용</b> 방입니다. <b>벽지 · 마루 · 붙박이장 · 조명</b>을 고르면 방3 시안과 견적이 바로 바뀝니다. 10·20·34평에서는 이 탭과 금액이 빠집니다.</p>
+        <div class="pickrow" id="r3UseRow"></div>
+        <p class="lead">방3은 <b>45·54평 전용</b> 방입니다. 위에서 <b>드레스룸</b>으로 바꾸면 시스템 행거·코너장·LED 센서등이 평형 실단가로 함께 잡히고 드레스룸 시안으로 바뀝니다. <b>벽지 · 마루 · 붙박이장 · 조명</b>을 고르면 방3 시안과 견적이 바로 바뀝니다. 10·20·34평에서는 이 탭과 금액이 빠집니다.</p>
         <div id="cardsRoom3"></div>
         <div class="minisum" data-minisum="room3"></div>
       </div>
@@ -1949,7 +1950,7 @@
       <!-- 방2 -->
       <div class="view" data-view="room2" hidden>
         <div class="pickrow" id="r2UseRow"></div>
-        <p class="lead">방2는 <b>일반 침실</b>이 기본이고, 위에서 <b>드레스룸</b>으로 바꾸면 시스템 행거·코너장·LED 센서등이 평형 실단가로 함께 잡힙니다. <b>벽지 · 마루 · 붙박이장 · 조명</b>을 고르면 방2 시안과 견적이 바로 바뀝니다.</p>
+        <p class="lead"><span id="r2LeadBed">방2는 <b>일반 침실</b>이 기본이고, 위에서 <b>드레스룸</b>으로 바꾸면 시스템 행거·코너장·LED 센서등이 평형 실단가로 함께 잡힙니다.</span><span id="r2LeadFixed" hidden>방2는 <b>일반 침실</b>로 고정입니다 — 드레스룸은 <b>방3</b> 탭에서 고릅니다.</span> <b>벽지 · 마루 · 붙박이장 · 조명</b>을 고르면 방2 시안과 견적이 바로 바뀝니다.</p>
         <div id="cardsRoom2"></div>
         <div class="minisum" data-minisum="room2"></div>
       </div>
@@ -3881,7 +3882,7 @@
     r3Wall: 'same', r3Floor: 'same', r3Closet: 'none', r3Light: 'flat',
     doorHandle: 'keep', switchPlate: 'keep',
     baseboard: '1', removal: '1', swt: '1', fridge: '0', drawer: '1', vat: '1',
-    demol: 'full', carp: 'cove', kitchen: 'l', r2Use: 'bed',
+    demol: 'full', carp: 'cove', kitchen: 'l', r2Use: 'bed', r3Use: 'bed',
     sash: '0', aircon: '0', balcony: '0'
   };
   // 소품은 기본 '없음' — 고르면 그 금액만 더해진다
@@ -3988,7 +3989,8 @@
   /* ═══════════ 2. 상태 ═══════════ */
 
   var LS = 'cfg2_';
-  var state = { view: 'living', space: 'living', type: 'p30', struct: 'pan', acc: '', propsPrev: 'living' };
+  // 시작 탭은 현관·중문 — 평형을 골라 3번째 화면으로 들어오면 늘 여기서 시작한다
+  var state = { view: 'entry', space: 'entry', type: 'p30', struct: 'pan', acc: '', propsPrev: 'living' };
   // 소품 탭에서 미리보는 공간 — 거실 / 주방 / 욕실 / 현관
   var PROP_PREVIEW = ['living', 'kitchen', 'bath', 'entry'];
   var PROP_SPACE_KR = { living: '거실', kitchen: '주방', bath: '욕실', entry: '현관' };
@@ -4041,10 +4043,18 @@
   if (!CARP[state.carp]) state.carp = DEFAULT.carp;
   state.r2Use = readStored('r2Use', 'bed');
   if (state.r2Use !== 'bed' && state.r2Use !== 'dress') state.r2Use = 'bed';
+  state.r3Use = readStored('r3Use', 'bed');
+  if (state.r3Use !== 'bed' && state.r3Use !== 'dress') state.r3Use = 'bed';
   state.kitchen = readStored('kitchen', KIT_DEFAULT[state.type]);
   if (!KITCHENS[state.kitchen]) state.kitchen = KIT_DEFAULT[state.type];
   state.struct = readStored('struct', 'pan');
   if (!STRUCTS[state.struct]) state.struct = 'pan';
+
+  // 45·54평의 드레스룸은 방3에서 고른다 — 예전에 방2에서 고른 드레스룸은 방3으로 옮겨 온다
+  if (state.type === 'p40' || state.type === 'p50') {
+    if (state.r3Use === 'bed' && state.r2Use === 'dress') { state.r3Use = 'dress'; save('r3Use', 'dress'); }
+    if (state.r2Use !== 'bed') { state.r2Use = 'bed'; save('r2Use', 'bed'); }
+  }
 
   state.mode = read('reqMode', DEF_CONNECT.mode);
   if (!CONNECT.mode[state.mode]) state.mode = DEF_CONNECT.mode;
@@ -4128,6 +4138,10 @@
   function isRoom(sp) { return sp === 'room1' || sp === 'room2' || sp === 'room3'; }
   function roomPrefix(sp) { return sp === 'room3' ? 'r3' : (sp === 'room2' ? 'r2' : 'r1'); }
   function hasRoom3() { return state.type === 'p40' || state.type === 'p50'; }
+
+  // 방 용도 — 25·34평은 방2에서, 45·54평은 방3에서 고른다 (두 선택이 섞이지 않게 나눠 둔다)
+  function r2IsDress() { return state.r2Use === 'dress' && state.type !== 'p10' && !hasRoom3(); }
+  function r3IsDress() { return state.r3Use === 'dress' && hasRoom3(); }
   function catOf(id) {
     var g = GROUPS[id];
     return (g && g.cat) ? g.cat : null;
@@ -4471,12 +4485,22 @@
       groups.splice(r3idx + 1, 0, roomGroup('방3', 'r3Wall', 'r3Floor', 'r3Closet', 'r3Light'));
     }
     // 방2 용도 — 드레스룸이면 이름을 바꾸고 시스템 행거·코너장을 평형 실단가로 더한다
-    if (state.r2Use === 'dress' && state.type !== 'p10') {
+    if (r2IsDress()) {
       groups.forEach(function (g) {
         if (g.n !== '방2') return;
         g.n = '드레스룸';
         g.sub = '시스템 행거 · 코너장 · ' + g.sub;
         g.lines.push({ k: '드레스룸 시스템 행거 · 코너장', s: '시스템 행거 + 코너 수납 + LED 센서등 · ' + typeObj().n,
+                       v: (R2USE[state.type] || 0) * 10000, off: false });
+      });
+    }
+    // 45·54평은 방3에서 고르는 드레스룸 — 같은 실단가를 방3에 붙인다
+    if (r3IsDress()) {
+      groups.forEach(function (g) {
+        if (g.n !== '방3') return;
+        g.n = '드레스룸';
+        g.sub = '방3 · 시스템 행거 · 코너장 · ' + g.sub;
+        g.lines.push({ k: '드레스룸 시스템 행거 · 코너장 (방3)', s: '시스템 행거 + 코너 수납 + LED 센서등 · ' + typeObj().n,
                        v: (R2USE[state.type] || 0) * 10000, off: false });
       });
     }
@@ -4622,7 +4646,8 @@
   function roomImgPath(sp) {
     var dark = floorToneFor(sp) === 'walnut';
     if (sp === 'master') return 'images/master-' + (dark ? 'dark' : 'light') + '.webp';
-    if (sp === 'room2' && state.r2Use === 'dress' && state.type !== 'p10') return 'images/room2-dressroom.webp';
+    if (sp === 'room2' && r2IsDress()) return 'images/room2-dressroom.webp';
+    if (sp === 'room3' && r3IsDress()) return 'images/room2-dressroom.webp';
     var base = sp === 'room1' ? 'room1' : 'room2';   // 방3은 방2(빈방) 컷을 그대로 쓴다
     return 'images/' + base + '-' + (dark ? 'dark' : 'light') + '.webp';
   }
@@ -5886,7 +5911,7 @@
 
   function quoteScope() {
     if (state.type === 'p10') return '현관 + 거실 + 주방 + 안방 + 방1';
-    return '현관 + 거실 + 주방 + 안방 + 방1·' + (state.r2Use === 'dress' ? '드레스룸' : '방2') + (hasRoom3() ? '·방3' : '');
+    return '현관 + 거실 + 주방 + 안방 + 방1·' + (r2IsDress() ? '드레스룸' : '방2') + (hasRoom3() ? '·' + (r3IsDress() ? '드레스룸' : '방3') : '');
   }
 
   function frameCombo(r) {
@@ -5900,7 +5925,7 @@
     if (isRoom(state.space)) {
       var ri = state.space === 'room3' ? 3 : (state.space === 'room2' ? 2 : 1);
       var rp = ri === 3 ? r.r3 : (ri === 2 ? r.r2 : r.r1);
-      var rn = (ri === 2 && state.r2Use === 'dress') ? '드레스룸' : ('방' + ri);
+      var rn = (ri === 2 && r2IsDress()) ? '드레스룸' : (ri === 3 && r3IsDress()) ? '드레스룸' : ('방' + ri);
       return rn + ' · ' + rp.wall.n + ' · ' + rp.floor.n + ' · ' + rp.closet.n;
     }
     return r.wall.cd + ' · ' + r.floor.cd + ' · ' + r.art.n;
@@ -5982,19 +6007,33 @@
       }).join('') + '</div>';
   }
 
-  /* 방2 용도 — 일반 침실 / 드레스룸 (18평은 방2가 없어 이 줄을 쓰지 않는다) */
-  function renderR2Row(r) {
-    var box = $('r2UseRow');
-    if (!box) return;
+  /* 방 용도 — 일반 침실 / 드레스룸.
+     25·34평은 방2에서, 45·54평은 방3에서 고른다. 18평은 방2가 없다. */
+  function useRowHTML(attr, cur) {
     var add = R2USE[state.type] || 0;
-    box.innerHTML =
-      '<span class="pr-k">방 용도 <small>드레스룸은 시스템 행거·코너장 기준</small></span>' +
+    return '<span class="pr-k">방 용도 <small>드레스룸은 시스템 행거·코너장 기준</small></span>' +
       '<div class="pr-chips">' +
-        '<button type="button" class="pr-chip" data-r2use="bed" aria-pressed="' + (state.r2Use === 'bed' ? 'true' : 'false') + '">' +
+        '<button type="button" class="pr-chip" data-' + attr + '="bed" aria-pressed="' + (cur === 'bed' ? 'true' : 'false') + '">' +
           '<b>일반 침실</b><small>기본 · +0원</small></button>' +
-        '<button type="button" class="pr-chip" data-r2use="dress" aria-pressed="' + (state.r2Use === 'dress' ? 'true' : 'false') + '">' +
+        '<button type="button" class="pr-chip" data-' + attr + '="dress" aria-pressed="' + (cur === 'dress' ? 'true' : 'false') + '">' +
           '<b>드레스룸</b><small>시스템 행거 · +' + add + '만</small></button>' +
       '</div>';
+  }
+  function renderR2Row(r) {
+    var box = $('r2UseRow');
+    var leadBed = $('r2LeadBed'), leadFixed = $('r2LeadFixed');
+    if (leadBed) leadBed.hidden = hasRoom3();
+    if (leadFixed) leadFixed.hidden = !hasRoom3();
+    if (!box) return;
+    // 45·54평 방2는 일반 침실 고정 — 드레스룸은 방3에서 고른다
+    if (hasRoom3() || state.type === 'p10') { box.innerHTML = ''; return; }
+    box.innerHTML = useRowHTML('r2use', state.r2Use);
+  }
+  function renderR3Row(r) {
+    var box = $('r3UseRow');
+    if (!box) return;
+    if (!hasRoom3()) { box.innerHTML = ''; return; }
+    box.innerHTML = useRowHTML('r3use', state.r3Use);
   }
 
   function render() {
@@ -6041,6 +6080,7 @@
     renderSiteBar(r);
     renderKitchenRow(r);
     renderR2Row(r);
+    renderR3Row(r);
     // 금액은 하단 노란 CTA 버튼에서 보여 준다 (상단 CURRENT SPEC 바에는 금액을 두지 않는다)
     var ctaA = $('ctaAmount');
     if (ctaA) ctaA.textContent = won(r.grand);
@@ -6254,11 +6294,12 @@
       row('방1', r.r1.wall.s + ' · ' + r.r1.floor.s + ' · ' + r.r1.closet.s + ' · ' + r.r1.light.s);
     // 18평는 원룸형 — 방2가 없는 구성이라 견적 요약에서도 뺀다
     if (state.type !== 'p10') {
-      specRows += row(R2_NAME[state.r2Use] || '일반 침실', r.r2.wall.s + ' · ' + r.r2.floor.s + ' · ' + r.r2.closet.s + ' · ' + r.r2.light.s +
-        (state.r2Use === 'dress' ? ' · 시스템 행거·코너장 +' + (R2USE[state.type] || 0) + '만' : ''));
+      specRows += row(r2IsDress() ? '드레스룸' : '일반 침실', r.r2.wall.s + ' · ' + r.r2.floor.s + ' · ' + r.r2.closet.s + ' · ' + r.r2.light.s +
+        (r2IsDress() ? ' · 시스템 행거·코너장 +' + (R2USE[state.type] || 0) + '만' : ''));
     }
     if (hasRoom3()) {
-      specRows += row('방3', r.r3.wall.s + ' · ' + r.r3.floor.s + ' · ' + r.r3.closet.s + ' · ' + r.r3.light.s);
+      specRows += row(r3IsDress() ? '드레스룸 (방3)' : '방3', r.r3.wall.s + ' · ' + r.r3.floor.s + ' · ' + r.r3.closet.s + ' · ' + r.r3.light.s +
+        (r3IsDress() ? ' · 시스템 행거·코너장 +' + (R2USE[state.type] || 0) + '만' : ''));
     }
     specRows +=
       row('방문 손잡이', r.dh.s + ' · ' + r.doorCount + '틀 × ' + shortMan(r.dh.c)) +
@@ -6367,11 +6408,14 @@
         ? '<div class="fs-grp"><h4>방1</h4>' +
             '<div class="fs-r"><span class="k">방1</span><span class="v">' + r.r1.wall.n + ' · ' + r.r1.floor.n + ' · ' + r.r1.closet.n + ' · ' + r.r1.light.n + '</span></div>' +
           '</div>'
-        : '<div class="fs-grp"><h4>방1 · ' + (state.r2Use === 'dress' ? '드레스룸' : '방2') + '</h4>' +
+        : '<div class="fs-grp"><h4>방1 · ' + (r2IsDress() ? '드레스룸' : '방2') + '</h4>' +
             '<div class="fs-r"><span class="k">방1</span><span class="v">' + r.r1.wall.n + ' · ' + r.r1.floor.n + ' · ' + r.r1.closet.n + ' · ' + r.r1.light.n + '</span></div>' +
-            '<div class="fs-r"><span class="k">' + (state.r2Use === 'dress' ? '드레스룸' : '방2') + '</span><span class="v">' + r.r2.wall.n + ' · ' + r.r2.floor.n + ' · ' + r.r2.closet.n + ' · ' + r.r2.light.n + '</span></div>' +
+            '<div class="fs-r"><span class="k">' + (r2IsDress() ? '드레스룸' : '방2') + '</span><span class="v">' + r.r2.wall.n + ' · ' + r.r2.floor.n + ' · ' + r.r2.closet.n + ' · ' + r.r2.light.n + '</span></div>' +
           '</div>') +
-      (hasRoom3() ? '<div class="fs-grp"><h4>방3 · ' + r.type.n + '</h4>' +
+      (hasRoom3() ? '<div class="fs-grp"><h4>방3 · ' + (r3IsDress() ? '드레스룸' : r.type.n) + '</h4>' +
+        '<div class="fs-r"><span class="k">용도</span><span class="v">' + (r3IsDress()
+          ? '드레스룸 · 시스템 행거 + 코너 수납 + LED 센서등 · +' + (R2USE[state.type] || 0) + '만'
+          : '일반 침실') + '</span></div>' +
         '<div class="fs-r"><span class="k">벽지</span><span class="v">' + r.r3.wall.s + '</span></div>' +
         '<div class="fs-r"><span class="k">마루</span><span class="v">' + r.r3.floor.s + '</span></div>' +
         '<div class="fs-r"><span class="k">붙박이장</span><span class="v">' + r.r3.closet.s + '</span></div>' +
@@ -7110,8 +7154,8 @@
       '· 욕실 (' + r.room.n + ') | 타일 ' + r.tile.s + ' / 연계 ' + (r.tile.fx || '—') + ' / 도기·수전 ' + r.bathFix.s + ' / 줄눈 ' + r.bathJoint.s + ' / 시안 ' + (state.bathRoom === '2' ? '샤워부스' : '욕조'),
       '· 안방 | 벽지 ' + r.mWall.s + ' / 마루 ' + r.mFloor.s + ' / 붙박이장 ' + r.mCloset.s + ' / 조명 ' + r.mLight.s,
       '· 방1 | 벽지 ' + r.r1.wall.s + ' / 마루 ' + r.r1.floor.s + ' / 붙박이장 ' + r.r1.closet.s + ' / 조명 ' + r.r1.light.s,
-      (state.type === 'p10' ? '' : '· ' + (R2_NAME[state.r2Use] || '일반 침실') + ' (방2) | 벽지 ' + r.r2.wall.s + ' / 마루 ' + r.r2.floor.s + ' / 붙박이장 ' + r.r2.closet.s + ' / 조명 ' + r.r2.light.s + (state.r2Use === 'dress' ? ' / 시스템 행거·코너장 +' + (R2USE[state.type] || 0) + '만' : '')),
-      (hasRoom3() ? '· 방3 (' + r.type.n + ') | 벽지 ' + r.r3.wall.s + ' / 마루 ' + r.r3.floor.s + ' / 붙박이장 ' + r.r3.closet.s + ' / 조명 ' + r.r3.light.s : ''),
+      (state.type === 'p10' ? '' : '· ' + (r2IsDress() ? '드레스룸' : '일반 침실') + ' (방2) | 벽지 ' + r.r2.wall.s + ' / 마루 ' + r.r2.floor.s + ' / 붙박이장 ' + r.r2.closet.s + ' / 조명 ' + r.r2.light.s + (r2IsDress() ? ' / 시스템 행거·코너장 +' + (R2USE[state.type] || 0) + '만' : '')),
+      (hasRoom3() ? '· ' + (r3IsDress() ? '드레스룸' : '방3') + ' (' + r.type.n + ') | ' + (r3IsDress() ? '방 용도 드레스룸 / 시스템 행거·코너장 +' + (R2USE[state.type] || 0) + '만 / ' : '') + '벽지 ' + r.r3.wall.s + ' / 마루 ' + r.r3.floor.s + ' / 붙박이장 ' + r.r3.closet.s + ' / 조명 ' + r.r3.light.s : ''),
       '· 문손잡이 | ' + (state.doorHandle === 'keep' ? '기존 유지' : r.dh.s + ' · ' + r.doorCount + '틀 × ' + shortMan(r.dh.c)),
       '· 스위치·콘센트 | ' + (state.switchPlate === 'keep' ? '기존 유지 (표준 교체 포함)' : r.swp.s + ' · ' + r.swPoints + '포인트 × ' + shortMan(r.swp.c)),
       '· 철거 | ' + (DEMOL[state.demol] || DEMOL.full).n + ' · ' + (DEMOL[state.demol] || DEMOL.full).s,
@@ -7445,11 +7489,11 @@
   }
 
   function enterFromPick(kind) {
-    // 배지에서 열었으면 보던 탭으로, 첫 화면에서 들어왔으면 거실부터
+    // 배지에서 열었으면 보던 탭으로, 첫 화면·평형 선택에서 새로 들어왔으면 현관·중문부터
     var back = pickReturnView;
     pickReturnView = null;
     closePick();
-    var v = 'living';
+    var v = 'entry';
     if (back) {
       var tb = document.querySelector('.tab[data-tab="' + back + '"]');
       v = (tb && !tb.hidden) ? back : (state.view || 'living');
@@ -7664,8 +7708,18 @@
 
   function setType(t) {
     if (!TYPES[t] || state.type === t) return;
+    var from = state.type;
     state.type = t; save('type', t);
     state.kitchen = KIT_DEFAULT[t] || 'l'; save('kitchen', state.kitchen);
+    // 드레스룸은 한 집에 하나 — 방2(25·34평) ↔ 방3(45·54평)로 고른 쪽을 옮겨 다니다
+    var wasR3 = (from === 'p40' || from === 'p50'), toR3 = (t === 'p40' || t === 'p50');
+    if (toR3 && !wasR3) {
+      if (state.r2Use === 'dress') { state.r3Use = 'dress'; save('r3Use', 'dress'); }
+      if (state.r2Use !== 'bed') { state.r2Use = 'bed'; save('r2Use', 'bed'); }
+    } else if (!toR3 && wasR3) {
+      if (state.r3Use === 'dress') { state.r2Use = 'dress'; save('r2Use', 'dress'); }
+      if (state.r3Use !== 'bed') { state.r3Use = 'bed'; save('r3Use', 'bed'); }
+    }
     // 18평는 원룸·소형 투룸이라 방2 탭을 쓰지 않는다
     if (state.type === 'p10' && state.view === 'room2') { setView('room1'); return; }
     if (!hasRoom3() && state.view === 'room3') { setView(state.type === 'p10' ? 'room1' : 'room2'); return; }
@@ -7705,7 +7759,7 @@
 
   function resetAll() {
     KEYS.forEach(function (k) { state[k] = DEFAULT[k]; save(k, DEFAULT[k]); });
-    ['demol', 'carp', 'r2Use'].forEach(function (k) { state[k] = DEFAULT[k]; save(k, DEFAULT[k]); });
+    ['demol', 'carp', 'r2Use', 'r3Use'].forEach(function (k) { state[k] = DEFAULT[k]; save(k, DEFAULT[k]); });
     state.kitchen = KIT_DEFAULT[state.type] || 'l'; save('kitchen', state.kitchen);
     // 평형(state.type)·구조(state.struct)는 그대로 둔다 — 자재·옵션·연결 조건만 기본값으로
     if (state.view === 'room3' && !hasRoom3()) { state.view = 'room2'; state.space = 'room2'; }
@@ -8037,8 +8091,8 @@
       { sc: 'room1',   en: 'ROOM 1',  kr: '방 1' }
     ];
     // 18평는 원룸형이라 방2 컷을 넣지 않는다
-    if (state.type !== 'p10') list.push({ sc: 'room2', en: 'ROOM 2', kr: '방 2' });
-    if (hasRoom3()) list.push({ sc: 'room3', en: 'ROOM 3', kr: '방 3' });
+    if (state.type !== 'p10') list.push({ sc: 'room2', en: 'ROOM 2', kr: r2IsDress() ? '드레스룸' : '방 2' });
+    if (hasRoom3()) list.push({ sc: 'room3', en: 'ROOM 3', kr: r3IsDress() ? '드레스룸 (방 3)' : '방 3' });
     list.push({ sc: 'bath',  en: 'BATH',   kr: '욕실' });
     return list;
   }
@@ -8056,8 +8110,8 @@
     if (sc === 'kitchen') return r.door.n + ' · ' + r.counter.n;
     if (sc === 'master') return roomWallName(r.mWall, r) + ' · ' + closetLabel(r.mCloset);
     if (sc === 'room1') return roomWallName(r.r1.wall, r) + ' · ' + closetLabel(r.r1.closet);
-    if (sc === 'room2') return roomWallName(r.r2.wall, r) + ' · ' + closetLabel(r.r2.closet);
-    if (sc === 'room3') return r.r3 ? (roomWallName(r.r3.wall, r) + ' · ' + closetLabel(r.r3.closet)) : '';
+    if (sc === 'room2') return roomWallName(r.r2.wall, r) + ' · ' + closetLabel(r.r2.closet) + (r2IsDress() ? ' · 드레스룸' : '');
+    if (sc === 'room3') return r.r3 ? (roomWallName(r.r3.wall, r) + ' · ' + closetLabel(r.r3.closet) + (r3IsDress() ? ' · 드레스룸' : '')) : '';
     if (sc === 'bath') return r.tile.n + ' · ' + r.bathFix.n + ' · ' + r.room.n;
     return r.wall.n + ' · ' + r.floor.n;
   }
@@ -8369,11 +8423,12 @@
       ['방 1', r.r1.wall.n + ' · ' + r.r1.floor.n + ' · ' + r.r1.closet.n + ' · ' + r.r1.light.n]
     ];
     if (state.type !== 'p10') {
-      specs.push([R2_NAME[state.r2Use] || '방 2', r.r2.wall.n + ' · ' + r.r2.floor.n + ' · ' + r.r2.closet.n + ' · ' + r.r2.light.n +
-        (state.r2Use === 'dress' ? ' · 시스템 행거 +' + (R2USE[state.type] || 0) + '만' : '')]);
+      specs.push([r2IsDress() ? '드레스룸' : '방 2', r.r2.wall.n + ' · ' + r.r2.floor.n + ' · ' + r.r2.closet.n + ' · ' + r.r2.light.n +
+        (r2IsDress() ? ' · 시스템 행거 +' + (R2USE[state.type] || 0) + '만' : '')]);
     }
     if (hasRoom3() && r.r3) {
-      specs.push(['방 3 (' + r.type.n + ')', r.r3.wall.n + ' · ' + r.r3.floor.n + ' · ' + r.r3.closet.n + ' · ' + r.r3.light.n]);
+      specs.push(['방 3 (' + (r3IsDress() ? '드레스룸' : r.type.n) + ')', r.r3.wall.n + ' · ' + r.r3.floor.n + ' · ' + r.r3.closet.n + ' · ' + r.r3.light.n +
+        (r3IsDress() ? ' · 시스템 행거 +' + (R2USE[state.type] || 0) + '만' : '')]);
     }
     specs.push(['문손잡이', r.dh.n]);
     specs.push(['스위치·콘센트', r.swp.n]);
@@ -8731,7 +8786,9 @@
       ['문', d ? d.n + (md ? ' · ' + md.n : '') : '—', ''],
       ['욕실', r.tile.n + ' · ' + r.bathFix.n + ' · ' + r.bathJoint.n + ' · ' + r.room.n + ' (' + (state.bathRoom === '2' ? '샤워부스 컷' : '욕조 컷') + ')', '']
     ];
-    if (state.type !== 'p10') rows.push(['방2 용도', (R2_NAME[state.r2Use] || '일반 침실') + (state.r2Use === 'dress' ? ' · 시스템 행거 +' + (R2USE[state.type] || 0) + '만' : ''), '']);
+    if (state.type !== 'p10') rows.push([hasRoom3() ? '방3 용도' : '방2 용도', (hasRoom3()
+      ? (r3IsDress() ? '드레스룸' : '일반 침실') + (r3IsDress() ? ' · 시스템 행거 +' + (R2USE[state.type] || 0) + '만' : '')
+      : (r2IsDress() ? '드레스룸' : '일반 침실') + (r2IsDress() ? ' · 시스템 행거 +' + (R2USE[state.type] || 0) + '만' : '')), '']);
     rows.push(['추가 옵션', ['sash', 'aircon', 'balcony'].filter(function (k) { return on(k); }).map(function (k) { return OPT_LABEL[k].n; }).join(' · ') || '없음', '']);
     rows.push(['소품', propNames(' · '), '']);
     rows.push(['견적', won(r.grand) + '만원 · ' + (on('vat') ? 'VAT 포함' : 'VAT 별도') + ' · ' + T.n + ' 기준', 'is-sum']);
@@ -8855,6 +8912,8 @@
     if (ktg) { var kv = ktg.getAttribute('data-kitchen'); if (KITCHENS[kv] && state.kitchen !== kv) { state.kitchen = kv; save('kitchen', kv); render(); preloadSpace('kitchen'); } return; }
     var r2g = t.closest('[data-r2use]');
     if (r2g) { var rv = r2g.getAttribute('data-r2use'); if (state.r2Use !== rv) { state.r2Use = rv; save('r2Use', rv); render(); } return; }
+    var r3g = t.closest('[data-r3use]');
+    if (r3g) { var rv3 = r3g.getAttribute('data-r3use'); if (state.r3Use !== rv3) { state.r3Use = rv3; save('r3Use', rv3); render(); preloadSpace('room3'); } return; }
     var opg = t.closest('[data-opt]');
     if (opg) { var ov = opg.getAttribute('data-opt'); if (ov) { state[ov] = on(ov) ? '0' : '1'; save(ov, state[ov]); render(); } return; }
 
