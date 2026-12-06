@@ -6065,9 +6065,9 @@
       tabs[i].setAttribute('aria-selected', String(tk === state.view && (tk !== 'room3' || r3on)));
     }
 
-    // 방2 탭 이름 — 드레스룸으로 바꾸면 탭도 드레스룸으로
+    // 방2 탭 이름 — 드레스룸을 골라도 상단 탭은 항상 '방2'로 고정 (용도는 탭 안 옵션에서 확인)
     var t2sp = document.querySelector('.tab[data-tab="room2"] span');
-    if (t2sp) t2sp.textContent = (state.type !== 'p10' && state.r2Use === 'dress') ? '드레스룸' : '방2';
+    if (t2sp && t2sp.textContent !== '방2') t2sp.textContent = '방2';
 
     // 배지
     $('plateModel').textContent = 'MIRI HOUSE · ' + r.type.n;
