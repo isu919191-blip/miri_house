@@ -7576,9 +7576,15 @@
     });
   }
 
-  /* 18평은 기본 베이스에서 시작한다 — 평형 선택으로 새로 들어올 때와 RESET 때 */
+  /* 18평은 기본 베이스에서 시작한다 — 평형 선택으로 새로 들어올 때와 RESET 때.
+     저장값(지난 세션의 소품·자재)까지 기본값으로 깔고 BASE10을 덮어써서,
+     어느 기기에서 열어도 18평은 늘 같은 '기본 올수리'에서 시작한다. */
   function applyBase10() {
-    setStateMap(BASE10);
+    var map = {};
+    KEYS.forEach(function (k) { map[k] = DEFAULT[k]; });
+    ['demol', 'carp', 'r2Use', 'r3Use'].forEach(function (k) { map[k] = DEFAULT[k]; });
+    Object.keys(BASE10).forEach(function (k) { map[k] = BASE10[k]; });
+    setStateMap(map);
     state.kitchen = 'line'; save('kitchen', 'line');
   }
   /* 18평 기본 베이스에서 다른 평형으로 넘어갈 때는 그 평형의 완성 스펙으로 연다
