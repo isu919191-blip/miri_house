@@ -219,7 +219,7 @@
     position: absolute; left: 13px; right: 13px; bottom: 11px; z-index: 3;
     display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
   }
-  .finfo-l { min-width: 0; }
+  .finfo-l { flex: 1 1 auto; min-width: 0; }
   .finfo-l .fk {
     display: block;
     font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
@@ -247,26 +247,12 @@
     60% { transform: scale(1.18); }
     100% { transform: scale(1); }
   }
-  .finfo-r { text-align: right; flex: none; }
-  .finfo-r .fk {
-    display: block;
-    font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
-    font-size: 8px; letter-spacing: 0.24em; color: #8d949e; text-transform: uppercase;
-  }
-  .fnum { display: flex; align-items: baseline; gap: 3px; justify-content: flex-end; }
-  .fnum b {
-    font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
-    font-size: 27px; font-weight: 600; line-height: 1; letter-spacing: 0.01em;
-    font-variant-numeric: tabular-nums;
-  }
-  .fnum i { font-style: normal; font-size: 10px; color: #b7bcc4; }
-
   /* ══════════════ panel ══════════════ */
   .panel { background: var(--panel); }
 
   .panel-head { position: sticky; top: var(--vh, 220px); z-index: 35; background: #0b0c0e; }
 
-  /* 공간 9개 + 소품 + 견적 = 11탭 — 좁은 화면에서는 가로 스크롤하고,
+  /* 공간 9개 + 소품 = 10탭 — 좁은 화면에서는 가로 스크롤하고,
      오른쪽 끝에 더 있다는 것을 페이드로 알린다 */
   .tabs {
     display: flex; border-bottom: 1px solid var(--line);
@@ -830,6 +816,23 @@
   }
   .cta span { font-size: 10.5px; font-weight: 600; letter-spacing: -0.02em; opacity: 0.72; }
   .cta i { margin-left: auto; font-style: normal; font-size: 13px; opacity: 0.8; }
+  /* 하단 노란 버튼 — 지금 조합의 실시간 총액 (모바일 컴팩트 규칙보다 우선하도록 .cta .cta-amt 로 잡음) */
+  .cta .cta-amt {
+    margin-left: auto; display: flex; align-items: baseline; gap: 2px; flex: none;
+    opacity: 1;
+  }
+  .cta .cta-amt b {
+    font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+    font-size: 21px; font-weight: 700; line-height: 1; letter-spacing: 0.01em;
+    font-variant-numeric: tabular-nums; color: #0b0c0e;
+  }
+  .cta .cta-amt i { margin-left: 1px; font-style: normal; font-size: 11px; font-weight: 700; opacity: 0.78; letter-spacing: -0.01em; }
+  .cta .cta-amt em {
+    margin-left: 7px; font-style: normal;
+    font-family: 'Pretendard', sans-serif;
+    font-size: 8px; font-weight: 600; letter-spacing: 0.01em; opacity: 0.52;
+  }
+  .cta-go { margin-left: 6px; font-size: 14px; font-weight: 700; opacity: 0.85; }
   .cta.white { background: #ffffff; color: #0b0c0e; }
   .cta.yellow { background: var(--y); color: #0b0c0e; }
   .cta.white:active { background: #ededed; }
@@ -933,10 +936,8 @@
     .ubtn { font-size: 10px; padding: 8px 10px; }
     .ubtn em { font-size: 10px; }
     .finfo { left: 24px; right: 24px; bottom: 20px; }
-    .finfo-l .fk, .finfo-r .fk { font-size: 9px; }
+    .finfo-l .fk { font-size: 9px; }
     .finfo-l .fv { font-size: 12.5px; margin-top: 4px; }
-    .fnum b { font-size: 34px; }
-    .fnum i { font-size: 11px; }
 
     .panel { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; background: var(--panel); }
     .panel-head { position: static; }
@@ -1702,20 +1703,7 @@
     .loupe-lead { top: 34px; left: -20px; width: 21px; }
     .loupe-zoom { display: none; }
   }
-  .tabjump {
-    display: none; position: absolute; right: 0; top: 0; bottom: 0; z-index: 3;
-    width: 48px; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
-    background: linear-gradient(90deg, rgba(11,12,14,0) 0%, #0b0c0e 34%);
-    border-left: 1px solid rgba(255,255,255,0.07);
-    color: var(--y);
-  }
-  .tabjump span { font-size: 10px; font-weight: 800; letter-spacing: -0.01em; }
-  .tabjump small {
-    font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
-    font-size: 7px; font-weight: 600; letter-spacing: 0.14em; color: #7b808a;
-  }
-
-  /* ══════ 모바일 컴팩트 (≤939px) — 하단 CTA 1줄 · 견적 바로가기 · 돋보기 축소 ══════ */
+  /* ══════ 모바일 컴팩트 (≤939px) — 하단 CTA 1줄 · 돋보기 축소 ══════ */
   @media (max-width: 939px) {
     .cta-bar {
       grid-template-columns: 1fr; gap: 0;
@@ -1730,9 +1718,7 @@
     .cta i { display: inline; font-size: 13px; }
     .panel-scroll { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
 
-    .tabs { padding-right: 54px; }
-    .tabjump { display: flex; }
-    .tab { padding: 7px 8px 8px; }
+    .tab { padding: 7px 6px 8px; }
     .tab i { font-size: 7.2px; letter-spacing: 0.15em; }
     .tab span { font-size: 10.5px; }
 
@@ -1876,9 +1862,6 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 3v5h5" fill="none" stroke="currentColor" stroke-width="2"></path></svg>
           <span id="resetLabel">RESET</span>
         </button>
-        <button type="button" class="ubtn" id="vatBtn" aria-checked="false">
-          <span>VAT</span><em id="vatState">별도</em>
-        </button>
       </div>
 
       <div class="finfo">
@@ -1888,10 +1871,6 @@
             <span class="chips-sw" id="specChips" aria-hidden="true"></span>
             <span class="fv" id="frameCombo">웜 화이트 · 600 마블스퀘어 · 도배 마감</span>
           </div>
-        </div>
-        <div class="finfo-r">
-          <span class="fk">ESTIMATED</span>
-          <span class="fnum"><b id="frameTotal">3,820</b><i>만원</i></span>
         </div>
       </div>
     </div>
@@ -1910,9 +1889,7 @@
         <button type="button" class="tab" role="tab" data-tab="room3" aria-selected="false" hidden><i>ROOM 3</i><span>방3</span></button>
         <button type="button" class="tab" role="tab" data-tab="bath" aria-selected="false"><i>BATH</i><span>욕실</span></button>
         <button type="button" class="tab" role="tab" data-tab="props" aria-selected="false"><i>PROPS</i><span>인테리어 소품</span></button>
-        <button type="button" class="tab" role="tab" data-tab="quote" aria-selected="false"><i>QUOTE</i><span>견적 · 연결</span></button>
       </div>
-      <button type="button" class="tabjump" id="tabJump" aria-label="견적·연결 바로가기"><span>견적</span><small>QUOTE</small></button>
     </div>
 
     <div class="panel-scroll" id="panelScroll">
@@ -2146,8 +2123,10 @@
     <p class="pynote" id="pyNote">대표 국민평수 기준 견적입니다. 실제 평수가 다르면 공급 1평당 약 ±110만~130만 원(자재·시공 포함) 정도 차이 납니다.</p>
 
     <div class="cta-bar">
-      <button type="button" class="cta yellow" id="ctaCard">
-        <b class="cta-one">내집 구경하기</b><i>→</i>
+      <button type="button" class="cta yellow" id="ctaCard" aria-label="내집 구경하기 · 지금 조합 견적 확인">
+        <b class="cta-one">내집 구경하기</b>
+        <span class="cta-amt"><b id="ctaAmount">3,820</b><i>만원</i><em id="ctaVat">VAT 포함</em></span>
+        <span class="cta-go" aria-hidden="true">→</span>
       </button>
     </div>
   </aside>
@@ -4050,6 +4029,9 @@
                          : (v === '0' || v === '1');
     state[k] = ok ? v : DEFAULT[k];
   });
+  // VAT 토글 버튼은 없앴다 — 금액은 항상 VAT 포함(실소비자 기준)으로 계산한다.
+  // 예전에 '별도'로 저장된 값이 남아 있어도 무시한다.
+  state.vat = '1';
 
   state.type = readStored('type', 'p30');
   if (!TYPES[state.type]) state.type = 'p30';
@@ -4514,7 +4496,8 @@
     });
 
     var vat = Math.round(subtotal * 0.1);
-    var grand = on('vat') ? subtotal + vat : subtotal;
+    // VAT 토글은 없앴다 — 실제 소비자 기준(VAT 포함)으로 고정
+    var grand = subtotal + vat;
 
     var cmp = {
       self: r10(grand * CMP_RATE.self),
@@ -6030,6 +6013,8 @@
     // 방2 탭 이름 — 드레스룸을 골라도 상단 탭은 항상 '방2'로 고정 (용도는 탭 안 옵션에서 확인)
     var t2sp = document.querySelector('.tab[data-tab="room2"] span');
     if (t2sp && t2sp.textContent !== '방2') t2sp.textContent = '방2';
+    // 탭 구성이 바뀌면(방3 숨김/표시·글자 폭) 양끝 페이드를 다시 잡는다
+    updateTabFade();
 
     // 배지 — 누르면 평형 선택(Step 1) 화면. 지금 평형·구조를 aria-label에도 반영한다
     $('plateModel').textContent = 'MIRI HOUSE · ' + r.type.n;
@@ -6037,9 +6022,9 @@
     if (plateBtn) plateBtn.setAttribute('aria-label', '평형 선택 화면 열기 · 지금 ' + r.type.n + ' ' + r.struct.n);
     var PLATE_SPACE = {
       entry: 'ENTRY', living: 'LIVING', kitchen: 'KITCHEN', master: 'MASTER',
-      room1: 'ROOM 1', room2: 'ROOM 2', room3: 'ROOM 3', bath: 'BATH', quote: 'QUOTE'
+      room1: 'ROOM 1', room2: 'ROOM 2', room3: 'ROOM 3', bath: 'BATH'
     };
-    var plateSpace = state.view === 'quote' ? 'QUOTE' : (state.view === 'props' ? 'PROPS' : (PLATE_SPACE[state.space] || 'LIVING'));
+    var plateSpace = state.view === 'props' ? 'PROPS' : (PLATE_SPACE[state.space] || 'LIVING');
     $('plateSub').textContent = r.type.code + ' · ' + r.struct.n + ' ' + r.type.size + ' · ' + plateSpace;
     var pc = $('plateCode');
     if (pc) pc.textContent = comboCode(r);
@@ -6051,12 +6036,16 @@
 
     // 뷰어
     $('frameCombo').textContent = frameCombo(r);
-    $('finfoK').textContent = state.view === 'quote' ? 'QUOTE SCOPE' : (state.view === 'props' ? 'PROPS · 18종 합성 중' : 'CURRENT SPEC · ' + (state.type === 'p10' ? 6 : (hasRoom3() ? 9 : 8)) + '개 공간');
+    $('finfoK').textContent = state.view === 'props' ? 'PROPS · 18종 합성 중' : 'CURRENT SPEC · ' + (state.type === 'p10' ? 6 : (hasRoom3() ? 9 : 8)) + '개 공간';
     renderBathCfg(r);
     renderSiteBar(r);
     renderKitchenRow(r);
     renderR2Row(r);
-    $('frameTotal').textContent = won(r.grand);
+    // 금액은 하단 노란 CTA 버튼에서 보여 준다 (상단 CURRENT SPEC 바에는 금액을 두지 않는다)
+    var ctaA = $('ctaAmount');
+    if (ctaA) ctaA.textContent = won(r.grand);
+    var ctaV = $('ctaVat');
+    if (ctaV) ctaV.textContent = 'VAT 포함';
 
     // 구조 선택기 (평형은 배지 → 평형 선택 화면에서만)
     var sOpts = document.querySelectorAll('[data-struct]');
@@ -6224,8 +6213,8 @@
     $('bkSubtotal').textContent = shortMan(r.subtotal);
     $('vatAmt').textContent = on('vat') ? shortMan(r.vat) : '별도';
     $('vatRow').setAttribute('aria-checked', on('vat') ? 'true' : 'false');
-    $('vatBtn').setAttribute('aria-checked', on('vat') ? 'true' : 'false');
-    $('vatState').textContent = on('vat') ? '포함' : '별도';
+    if ($('vatBtn')) $('vatBtn').setAttribute('aria-checked', on('vat') ? 'true' : 'false');
+    if ($('vatState')) $('vatState').textContent = on('vat') ? '포함' : '별도';
     $('grandLabel').textContent = '총액 · ' + (on('vat') ? '부가세 포함' : '부가세 별도');
     $('bkGrand').textContent = shortMan(r.grand);
     $('detailLabel').textContent = '공정별 세부 내역 ' + r.groups.length + '개';
@@ -7198,10 +7187,6 @@
     } else if (SPACES.indexOf(v) >= 0) {
       state.space = v;
       try { sessionStorage.setItem('cfg_space', v); } catch (e) {}
-    } else if (v === 'quote') {
-      // 견적 화면의 히어로는 거실 시안 — 소품 탭에서 넘어와도 대표 컷으로 돌아온다
-      state.space = 'living';
-      try { sessionStorage.setItem('cfg_space', 'living'); } catch (e) {}
     }
     var views = document.querySelectorAll('.view');
     for (var i = 0; i < views.length; i++) views[i].hidden = views[i].getAttribute('data-view') !== v;
@@ -7689,12 +7674,6 @@
   function setStruct(s) {
     if (!STRUCTS[s] || state.struct === s) return;
     state.struct = s; save('struct', s); render(); preloadSpace(state.space);
-  }
-
-  function toggleVat() {
-    state.vat = on('vat') ? '0' : '1';
-    save('vat', state.vat);
-    render();
   }
 
   function openCardGroup(id) {
@@ -8823,7 +8802,6 @@
 
     var tab = t.closest('[data-tab]');
     if (tab) { setView(tab.getAttribute('data-tab')); return; }
-    if (t.closest('#tabJump')) { setView('quote'); return; }
 
     var acc = t.closest('[data-acc]');
     if (acc) { toggleAcc(acc.getAttribute('data-acc')); return; }
@@ -8883,8 +8861,6 @@
     var go = t.closest('[data-goto]');
     if (go) { setView(go.getAttribute('data-goto')); return; }
 
-
-    if (t.closest('#vatBtn') || t.closest('#vatRow')) { toggleVat(); return; }
 
     if (t.closest('#resetBtn')) {
       if (!resetArmed) {
