@@ -312,6 +312,47 @@
   }
   .mb-note b { color: #8d939d; font-weight: 600; }
 
+  /* 현장 조건 · 목공 · 주방 구조 · 방 용도 선택 줄 */
+  .sitebar { margin: 2px 0 10px; border: 1px solid var(--line); background: var(--card); }
+  .sb-row { padding: 7px 8px; border-bottom: 1px solid var(--line-2); }
+  .sb-row:last-of-type { border-bottom: 0; }
+  .sb-k {
+    display: block; margin-bottom: 4px;
+    font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+    font-size: 8px; font-weight: 500; letter-spacing: 0.16em; color: #5f646d; text-transform: uppercase;
+  }
+  .sb-k b { font-family: 'Pretendard', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: -0.01em; color: #9aa0a8; text-transform: none; margin-left: 4px; }
+  .sb-chips { display: flex; gap: 4px; }
+  .sb-chip {
+    flex: 1 1 0; min-width: 0; padding: 5px 4px 4px;
+    border: 1px solid var(--line); background: #101115; text-align: center;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .sb-chip b { display: block; font-size: 10px; font-weight: 700; color: #b7bcc4; letter-spacing: -0.02em; }
+  .sb-chip small { display: block; margin-top: 1px; font-size: 8px; color: #5f646d; letter-spacing: -0.01em; }
+  .sb-chip em { display: block; margin-top: 1px; font-style: normal; font-size: 9px; font-weight: 700; color: #8d939d; }
+  .sb-chip[aria-pressed="true"] { border-color: var(--y); background: rgba(255,192,0,0.07); }
+  .sb-chip[aria-pressed="true"] b { color: #fff; }
+  .sb-chip[aria-pressed="true"] small, .sb-chip[aria-pressed="true"] em { color: var(--y); }
+  .sb-avg { margin: 0; padding: 7px 8px 8px; font-size: 9px; line-height: 1.5; color: #7b818a; letter-spacing: -0.005em; }
+  .sb-avg b { color: #d7dbe0; font-weight: 700; }
+  .pickrow { margin: 0 0 10px; }
+  .pr-k { display: block; margin-bottom: 5px; font-size: 10px; font-weight: 700; color: #9aa0a8; letter-spacing: -0.01em; }
+  .pr-k small { margin-left: 5px; font-size: 8.5px; font-weight: 500; color: #5f646d; }
+  .pr-chips { display: flex; gap: 4px; }
+  .pr-chip {
+    flex: 1 1 0; min-width: 0; padding: 7px 4px 6px; border: 1px solid var(--line); background: #101115; text-align: center;
+  }
+  .pr-chip b { display: block; font-size: 10.5px; font-weight: 700; color: #b7bcc4; letter-spacing: -0.02em; }
+  .pr-chip small { display: block; margin-top: 2px; font-size: 8px; color: #5f646d; }
+  .pr-chip[aria-pressed="true"] { border-color: var(--y); background: rgba(255,192,0,0.07); }
+  .pr-chip[aria-pressed="true"] b { color: #fff; }
+  .pr-chip[aria-pressed="true"] small { color: var(--y); }
+  .pynote {
+    margin: 0 0 8px; padding: 7px 9px; border-left: 2px solid var(--y); background: rgba(255,192,0,0.05);
+    font-size: 9px; line-height: 1.5; color: #9aa0a8; letter-spacing: -0.005em;
+  }
+
   /* accordion cards */
   .acc { border: 1px solid var(--line); background: var(--card); margin-bottom: 5px; }
   .acc-head {
@@ -1018,7 +1059,7 @@
   .pychip[aria-pressed="true"] { background: var(--y); border-color: var(--y); color: #0b0c0e; }
   .pychip[aria-pressed="true"] i { color: rgba(11,12,14,0.62); }
   .pychip:active { transform: translateY(1px); }
-  /* 50평대 옆 — 대형평수 + 하이엔드 인테리어 컨시어지 맞춤 프로그램 (골드 프리미엄 버튼) */
+  /* 54평 옆 — 대형평수 + 하이엔드 인테리어 컨시어지 맞춤 프로그램 (골드 프리미엄 버튼) */
   .heelchip {
     position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
     padding: 6px 2px 5px; overflow: hidden;
@@ -1238,7 +1279,7 @@
     display: block; margin-top: 1px; font-family: 'Pretendard', sans-serif;
     font-size: 7.5px; font-weight: 500; letter-spacing: 0; color: #6f757e;
   }
-  /* 50평대 옆 — 대형평수 + 하이엔드 인테리어 컨시어지 맞춤 프로그램 (골드 프리미엄 버튼) */
+  /* 54평 옆 — 대형평수 + 하이엔드 인테리어 컨시어지 맞춤 프로그램 (골드 프리미엄 버튼) */
   .pickheel {
     position: relative; display: flex; flex-direction: column; justify-content: center; gap: 3px;
     padding: 13px 12px 12px; overflow: hidden; text-align: left;
@@ -1649,7 +1690,7 @@
     <div class="intro-dock-inner">
       <div class="dock-head">
         <span class="dock-title"><b>PICK ONE</b> 추천 컨셉 3</span>
-        <span class="dock-note" id="dockNote">30평대 84㎡ 기준 · 누르면 그대로 들어갑니다</span>
+        <span class="dock-note" id="dockNote">34평 · 전용 84㎡ 기준 · 누르면 그대로 들어갑니다</span>
       </div>
       <div class="dock-row">
         <div class="cpt-row" id="cptRow"></div>
@@ -1805,7 +1846,8 @@
             <span>타워형 보정 <b id="mbTower">—</b></span>
           </div>
         </div>
-        <p class="mb-note" id="mbNote">시안 · 30평대 판상형 / 기존 24컷 (벽지 × 바닥 × 아트월·도어)</p>
+        <p class="mb-note" id="mbNote">시안 · 34평 판상형 / 기존 24컷 (벽지 × 바닥 × 아트월·도어)</p>
+        <div class="sitebar" id="siteBarLiving"></div>
         <p class="lead"><b>벽지 · 바닥 · 필름</b>을 카탈로그 인기 품번에서 고르면 시안과 견적이 바로 바뀝니다. 필름은 문·문틀에 그대로 입혀 보여 줍니다. 위에서 <b>평형·구조</b>를 바꾸면 거실·주방 시안도 그 평형에 맞게 바뀝니다. 욕실은 <b>BATH</b> 탭에서.</p>
         <div id="cardsLiving"></div>
         <div class="minisum" data-minisum="living"></div>
@@ -1813,6 +1855,7 @@
 
       <!-- 주방 -->
       <div class="view" data-view="kitchen" hidden>
+        <div class="pickrow" id="kitchenRow"></div>
         <p class="lead"><b>부엌 라인업(상하부장) · 주방 문 · 상판 · 주방 벽</b>을 고르면 주방 시안에 그대로 칠해지고 견적이 바로 바뀝니다. 상판은 <b>인조대리석 / 엔지니어드스톤 / 세라믹</b>, 주방 문은 <b>주방 안쪽으로 보이는 문</b>입니다.</p>
         <div id="cardsKitchen"></div>
         <div class="minisum" data-minisum="kitchen"></div>
@@ -1820,7 +1863,7 @@
 
       <!-- 안방 -->
       <div class="view" data-view="master" hidden>
-        <p class="lead">안방 <b>벽지 · 마루 · 붙박이장/드레스룸 · 조명</b>을 고르면 안방 톤이 시안에 반영되고 견적에 더해집니다. 벽지·마루를 <b>거실 동일</b>로 두면 전체 도배·마루 공정에 이미 들어 있어 추가 금액이 없습니다.</p>
+        <p class="lead">안방 <b>벽지 · 마루 · 붙박이장(미설치 / 여닫이 130만 / 슬라이딩 240만) · 조명</b>을 고르면 안방 톤이 시안에 반영되고 견적에 더해집니다. 벽지·마루를 <b>거실 동일</b>로 두면 전체 도배·마루 공정에 이미 들어 있어 추가 금액이 없습니다.</p>
         <div id="cardsMaster"></div>
         <div class="minisum" data-minisum="master"></div>
       </div>
@@ -1839,16 +1882,17 @@
         <div class="minisum" data-minisum="room1"></div>
       </div>
 
-      <!-- 방3 (40·50평대 전용) -->
+      <!-- 방3 (45·54평 전용) -->
       <div class="view" data-view="room3" hidden>
-        <p class="lead">방3은 <b>40·50평대 전용</b> 방입니다. <b>벽지 · 마루 · 붙박이장 · 조명</b>을 고르면 방3 시안과 견적이 바로 바뀝니다. 10·20·30평대에서는 이 탭과 금액이 빠집니다.</p>
+        <p class="lead">방3은 <b>45·54평 전용</b> 방입니다. <b>벽지 · 마루 · 붙박이장 · 조명</b>을 고르면 방3 시안과 견적이 바로 바뀝니다. 10·20·34평에서는 이 탭과 금액이 빠집니다.</p>
         <div id="cardsRoom3"></div>
         <div class="minisum" data-minisum="room3"></div>
       </div>
 
       <!-- 방2 -->
       <div class="view" data-view="room2" hidden>
-        <p class="lead">방2는 <b>빈방</b> 기준입니다. <b>벽지 · 마루 · 붙박이장 · 조명</b>을 고르면 방2 시안과 견적이 바로 바뀝니다. 붙박이장을 넣으면 그만큼 금액이 더해지고, 기본은 <b>없음</b>입니다.</p>
+        <div class="pickrow" id="r2UseRow"></div>
+        <p class="lead">방2는 <b>일반 침실</b>이 기본이고, 위에서 <b>드레스룸</b>으로 바꾸면 시스템 행거·코너장·LED 센서등이 평형 실단가로 함께 잡힙니다. <b>벽지 · 마루 · 붙박이장 · 조명</b>을 고르면 방2 시안과 견적이 바로 바뀝니다.</p>
         <div id="cardsRoom2"></div>
         <div class="minisum" data-minisum="room2"></div>
       </div>
@@ -1895,6 +1939,7 @@
             <h2>확정 스펙 · 공정 견적</h2>
           </div>
           <div class="modelrecap" id="modelRecap"></div>
+          <div class="sitebar" id="siteBarQuote"></div>
 
           <div class="totalbox">
             <span class="kick">TOTAL · <em id="vatTag">VAT 별도</em></span>
@@ -1998,22 +2043,27 @@
         </section>
 
         <p class="footnote">
-          ※ 3단 시세는 지금 고른 평형대·구조·공정 범위 기준입니다. 반셀프 직영가는 공정별 직접 발주·감리 없는 시세(적정 턴키 대비 -18%), 일반 브랜드 대리점가는 소비자가에 공과잡비·관리비·대리점 마진 약 35%를 더한 추정치입니다. 한샘 인디테일 실견적(5,150만 원)은 이 35% 구간(30평대 5,200~6,300만 원)에 들어갑니다.
+          ※ 견적은 대표 국민평수(18 · 25 · 34 · 45 · 54평) 기준입니다. 실제 공급 평수가 다르면 위 총액에 공급 1평당 약 ±110만~130만 원(자재·시공 포함)을 더하거나 빼서 보시면 됩니다.
+        </p>
+        <p class="footnote">
+          ※ 3단 시세는 지금 고른 평형대·구조·공정 범위 기준입니다. 반셀프 직영가는 공정별 직접 발주·감리 없는 시세(적정 턴키 대비 -18%), 일반 브랜드 대리점가는 소비자가에 공과잡비·관리비·대리점 마진 약 35%를 더한 추정치입니다. 한샘 인디테일 실견적(5,150만 원)은 이 35% 구간(34평 5,200~6,300만 원)에 들어갑니다.
         </p>
         <p class="footnote">
           ※ 2026-10-28 포레나광교 84C 실견적(2안) 단가에 선택 사양 차이를 반영한 예상 금액입니다. 한샘 2026.07 바닥재·벽지 카탈로그와 유로 EO·밀란 ML 2026.09 카탈로그의 등급 구성을 따랐고, 등급별 금액은 카탈로그 등급 차이를 반영한 추정치입니다. 필름·욕실 단가는 2026-12-05 시세표(적정 턴키 중간값, VAT 포함)를 VAT 별도로 환산했습니다. 벽지·마루 단가도 2026-12-06 시세 DB의 84㎡ 적정선(실크 도배 320~380만 · 강마루 350~420만 원, VAT 포함)에 맞춰 다시 잡았습니다.
         </p>
         <p class="footnote">
-          ※ 현관·중문 · 안방 · 방1 · 방2 · 방3(40·50평대 전용) · 안방욕실 단가는 2026-12-06 평형별 시세 DB(10·20·30·40평대, 적정 턴키 중간값)에서 잡았습니다. 40·50평대는 전용 100~135㎡ 기준이고, 욕실은 거실욕실 1칸 + 안방욕실(선택)으로 잡습니다. 3칸 이상 욕실·아일랜드 주방 추가는 별도 상담입니다.
+          ※ 현관·중문 · 안방 · 방1 · 방2 · 방3(45·54평 전용) · 안방욕실 단가는 2026-12-06 평형별 시세 DB(18·25·34·45·54평, 적정 턴키 중간값)에서 잡았습니다. 45평은 전용 115㎡, 54평은 전용 135㎡ 기준이고, 욕실은 거실욕실 1칸 + 안방욕실(선택)으로 잡습니다. 3칸 이상 욕실·아일랜드 주방 추가는 별도 상담입니다.
         </p>
         <p class="footnote">
-          ※ 평형별 금액은 30평대(전용 84㎡) 단가를 기준으로, 2026-12-06 평형별 시세 DB의 공정별 적정 턴키 중간값 비율을 계수로 적용합니다 — 도배·마루·철거 0.23 / 0.61 / 1.00 / 1.34, 주방·욕실·중문 0.28 / 0.60 / 1.00 / 1.22, 방 공정(도배·마루·조명·수납) 0.28 / 0.63 / 1.00 / 1.24 (10 · 20 · 30 · 40평대), 50평대는 같은 DB에서 도배 1.82 · 마루·철거 1.72 · 주방 1.74 · 욕실 1.38 · 방 1.69 · 중문 1.54를 따로 적용합니다. 10평대는 원룸·소형 투룸 기준이라 방2·안방욕실 없이 거실욕실 1칸으로 잡고, 타워형은 창호·복도 보정으로 도배 +6%, 필름 +10%를 더합니다. 욕실·세탁실 설비, 난방배관 연장, 엘리베이터 사용료·공사보증금, 실측 후 사양 변경은 별도입니다.
+          ※ 평형별 금액은 34평(전용 84㎡) 단가를 기준으로, 2026-12-06 네이버 카페 실견적(박목수 열린견적서·셀인)에서 뽑은 공정별 '고정비 + 면적비례' 계수를 적용합니다 — 도배·마루 0.58 / 0.76 / 1.00 / 1.30 / 1.58, 주방 0.82 / 0.93 / 1.00 / 1.10 / 1.20, 욕실 0.80 / 0.93 / 1.00 / 1.16 / 1.38, 철거·목공 0.62 / 0.84 / 1.00 / 1.26 / 1.58, 현관·방 0.72~0.64 / 0.86~0.80 / 1.00 / 1.20~1.26 / 1.44~1.52 (18 · 25 · 34 · 45 · 54평). 18평은 원룸형이라 방2·안방욕실 없이 거실욕실 1칸으로 잡고, 타워형은 창호·복도 보정으로 도배 +6%, 필름 +10%를 더합니다. 철거는 집 상태(신축 부분철거 / 구축 전체 올철거 / 확장·구조변경)로, 목공은 기본 몰딩 / 우물천장·간접등 / 무몰딩·히든도어로 실단가가 바뀝니다. 욕실·세탁실 설비, 난방배관 연장, 엘리베이터 사용료·공사보증금, 실측 후 사양 변경은 별도입니다.
         </p>
         <p class="footnote">
-          ※ 표준 올수리(철거 + 전체 마감 + 욕실·주방) 시장 평균 — 10평대 1,325만 · 20평대 2,750만 · 30평대 4,200만 · 40평대 5,500만 · 50평대 7,000만 원(VAT 포함, 적정 턴키 2026-12-06 시세). 지금은 <b id="ftNow">30평대 84㎡</b> 기준으로 계산했습니다.
+          ※ 표준 올수리(철거 + 목공 + 전체 마감 + 욕실·주방, 샷시·에어컨·확장 제외) 시장 평균 — 18평 3,000만 · 25평 4,150만 · 34평 4,550만 · 45평 5,900만 · 54평 7,300만 원(VAT 포함, 2026-12-06 네이버 카페 실견적 보정). 지금은 <b id="ftNow">34평 전용 84㎡</b> 기준으로 계산했습니다.
         </p>
       </div>
     </div>
+
+    <p class="pynote" id="pyNote">대표 국민평수 기준 견적입니다. 실제 평수가 다르면 공급 1평당 약 ±110만~130만 원(자재·시공 포함) 정도 차이 납니다.</p>
 
     <div class="cta-bar">
       <button type="button" class="cta ghost" id="ctaCard">
@@ -2105,11 +2155,11 @@
     <div class="pick" style="margin-top:12px">
       <span class="pick-k">평형</span>
       <div class="chips" id="cmpTypeChips">
-        <button type="button" class="chip" data-cmp-type="p10">10평대<small>33㎡</small></button>
-        <button type="button" class="chip" data-cmp-type="p20">20평대<small>59㎡</small></button>
-        <button type="button" class="chip" data-cmp-type="p30">30평대<small>84㎡</small></button>
-        <button type="button" class="chip" data-cmp-type="p40">40평대<small>100~114㎡</small></button>
-        <button type="button" class="chip" data-cmp-type="p50">50평대<small>135㎡</small></button>
+        <button type="button" class="chip" data-cmp-type="p10">18평<small>10평대 · 44㎡</small></button>
+        <button type="button" class="chip" data-cmp-type="p20">25평<small>20평대 · 59㎡</small></button>
+        <button type="button" class="chip" data-cmp-type="p30">34평<small>30평대 · 84㎡</small></button>
+        <button type="button" class="chip" data-cmp-type="p40">45평<small>40평대 · 115㎡</small></button>
+        <button type="button" class="chip" data-cmp-type="p50">54평<small>50평대 · 135㎡</small></button>
       </div>
     </div>
     <div class="pick">
@@ -2203,35 +2253,106 @@
 
   /* ═══════════ 1. 데이터 ═══════════ */
 
-  /* ── 평형별 공정 계수 ────────────────────────────────────────────────
-     30평대(전용 84㎡) = 1.00 기준. 2026-12-06 평형별 시세 DB §4의 공정별
-     적정 턴키 중간값을 30평대 대비 비율로 뽑고, 소형(10평대)은 출동·최소시공
-     고정비 하한을 감안해 조금 올려 잡았다.
-       면적비례(도배·마루·철거)  0.23 / 0.61 / 1.00 / 1.34
-       개수비례(주방·욕실·중문)  0.28 / 0.60 / 1.00 / 1.22
-       방 공정(방별 도배·마루·조명·수납) 0.28 / 0.63 / 1.00 / 1.24
-     avg = 표준 올수리(철거+전체 마감+욕실·주방) 적정 턴키 평균, VAT 포함(만 원).
-     10평대는 원룸형이라 거실욕실을 1칸(bath: '1')으로 잡는다. */
+  /* ── 대표 국민평수 5평형 ────────────────────────────────────────────────
+     2026-12-06 네이버 카페 실견적(박목수 열린견적서·셀인)으로 잡은 대표 국민평수.
+       18평 = 18평 · 전용 44㎡      25평 = 25평 · 전용 59㎡ (25평 국평)
+       34평 = 34평 · 전용 84㎡      45평 = 45평 · 전용 115㎡
+       54평 = 54평 · 전용 135㎡
+     34평(전용 84㎡) = 1.00 기준. 공정별 계수는 '고정비 + 면적비례' 구조다 —
+     욕실·주방·철거 인건처럼 면적과 무관하게 드는 고정비가 큰 공정(kitchen·bath·
+     demol·carp)은 계수를 높게, 도배·마루처럼 면적에 그대로 비례하는 공정은 낮게 잡아
+     작은 평형의 평당 단가가 비싸지고 큰 평형은 평당 단가가 낮아진다.
+     fac = 공정별 계수, opt = 추가 옵션 실단가(만 원), avg = 표준 올수리 평균(VAT 포함, 만 원). */
   var TYPES = {
-    p10: { code: '10PY', n: '10평대', sub: '소형 · 33㎡', size: '33㎡',       area: '전용 33㎡',      f: 0.55, x: 0.34, bath: '1', avg: 1325,
-           fac: { wall: 0.23, floor: 0.23, art: 0.28, film: 0.55, light: 0.46, kitchen: 0.28, bath: 0.78, room: 0.28, entry: 0.55, demol: 0.24 } },
-    p20: { code: '20PY', n: '20평대', sub: '59㎡',       size: '59㎡',       area: '전용 59㎡',      f: 0.78, x: 0.65, avg: 2750,
-           fac: { wall: 0.61, floor: 0.61, art: 0.63, film: 0.67, light: 0.65, kitchen: 0.60, bath: 0.77, room: 0.63, entry: 0.67, demol: 0.61 } },
-    p30: { code: '30PY', n: '30평대', sub: '84㎡',       size: '84㎡',       area: '전용 84㎡',      f: 1.00, x: 1.00, avg: 4200,
-           fac: { wall: 1.00, floor: 1.00, art: 1.00, film: 1.00, light: 1.00, kitchen: 1.00, bath: 1.00, room: 1.00, entry: 1.00, demol: 1.00 } },
-    p40: { code: '40PY', n: '40평대', sub: '100~114㎡',  size: '100~114㎡',  area: '전용 100~114㎡', f: 1.22, x: 1.24, avg: 5500,
-           fac: { wall: 1.34, floor: 1.26, art: 1.25, film: 1.24, light: 1.28, kitchen: 1.22, bath: 1.10, room: 1.24, entry: 1.18, demol: 1.26 } },
-    // 50평대(전용 135㎡ · 방4·욕실2) — 2026 수도권 표준 올수리 적정 턴키 6,500~7,500만(VAT 포함)의 중간값
-    p50: { code: '50PY', n: '50평대', sub: '135㎡',      size: '135㎡',      area: '전용 135㎡',     f: 1.70, x: 1.72, avg: 7000,
-           fac: { wall: 1.82, floor: 1.72, art: 1.66, film: 1.72, light: 1.76, kitchen: 1.74, bath: 1.38, room: 1.69, entry: 1.54, demol: 1.72 } }
+    p10: { code: '18PY', n: '18평', sub: '10평대 · 44㎡', size: '44㎡',  area: '전용 44㎡',  m2: 44,  f: 0.56, x: 0.62, bath: '1', avg: 3000,
+           opt: { sash: 380, air: 360, balc: 250 },
+           fac: { wall: 0.58, floor: 0.58, art: 0.62, film: 0.60, light: 0.58, kitchen: 0.82, bath: 0.80, room: 0.64, entry: 0.72, demol: 0.62, carp: 0.60 } },
+    p20: { code: '25PY', n: '25평', sub: '20평대 · 59㎡', size: '59㎡',  area: '전용 59㎡',  m2: 59,  f: 0.80, x: 0.80, avg: 4150,
+           opt: { sash: 540, air: 520, balc: 260 },
+           fac: { wall: 0.76, floor: 0.76, art: 0.78, film: 0.82, light: 0.84, kitchen: 0.93, bath: 0.93, room: 0.80, entry: 0.86, demol: 0.84, carp: 0.84 } },
+    p30: { code: '34PY', n: '34평', sub: '30평대 · 84㎡', size: '84㎡',  area: '전용 84㎡',  m2: 84,  f: 1.00, x: 1.00, avg: 4550,
+           opt: { sash: 1150, air: 630, balc: 280 },
+           fac: { wall: 1.00, floor: 1.00, art: 1.00, film: 1.00, light: 1.00, kitchen: 1.00, bath: 1.00, room: 1.00, entry: 1.00, demol: 1.00, carp: 1.00 } },
+    p40: { code: '45PY', n: '45평', sub: '40평대 · 115㎡', size: '115㎡', area: '전용 115㎡', m2: 115, f: 1.24, x: 1.26, avg: 5900,
+           opt: { sash: 1450, air: 780, balc: 300 },
+           fac: { wall: 1.30, floor: 1.30, art: 1.30, film: 1.26, light: 1.26, kitchen: 1.01, bath: 1.16, room: 1.26, entry: 1.20, demol: 1.25, carp: 1.25 } },
+    p50: { code: '54PY', n: '54평', sub: '50평대 · 135㎡', size: '135㎡', area: '전용 135㎡', m2: 135, f: 1.62, x: 1.62, avg: 7300,
+           opt: { sash: 1750, air: 920, balc: 320 },
+           fac: { wall: 1.58, floor: 1.58, art: 1.52, film: 1.58, light: 1.58, kitchen: 1.20, bath: 1.38, room: 1.52, entry: 1.44, demol: 1.58, carp: 1.58 } }
   };
+
+  /* ── 현장 조건(철거) · 목공 마감 실단가 — 34평 기준, VAT 별도 ──────────────
+     네이버 카페 실견적: 34평 철거 410만 + 폐기물 30만 + 보양·양중, 철거 인건 7인
+     280만(1인 40만) 기준. 목공은 목공상(우물천장) 150만 + 몰딩·문선 110만 +
+     인건·석고·각재 자재. 평형별로는 TYPES.fac 의 demol · carp 계수를 곱한다. */
+  var DEMOL = {
+    new:  { n: '신축 · 부분철거', s: '신축 입주 — 마감만 걷어냅니다',
+            lines: [
+              { k: '부분 철거', s: '주방·욕실·바닥 마감 철거 · 인건 3인 × 40만', c: 1200000 },
+              { k: '폐기물 처리 (1톤 차)', s: '1톤 차량 1회 · 처리비 포함', c: 450000 },
+              { k: '보양 · 양중', s: '엘리베이터·외부 동선 보양', c: 400000, fixed: true }
+            ] },
+    full: { n: '구축 · 전체 올철거', s: '구축 올수리 — 마감·바닥·주방·욕실 전부 철거',
+            lines: [
+              { k: '전체 철거 인건', s: '6.5인 × 40만 (마감·바닥·주방·욕실)', c: 2600000 },
+              { k: '폐기물 처리 (2.5톤 2차)', s: '2.5톤 차량 2회 · 폐가전 반출 포함', c: 1000000 },
+              { k: '보양 · 엘리베이터 · 양중', s: '공용부 보양 + 자재 양중', c: 300000, fixed: true }
+            ] },
+    ext:  { n: '확장 · 구조변경', s: '발코니 확장·구조변경 — 철거 범위가 늘어납니다',
+            lines: [
+              { k: '전체 철거 인건', s: '6.5인 × 40만 + 확장부 철거', c: 2600000 },
+              { k: '구조벽 · 기둥 철거', s: '비내력벽 확인 후 절단·반출', c: 1200000 },
+              { k: '확장부 보 · 슬라브 보강', s: '철근·몰탈 보강', c: 900000 },
+              { k: '폐기물 처리 (3.5톤 2차)', s: '3.5톤 차량 2회', c: 1400000 },
+              { k: '보양 · 엘리베이터 · 양중', s: '공용부 보양 + 자재 양중', c: 300000, fixed: true }
+            ] }
+  };
+  var CARP = {
+    base:   { n: '기본 몰딩', s: '몰딩·문선 — 가장 단순한 마감',
+              lines: [
+                { k: '천장 몰딩 · 문선', s: '몰딩 1.5cm + 걸레받이 연계', c: 1100000 },
+                { k: '문틀 · 칸막이 보수', s: '문틀 7틀 · 경량칸막이 보수', c: 500000 },
+                { k: '목공 인건 · 석고 · 각재', s: '인건 3인 + 자재 (석고·각재)', c: 900000 }
+              ] },
+    cove:   { n: '우물천장 · 간접등', s: '우물천장 목공상 + 간접등 박스 (기본)',
+              lines: [
+                { k: '우물천장 목공상', s: '거실·주방 우물 박스 150mm', c: 1500000 },
+                { k: '천장 몰딩 · 문선', s: '몰딩 1.5cm + 문선 마감', c: 1100000 },
+                { k: '목공 인건 · 석고 · 각재', s: '인건 5인 + 자재 (석고·각재·경량철골)', c: 1400000 }
+              ] },
+    hidden: { n: '무몰딩 · 히든도어', s: '문선 없는 벽면 일체형 마감',
+              lines: [
+                { k: '무몰딩 마감', s: '문선 제거 + 보드 보강·퍼티', c: 1800000 },
+                { k: '히든도어 2짝', s: '철제 경첩 · 자동폐쇄기 포함', c: 2400000 },
+                { k: '목공 인건 · 석고 · 각재', s: '인건 5인 + 자재', c: 1400000 }
+              ] }
+  };
+  var OPT_LABEL = {
+    sash:    { n: '샷시 전체 교체', d: '창호·유리·양중 포함' },
+    aircon:  { n: '시스템에어컨', d: '3~5대 · 실내외기·설치' },
+    balcony: { n: '발코니 확장', d: '거실·침실 확장 (신고·동의서 별도)' }
+  };
+
+  /* ── 주방 구조 3종 — 시안 컷(kitchen-compact/wide/grand)과 금액 배율을 함께 바꾼다.
+     배율은 34평 ㄱ자형(1.0) 기준 싱크대·상판 미터 수 비율. ㅡ자 2.4~3.0m 0.78×,
+     ㄱ자 3.6~4.2m 1.0×, ㄷ자·아일랜드 4.8m+ 1.38× (차액 약 180~280만 원). */
+  var KITCHENS = {
+    line: { key: 'compact', n: 'ㅡ자형', sub: '2.4~3.0m · 소형', mult: 0.78, len: '2.4~3.0m' },
+    l:    { key: 'wide',    n: 'ㄱ자형', sub: '3.6~4.2m · 표준', mult: 1.00, len: '3.6~4.2m' },
+    u:    { key: 'grand',   n: 'ㄷ자 · 아일랜드형', sub: '4.8m+ · 대면형', mult: 1.38, len: '4.8m+' }
+  };
+  var KIT_DEFAULT = { p10: 'line', p20: 'l', p30: 'l', p40: 'u', p50: 'u' };
+  /* 방2 용도 — 드레스룸으로 바꾸면 시스템 행거·코너장·LED 센서등을 평형 실단가로 더한다 (만 원) */
+  var R2USE = { p20: 160, p30: 180, p40: 220, p50: 250 };
+  var R2_NAME = { bed: '일반 침실', dress: '드레스룸' };
+  function kitchenObj() { return KITCHENS[state.kitchen] || KITCHENS.l; }
 
   var STRUCTS = {
     pan:   { code: 'PAN', n: '판상형', sub: '채광 균등',   wall: 0,    film: 0 },
     tower: { code: 'TWR', n: '타워형', sub: '창호·복도 +', wall: 0.06, film: 0.10 }
   };
 
-  // 평형·구조별 전용 거실 시안. 30평대 판상형은 기존 24컷(벽지 × 바닥 × 아트월·도어)을 그대로 쓰고,
+  // 평형·구조별 전용 거실 시안. 34평 판상형은 기존 24컷(벽지 × 바닥 × 아트월·도어)을 그대로 쓰고,
   // 그 외 조합은 톤(라이트 / 월넛·다크) 2~3컷으로 가까운 톤에 붙인다.
   // 주방은 평형 규모별 중립 컷(kitchen-compact/wide/grand) 한 장에 실제 고른 자재를 칠한다.
   var LAYOUT_IMAGES = {
@@ -2255,7 +2376,7 @@
       note: '코너창 원룸형 · 거실 2컷 / 주방 상하부장·상판 반영',
       living:  { light: 'living-10t-oak', dark: 'living-10t-walnut' }
     },
-    // 40평대 — 30평대보다 한 폭 넓은 대형 거실 + 아일랜드 대면형 주방 전용 컷(living-40*)
+    // 45평 — 34평보다 한 폭 넓은 대형 거실 + 아일랜드 대면형 주방 전용 컷(living-40*)
     'p40-pan': {
       note: '4베이 와이드 거실 · 아일랜드 대면형 주방 · 거실 2컷',
       living:  { light: 'living-40p-oak', dark: 'living-40p-walnut' }
@@ -2264,12 +2385,12 @@
       note: '코너창 와이드 거실 · 아일랜드 대면형 주방 · 거실 2컷',
       living:  { light: 'living-40t-oak', dark: 'living-40t-walnut' }
     },
-    // 50평대 — 파노라마 창 + 통합 LDK 대형 거실 전용 컷(living-50p*)
+    // 54평 — 파노라마 창 + 통합 LDK 대형 거실 전용 컷(living-50p*)
     'p50-pan': {
       note: '파노라마 창 · 통합 LDK 대형 거실 · 아일랜드 대형 주방',
       living:  { light: 'living-50p-oak', dark: 'living-50p-walnut' }
     },
-    // 50평대 타워형 — 판상형 컷을 그대로 쓰면 구조를 바꿔도 같은 사진이라
+    // 54평 타워형 — 판상형 컷을 그대로 쓰면 구조를 바꿔도 같은 사진이라
     // 좌우를 뒤집은 전용 컷(living-50t-*)을 따로 둔다
     'p50-tower': {
       note: '코너 파노라마 창 · 통합 LDK 대형 거실 · 아일랜드 대형 주방',
@@ -2533,7 +2654,7 @@
   });
 
   /* ── 7개 공간 확장 — 현관·중문 / 안방 / 방1·방2 / 안방욕실 ───────────────────
-     금액은 30평대(전용 84㎡) 기준. 2026-12-06 시세표(적정 턴키 중간값, VAT 별도)와
+     금액은 34평(전용 84㎡) 기준. 2026-12-06 시세표(적정 턴키 중간값, VAT 별도)와
      한샘 5,150만·안나키친 5,269만 실견적의 세부 단가를 교차해 잡았다. */
   function roomWallOpt(id, price, e) {
     var o = DATA.wall[id];
@@ -2596,9 +2717,9 @@
   DATA.mCloset = {
     none:   { n: '없음', b: '붙박이장 미설치', s: '붙박이장 없음', c: 0, p: '—', e: '제외',
               sw: 'repeating-linear-gradient(45deg,#232427 0 5px,#2b2c30 5px 10px)' },
-    basic:  { n: '기본 PET', b: '붙박이장 · 무광 PET 3자', s: '붙박이장 기본 PET', c: 2400000, p: '240만', e: '기본',
+    basic:  { n: '여닫이 붙박이장', b: '붙박이장 · 무광 PET 여닫이 4짝 (3자)', s: '여닫이 붙박이장 (무광 PET)', c: 1300000, p: '130만', e: '기본',
               sw: 'linear-gradient(160deg,#f4efe4,#d8d0c1)' },
-    system: { n: '시스템장', b: '드레스룸 · 시스템장', s: '드레스룸 시스템장', c: 4600000, p: '460만', e: '업그레이드',
+    system: { n: '슬라이딩 붙박이장', b: '붙박이장 · 슬라이딩 3자 (레일형)', s: '슬라이딩 붙박이장 (레일형)', c: 2400000, p: '240만', e: '+110만',
               sw: 'linear-gradient(120deg,#2f3237 0%,#5d6268 48%,#25282c 100%)' }
   };
   DATA.mLight = {
@@ -2875,43 +2996,43 @@
   /* ── 자재 샘플 상세 설명 (스와치의 ! 버튼) — 40종 전부 ────────────────── */
   var INFO = {
     'wall:PR028-01': {
-      s: '실크벽지 · 폭 1.06m × 15.6m 1롤 (84㎡ 도배 약 12롤)',
+      s: '실크벽지 · 84㎡ 12롤 + 초배지·부직포 + 인건 5인 · 폭 1.06m × 15.6m 1롤 (84㎡ 도배 약 12롤)',
       m: 'LX하우시스 디아망. 합지보다 도톰한 3겹 구조에 회벽 질감을 인쇄한 프리미엄 실크벽지로, 무광 표면이라 이음새가 덜 보인다.',
       r: '거실 전체를 밝고 넓게. 가구 색을 가리지 않는 기본 화이트.',
       w: '순백에 가까워 손때가 잘 보인다. 시공 후 3~5일 환기하고 여분 1롤을 보관해 두면 보수가 쉽다.'
     },
     'wall:PR002-10': {
-      s: '실크벽지 · 폭 1.06m × 15.6m 1롤',
+      s: '실크벽지 · 84㎡ 12롤 + 초배지·부직포 + 인건 5인 · 폭 1.06m × 15.6m 1롤',
       m: '디아망 회벽 라인. 푸른 기 없는 순백에 빛을 고르게 푸는 미세 입자가 들어 있다.',
       r: '채광이 적은 북향 거실, 좁은 방을 넓게 보이고 싶을 때.',
       w: '차가운 톤이라 조명을 3000K 전후로 낮추면 눈이 편하다.'
     },
     'wall:PR018-01': {
-      s: '실크벽지 · 폭 1.06m × 15.6m 1롤',
+      s: '실크벽지 · 84㎡ 12롤 + 초배지·부직포 + 인건 5인 · 폭 1.06m × 15.6m 1롤',
       m: '디아망 핸디코트 라인. 흙손으로 바른 요철을 인쇄해 손자국 같은 얼룩이 자연스럽게 섞인다.',
       r: '카페·쇼룸처럼 거친 질감을 살리고 싶을 때.',
       w: '질감이 강해 커튼·가구는 매트한 소재로 맞추는 편이 좋다.'
     },
     'wall:PR034-01': {
-      s: '실크벽지 · 폭 1.06m × 15.6m 1롤',
+      s: '실크벽지 · 84㎡ 12롤 + 초배지·부직포 + 인건 5인 · 폭 1.06m × 15.6m 1롤',
       m: '디아망 리얼 회벽. 실크벽지 중 두께감이 가장 큰 축이고, 무광 매트 표면에 미세한 회벽 입자가 살아 있다.',
       r: '조명을 직접 받는 벽, 아트월 옆면처럼 질감이 드러나는 곳.',
       w: '매트 표면은 문지르면 광이 남는다. 마른 극세사로만 닦는다.'
     },
     'wall:82559-01': {
-      s: '실크벽지 · 폭 1.06m × 15.6m 1롤',
+      s: '실크벽지 · 84㎡ 12롤 + 초배지·부직포 + 인건 5인 · 폭 1.06m × 15.6m 1롤',
       m: 'LX하우시스 베스띠 도톰 회벽. 두께가 있는 합지에 회벽 요철을 올려 벽의 작은 울통불통함을 가린다.',
       r: '철거 없이 기존 벽 위에 도배할 때.',
       w: '이음새 방향으로 빛이 떨어지면 선이 보일 수 있어 시공 방향을 미리 정한다.'
     },
     'wall:82576-01': {
-      s: '실크벽지 · 폭 1.06m × 15.6m 1롤',
+      s: '실크벽지 · 84㎡ 12롤 + 초배지·부직포 + 인건 5인 · 폭 1.06m × 15.6m 1롤',
       m: '베스띠 프레스코. 회벽에 미장을 한 번 더 얹은 듯한 질감에 살짝 쿨한 화이트.',
       r: '모던·미니멀 인테리어, 무채색 가구.',
       w: '쿨톤이라 원목 가구와 대비가 생긴다. 우드 톤이 강하면 톤이 튈 수 있다.'
     },
     'wall:82538-01': {
-      s: '실크벽지 · 폭 1.06m × 15.6m 1롤',
+      s: '실크벽지 · 84㎡ 12롤 + 초배지·부직포 + 인건 5인 · 폭 1.06m × 15.6m 1롤',
       m: '베스띠 리얼 매트 페인트. 페인트 마감을 옮긴 무광 합지에 우유를 섞은 듯한 유백색.',
       r: '아이보리·베이지 가구, 간접조명과 잘 맞는다.',
       w: '웜톤이라 조명 밝기에 따라 노랗게 보일 수 있다. 시공 전 샘플을 벽에 붙여 확인한다.'
@@ -2936,7 +3057,7 @@
     },
 
     'floor:JG2006': {
-      s: '강마루 190mm 광폭 × 1,200mm급 · 84㎡ 자재+시공',
+      s: '강마루 190mm 광폭 × 1,200mm급 · 84㎡ 자재+시공 (걸레받이 90mm 별도)',
       m: '동화자연마루 진 그란데. 광폭 190mm 강마루에 사하라 모래빛 결을 길게 이어 붙여 이음새가 적다.',
       r: '거실 전체에 깔아도 답답하지 않은 밝은 톤.',
       w: '광폭은 이음새가 적은 대신 습도에 민감하다. 실내 습도 40~60%를 유지한다.'
@@ -3207,7 +3328,7 @@
   var INFO_MORE = {
     /* 거실 */
     'art:paper': {
-      s: '아트월 도배 마감 · 30평 기준 4.2m 폭',
+      s: '아트월 도배 마감 · 34평 기준 4.2m 폭',
       m: 'TV 벽에 별도 패널을 올리지 않고, 퍼티·균열 보수 뒤 거실 벽지와 같은 실크벽지로 마감합니다. 아트월 공정비에는 이 밑작업(보수·초배)이 포함됩니다.',
       r: '아트월을 따로 두지 않고 벽지 한 톤으로 거실을 넓게 보고 싶을 때.',
       w: 'TV 브래킷·벽걸이 자국은 도배로 덮이지 않습니다. 배선·콘센트 위치를 먼저 확정한 뒤 도배합니다.'
@@ -3225,7 +3346,7 @@
       w: '대리석 문양은 판마다 이어지는 위치가 달라 시공 전에 판 배열(맞춤)을 정해야 합니다.'
     },
     'light:flat': {
-      s: '평탄 천장 + 다운라이트 6개 (30평 기준)',
+      s: '평탄 천장 + 다운라이트 6개 (34평 기준)',
       m: '천장을 내리지 않고 기존 슬라브에 매입등만 넣는 방식. 우물을 만들지 않아 천장선이 일직선으로 떨어지고 층고를 그대로 씁니다.',
       r: '층고를 살리면서 기본 조도를 확보하고 싶은 거실.',
       w: '매입 위치를 도면에 먼저 잡고 시공합니다. 등기구를 6개 넘게 늘리면 개당 자재·시공비가 더해집니다.'
@@ -3239,25 +3360,25 @@
 
     /* 주방 */
     'brand:ml100': {
-      s: '한샘 밀란 ML100 · 일자 9.4m 상·하부장 (30평 기준)',
+      s: '한샘 밀란 ML100 · 주방 구조별 2.4~4.8m 상·하부장 · 34평 ㄱ자 기준',
       m: '한샘 밀란 라인의 기본형. 무드·플랫·퓨어·코지 4가지 문 스타일을 고를 수 있고 상부장·하부장·서랍이 기본 구성입니다.',
       r: '예산을 지키면서 한샘 기본 라인으로 주방을 맞추고 싶을 때.',
-      w: '상판·벽체·수전은 별도 항목입니다. 아일랜드나 ㄷ자 배치는 이 금액에 포함되지 않습니다.'
+      w: '상판·벽체·수전은 별도 항목입니다. 주방 구조를 ㄷ자·아일랜드로 바꾸면 상하부장·상판 금액이 1.38배로 함께 올라갑니다.'
     },
     'brand:eo500': {
-      s: '한샘 유로 EO500 · 일자 9.4m 상·하부장',
+      s: '한샘 유로 EO500 · 주방 구조별 2.4~4.8m 상·하부장',
       m: '유로 EO500. 스칸디·젠·유로클래식 세 가지 도어 라인을 갖춘 중간 등급으로, 밀란보다 문 두께와 마감 등급이 한 단계 올라갑니다.',
       r: '기본 라인보다 도어 마감을 올리고 싶을 때.',
       w: '밀란 대비 약 110만 원 높은 금액입니다. 도어 색상 선택 폭은 라인별로 다릅니다.'
     },
     'brand:eo700': {
-      s: '한샘 유로 EO700 · 일자 9.4m 상·하부장',
+      s: '한샘 유로 EO700 · 주방 구조별 2.4~4.8m 상·하부장',
       m: '유로 EO700. 그레이스·베일 라인으로 무광 질감과 톤을 강조한 등급입니다. 상판·손잡이 조합에 따라 주방 인상이 크게 달라집니다.',
-      r: '무광 톤의 주방을 원하는 30평대.',
+      r: '무광 톤의 주방을 원하는 34평.',
       w: '무광 도어는 지문과 기름때가 잘 보여 손이 닿는 하부장 문은 주기적인 관리가 필요합니다.'
     },
     'brand:eo900': {
-      s: '한샘 유로 EO900 · 일자 9.4m 상·하부장',
+      s: '한샘 유로 EO900 · 주방 구조별 2.4~4.8m 상·하부장',
       m: '유로 EO900. 캔버스 글로스·매트에 아티잔·테이트를 더한 상위 라인으로, 표면 마감 종류가 가장 많습니다.',
       r: '주방을 집의 포인트로 보고 마감을 확실히 올리고 싶을 때.',
       w: '글로스 마감은 빛 반사가 강해 조명 위치에 따라 얼룩이 도드라집니다.'
@@ -3265,11 +3386,11 @@
     'brand:kbach': {
       s: '한샘 키친바흐 · 하이엔드 라인업',
       m: '한샘 키친바흐. 수납·마감·하드웨어를 함께 올린 하이엔드 라인으로 라인업 중 가장 높은 등급입니다.',
-      r: '주방 비중이 큰 40~50평대, 주방을 중심으로 집을 구성할 때.',
+      r: '주방 비중이 큰 45~54평, 주방을 중심으로 집을 구성할 때.',
       w: '기본 라인 대비 520만 원가량 차이가 납니다. 아일랜드·팬트리·빌트인은 별도 견적입니다.'
     },
     'brand:custom': {
-      s: '영림·샤시넬 등 사제 맞춤 · 일자 9.4m',
+      s: '영림·샤시넬 등 사제 맞춤',
       m: '브랜드 대리점 대신 영림·샤시넬 같은 사제 제작으로 같은 치수를 맞추는 방식. 브랜드 마진을 줄여 금액을 낮추지만 현장 실측과 제작 기간이 필요합니다.',
       r: '같은 사양을 더 낮은 금액으로 맞추고 싶을 때.',
       w: '제작 기간이 보통 2~3주 더 걸리고 하자 보수는 제작 업체 기준을 따릅니다. A/S 조건을 계약서에 적어 두세요.'
@@ -3287,21 +3408,21 @@
       w: '어두운 문은 좁은 주방에서 벽처럼 무거워 보일 수 있습니다. 추가금은 없습니다.'
     },
     'counter:acrylic': {
-      s: '인조대리석 상판 · 일자 9.4m (기본 포함)',
+      s: '인조대리석 상판  (기본 포함)',
       m: '한샘 기본 사양인 인조대리석 상판. 무늬가 고르고 이음새 처리가 쉬워 기본 견적에 포함되어 있습니다.',
       r: '기본 사양으로 충분하고 예산을 상판보다 수납에 쓰고 싶을 때.',
       w: '열에 약해 냄비를 바로 내려놓으면 자국이 남습니다. 트라이탄·나무 도마를 함께 쓰세요.'
     },
     'counter:estone': {
-      s: '엔지니어드스톤 상판 · 일자 9.4m',
+      s: '엔지니어드스톤 상판 ',
       m: '석영을 주재료로 한 엔지니어드스톤. 인조대리석보다 단단하고 얼룩·열에 강하며 무늬 선택 폭이 넓습니다.',
       r: '주방을 오래 쓰면서 상판 관리가 편했으면 할 때.',
       w: '인조대리석 대비 180만 원 추가입니다. 모서리 가공(라운드·워터폴)은 별도 항목입니다.'
     },
     'counter:ceramic': {
-      s: '세라믹 대형 판재 상판 · 일자 9.4m',
+      s: '세라믹 대형 판재 상판 ',
       m: '대형 세라믹 판재 상판. 표면 경도가 높고 열·자외선에 강해 무광 석재 질감을 그대로 냅니다.',
-      r: '상판을 주방의 주인공으로 보고 싶은 40~50평대.',
+      r: '상판을 주방의 주인공으로 보고 싶은 45~54평.',
       w: '시공 난이도가 높아 숙련 인력이 필요하고 모서리 충격에 약합니다. 330만 원 추가입니다.'
     },
     'kwall:porcelain': {
@@ -3323,7 +3444,7 @@
       w: '도배·마루와 달리 문은 그대로라 문 색이 벽과 따로 놀 수 있습니다.'
     },
     'film:doors': {
-      s: '방문·문틀 6틀 (30평 기준) · 무광 필름',
+      s: '방문·문틀 6틀 (34평 기준) · 무광 필름',
       m: '방문과 문틀 6틀에 무광 필름을 입혀 색을 통일합니다. 보닥·LX 베니프 같은 인테리어 필름을 쓰고 손잡이는 분리 후 재조립합니다.',
       r: '문 색만 바꿔도 집이 새것처럼 보이게 하고 싶을 때.',
       w: '문 표면 요철·기존 도장 들뜸은 필름 아래로 드러납니다. 사전에 샌딩·보수를 해야 합니다.'
@@ -3384,27 +3505,27 @@
     },
     'bathRoom:1': {
       s: '욕실 1칸',
-      m: '공용욕실 한 칸을 기준으로 타일·도기·줄눈 금액을 계산합니다. 10평대 원룸형은 1칸으로 고정됩니다.',
+      m: '공용욕실 한 칸을 기준으로 타일·도기·줄눈 금액을 계산합니다. 18평 원룸형은 1칸으로 고정됩니다.',
       r: '투룸 이하 소형 평형.',
       w: '칸 수를 줄이면 도기·줄눈 계수가 함께 줄어 총액이 낮아집니다.'
     },
     'bathRoom:2': {
       s: '욕실 2칸',
       m: '공용욕실과 안방욕실을 포함한 2칸 기준입니다. 타일·도기·줄눈이 각각 2칸 계수로 계산됩니다.',
-      r: '30평대 이상, 욕실이 두 개인 집.',
+      r: '34평 이상, 욕실이 두 개인 집.',
       w: '안방욕실을 따로 손대지 않으려면 안방욕실 탭에서 기존 유지를 고르세요.'
     },
 
     /* 하드웨어 · 소품 — '유지/없음' 기본값 */
     'doorHandle:keep': {
       s: '방문 손잡이 기존 유지',
-      m: '손잡이를 교체하지 않고 기존 제품을 그대로 씁니다. 교체는 문 1틀 단가 × 평형별 문 수(30평 7틀)로 계산되는 항목입니다.',
+      m: '손잡이를 교체하지 않고 기존 제품을 그대로 씁니다. 교체는 문 1틀 단가 × 평형별 문 수(34평 7틀)로 계산되는 항목입니다.',
       r: '손잡이 상태가 좋고 도어 색만 바꾸려 할 때.',
       w: '문 필름 시공 때 손잡이를 떼었다 다시 달기 때문에 나사산이 약하면 교체를 권합니다.'
     },
     'switchPlate:keep': {
       s: '스위치·콘센트 기존 유지',
-      m: '기존 스위치·콘센트를 유지합니다. 교체는 포인트당 단가 × 평형별 포인트 수(30평 48점)로 계산됩니다.',
+      m: '기존 스위치·콘센트를 유지합니다. 교체는 포인트당 단가 × 평형별 포인트 수(34평 48점)로 계산됩니다.',
       r: '기존 스위치가 하자 없이 잘 동작할 때.',
       w: '도배·필름 시공 때 플레이트를 떼었다 다시 조립하므로 오래된 플레이트는 파손에 주의해야 합니다.'
     },
@@ -3477,7 +3598,7 @@
       w: '도배·필름 시공 때 신발장 상부·옆면 마감이 어긋나 보일 수 있어 순서를 정해 두어야 합니다.'
     },
     'shoeCab:pet': {
-      s: '무몰딩 신발장 · 무광 PET 6자 (30평 기준)',
+      s: '무몰딩 신발장 · 무광 PET 6자 (34평 기준)',
       m: '몰딩 없이 벽에 맞춰 제작하는 무몰딩 신발장. 무광 PET 문짝 6자 기준이며 상부 키큰장은 포함되지 않습니다.',
       r: '현관을 깔끔하게 정리하고 수납을 늘리고 싶을 때.',
       w: '6자(약 1.8m) 기준 금액이라 현관 폭이 넓으면 자수가 늘어 금액이 올라갑니다.'
@@ -3485,7 +3606,7 @@
     'shoeCab:premium': {
       s: '프리미엄 시스템 신발장 · 키큰장 일체',
       m: '키큰장을 포함한 시스템 신발장. 긴 우산·코트까지 들어가고 내부 선반·서랍 구성을 정할 수 있습니다.',
-      r: '현관 수납을 한 번에 정리하고 싶은 40평대 이상.',
+      r: '현관 수납을 한 번에 정리하고 싶은 45평 이상.',
       w: '천장까지 올라가는 만큼 반딤·몰딩 마감을 함께 정해야 합니다. 340만 원 기준입니다.'
     },
     'entryTile:porcelain': {
@@ -3521,25 +3642,25 @@
       w: '추가금은 0원입니다. 거실 벽지를 나중에 바꾸면 안방도 같은 품번으로 다시 발라야 톤이 맞습니다.'
     },
     'mWall:PR002-10': {
-      s: '실크벽지 · 폭 1.06m × 15.6m 1롤 · 안방 별도 톤',
+      s: '실크벽지 · 84㎡ 12롤 + 초배지·부직포 + 인건 5인 · 폭 1.06m × 15.6m 1롤 · 안방 별도 톤',
       m: '디아망 회벽 라인 퓨어화이트. 푸른 기 없는 순백으로 안방을 거실보다 한 톤 밝게 누를 수 있습니다.',
       r: '안방을 거실보다 밝고 차분하게 만들고 싶을 때.',
       w: '거실과 다른 벽지를 쓰면 문틀 경계에서 톤 차이가 보입니다. 안방 도배 52만 원이 더해집니다.'
     },
     'mWall:PR018-01': {
-      s: '실크벽지 · 폭 1.06m × 15.6m 1롤 · 안방 별도 톤',
+      s: '실크벽지 · 84㎡ 12롤 + 초배지·부직포 + 인건 5인 · 폭 1.06m × 15.6m 1롤 · 안방 별도 톤',
       m: '디아망 핸디코트 라인. 흙손 요철이 인쇄되어 손자국 같은 얼룩이 자연스럽게 섞입니다.',
       r: '안방에 거친 질감의 포인트 벽을 만들고 싶을 때.',
       w: '질감이 강해 침구·커튼은 매트한 소재로 맞추는 편이 좋습니다. 56만 원이 더해집니다.'
     },
     'mWall:PR034-01': {
-      s: '실크벽지 · 폭 1.06m × 15.6m 1롤 · 안방 별도 톤',
+      s: '실크벽지 · 84㎡ 12롤 + 초배지·부직포 + 인건 5인 · 폭 1.06m × 15.6m 1롤 · 안방 별도 톤',
       m: '디아망 리얼 회벽. 실크벽지 중 두께감이 가장 큰 축이고 무광 매트 표면에 회벽 입자가 살아 있습니다.',
       r: '안방 조명을 직접 받는 헤드월 벽.',
       w: '매트 표면은 문지르면 광이 남습니다. 62만 원이 더해집니다.'
     },
     'mWall:82576-01': {
-      s: '실크벽지 · 폭 1.06m × 15.6m 1롤 · 안방 별도 톤',
+      s: '실크벽지 · 84㎡ 12롤 + 초배지·부직포 + 인건 5인 · 폭 1.06m × 15.6m 1롤 · 안방 별도 톤',
       m: '베스띠 프레스코. 회벽에 미장을 한 번 더 얹은 듯한 질감에 살짝 쿨한 화이트입니다.',
       r: '모던한 안방, 무채색 가구.',
       w: '쿨톤이라 원목 가구와 대비가 생깁니다. 60만 원이 더해집니다.'
@@ -3581,16 +3702,16 @@
       w: '기존장 문짝 색이 방 벽지와 어긋나면 필름 시공을 함께 검토하세요.'
     },
     'mCloset:basic': {
-      s: '붙박이장 기본 PET · 3자 (30평 기준)',
+      s: '여닫이 붙박이장 · 무광 PET 4짝 · 3자 (34평 기준)',
       m: '무광 PET 문짝의 기본 붙박이장 3자. 행거·선반이 기본 구성이고 서랍·거울은 옵션입니다.',
       r: '안방에 기본 수납을 넣고 싶을 때.',
       w: '3자(약 1.8m) 기준이라 방 폭에 따라 자수가 늘어납니다. 천장 몰딩 마감 방식을 함께 정합니다.'
     },
     'mCloset:system': {
-      s: '드레스룸 시스템장 (30평 기준)',
-      m: '드레스룸형 시스템장. 기둥·선반·행거를 조합해 수납 구성을 직접 정하고 문 방식(슬라이드·여닫이)을 고릅니다.',
-      r: '안방을 드레스룸처럼 쓰고 싶을 때.',
-      w: '기본 PET 대비 220만 원 추가입니다. 내부 서랍·액세서리 트레이에 따라 금액이 더 늘어납니다.'
+      s: '슬라이딩 붙박이장 · 레일형 3자 (34평 기준)',
+      m: '레일식 슬라이딩 문짝 붙박이장 3자. 문이 앞으로 열리지 않아 침대·협탁과 간격을 덜 잡아도 됩니다.',
+      r: '문이 열릴 공간이 좁은 안방, 수납을 최대한 확보하고 싶을 때.',
+      w: '여닫이(130만) 대비 110만 원 추가입니다. 레일·롤러 사양에 따라 금액이 달라지고, 천장 몰딩과 간섭을 먼저 확인합니다.'
     },
     'mLight:flat': {
       s: '평탄 천장 + 다운라이트 4개 (방 1칸 기준)',
@@ -3652,7 +3773,7 @@
     art:      { n: '아트월', kick: 'ART WALL', hint: 'TV 벽 4.2m', cat: 'art' },
     light:    { n: '조명', kick: 'LIGHTING', hint: '다운라이트 6 · 간접조명', cat: 'light' },
     film:     { n: '필름', kick: 'FILM & WRAP', hint: '보닥 · LX 베니프 · 영림', cat: 'film', catLabel: '시공 범위', sub: 'filmSpec', subLabel: '인기 품번 12' },
-    brand:    { n: '부엌 라인업', kick: 'KITCHEN LINE', hint: '상·하부장 (일자 9.4m)', cat: 'brand' },
+    brand:    { n: '부엌 라인업', kick: 'KITCHEN LINE', hint: '상·하부장 (ㅡ자·ㄱ자·ㄷ자)', cat: 'brand' },
     door:     { n: '주방 문', kick: 'KITCHEN DOOR', hint: '주방에서 보이는 안쪽 문', cat: 'door' },
     counter:  { n: '상판', kick: 'WORKTOP', hint: '인조대리석 · 엔지니어드스톤 · 세라믹', cat: 'counter' },
     kwall:    { n: '주방 벽', kick: 'BACKSPLASH', hint: '상판 위 600mm', cat: 'kwall' },
@@ -3669,7 +3790,7 @@
     fireDoor: { n: '방화문 필름', kick: 'FIRE DOOR', hint: '방화문 · 문틀 필름', cat: 'fireDoor' },
     mWall:    { n: '벽지', kick: 'WALLPAPER', hint: '거실 동일 · 별도 톤', cat: 'mWall' },
     mFloor:   { n: '마루', kick: 'FLOORING', hint: '거실 동일 · 별도 마루', cat: 'mFloor' },
-    mCloset:  { n: '붙박이장·드레스룸', kick: 'CLOSET', hint: '없음 · 기본 PET · 시스템장', cat: 'mCloset' },
+    mCloset:  { n: '붙박이장', kick: 'CLOSET', hint: '미설치 · 여닫이 130만 · 슬라이딩 240만', cat: 'mCloset' },
     mLight:   { n: '조명', kick: 'LIGHTING', hint: '다운라이트 · 간접조명', cat: 'mLight' },
     r1Wall:   { n: '벽지', kick: 'WALLPAPER', hint: '거실 동일 · 별도 톤 · 자녀방', cat: 'r1Wall' },
     r1Floor:  { n: '마루', kick: 'FLOORING', hint: '거실 동일 · 별도 마루', cat: 'r1Floor' },
@@ -3677,7 +3798,7 @@
     r1Light:  { n: '조명', kick: 'LIGHTING', hint: '다운라이트 · 간접조명', cat: 'r1Light' },
     r2Wall:   { n: '벽지', kick: 'WALLPAPER', hint: '거실 동일 · 별도 톤 · 빈방', cat: 'r2Wall' },
     r2Floor:  { n: '마루', kick: 'FLOORING', hint: '거실 동일 · 별도 마루', cat: 'r2Floor' },
-    r2Closet: { n: '붙박이장', kick: 'CLOSET', hint: '없음 · 기본 PET · 시스템장', cat: 'r2Closet' },
+    r2Closet: { n: '붙박이장', kick: 'CLOSET', hint: '미설치 · 여닫이 · 슬라이딩', cat: 'r2Closet' },
     r2Light:  { n: '조명', kick: 'LIGHTING', hint: '다운라이트 · 간접조명', cat: 'r2Light' },
     r3Wall:   { n: '벽지', kick: 'WALLPAPER', hint: '거실 동일 · 별도 톤 · 방3', cat: 'r3Wall' },
     r3Floor:  { n: '마루', kick: 'FLOORING', hint: '거실 동일 · 별도 마루', cat: 'r3Floor' },
@@ -3725,8 +3846,8 @@
   /* 기본 조합 = 표준 올수리(B 패키지)
      — 철거·도배·마루·필름·욕실(타일·도기)·주방·조명·중문까지.
      붙박이장·냉장고장·신발장 교체는 별도 옵션이라 기본값을 끄고, 고르면 바로 더해진다.
-     이렇게 두면 평형별 기본 총액이 시장 표준 올수리 평균(10평대 1,325 / 20평대 2,750 /
-     30평대 4,200 / 40평대 5,500만 원, VAT 포함)에 바로 맞아떨어진다. */
+     이렇게 두면 평형별 기본 총액이 시장 표준 올수리 평균(18평 3,000 / 25평 4,150 /
+     34평 4,550 / 45평 5,900 / 54평 7,300만 원, VAT 포함)에 맞아떨어진다. */
   var DEFAULT = {
     wall: 'PR028-01', floor: 'JG2006', art: 'paper', light: 'cove',
     brand: 'ml100', door: 'cream', counter: 'acrylic', kwall: 'porcelain',
@@ -3739,7 +3860,9 @@
     r3Wall: 'same', r3Floor: 'same', r3Closet: 'none', r3Light: 'flat',
     mbScope: 'keep',
     doorHandle: 'keep', switchPlate: 'keep',
-    baseboard: '1', removal: '1', swt: '1', fridge: '0', drawer: '1', vat: '1'
+    baseboard: '1', removal: '1', swt: '1', fridge: '0', drawer: '1', vat: '1',
+    demol: 'full', carp: 'cove', kitchen: 'l', r2Use: 'bed',
+    sash: '0', aircon: '0', balcony: '0'
   };
   // 소품은 기본 '없음' — 고르면 그 금액만 더해진다
   PROP_CATS.forEach(function (pc) { DEFAULT[pc.cat] = 'none'; });
@@ -3752,7 +3875,7 @@
               'r2Wall', 'r2Floor', 'r2Closet', 'r2Light',
               'r3Wall', 'r3Floor', 'r3Closet', 'r3Light', 'mbScope',
               'doorHandle', 'switchPlate'].concat(PROP_CATS.map(function (pc) { return pc.cat; })).concat([
-              'baseboard', 'removal', 'swt', 'fridge', 'drawer', 'vat']);
+              'baseboard', 'removal', 'swt', 'fridge', 'drawer', 'vat']).concat(['sash', 'aircon', 'balcony']);
 
   var CONNECT = {
     mode: { self: '반셀프 직영 팀 연결', turnkey: '합리적 턴키 연결' },
@@ -3765,7 +3888,7 @@
   var CMP_RATE = { self: 0.82, house: 1, brand: 1.35 };
 
   /* ── 첫 화면 추천 컨셉 3 ─────────────────────────────────────────────
-     카드는 지금 선택된 평형(10·20·30·40평대)의 판상형 기준 총액을 보여주고,
+     카드는 지금 선택된 평형(18·25·34·45평)의 판상형 기준 총액을 보여주고,
      누르면 그 평형·자재·옵션이 그대로 적용된 채로 컨피규레이터에 들어간다. */
   var CONCEPTS = [
     {
@@ -3810,8 +3933,8 @@
 
   /* ── 컨셉별 전용 시안 ────────────────────────────────────────────────
      첫 화면에서 고른 스타일이 거실·주방 뷰어 컷까지 이어진다.
-     컨셉 전용 컷은 30평대 판상형(84㎡) 한 세대를 기준으로 만든 사진이라
-     그 평형·구조에서만 쓴다. 10·20·40평대나 타워형을 고르면
+     컨셉 전용 컷은 34평 판상형(84㎡) 한 세대를 기준으로 만든 사진이라
+     그 평형·구조에서만 쓴다. 10·20·45평나 타워형을 고르면
      그 평형·구조 전용 컷(LAYOUT_IMAGES)으로 바로 넘어간다.
      컨셉의 자재 조합이 그대로 남아 있는 동안만 전용 컷을 쓰고,
      사용자가 벽지·마루·주방 사양을 바꾸면 기존 톤 기반 컷으로 돌아간다. */
@@ -3889,6 +4012,14 @@
 
   state.type = readStored('type', 'p30');
   if (!TYPES[state.type]) state.type = 'p30';
+  state.demol = readStored('demol', DEFAULT.demol);
+  if (!DEMOL[state.demol]) state.demol = DEFAULT.demol;
+  state.carp = readStored('carp', DEFAULT.carp);
+  if (!CARP[state.carp]) state.carp = DEFAULT.carp;
+  state.r2Use = readStored('r2Use', 'bed');
+  if (state.r2Use !== 'bed' && state.r2Use !== 'dress') state.r2Use = 'bed';
+  state.kitchen = readStored('kitchen', KIT_DEFAULT[state.type]);
+  if (!KITCHENS[state.kitchen]) state.kitchen = KIT_DEFAULT[state.type];
   state.struct = readStored('struct', 'pan');
   if (!STRUCTS[state.struct]) state.struct = 'pan';
 
@@ -3905,12 +4036,12 @@
   } catch (e) {}
   var ppv = read('propSpace', 'living');
   state.propsPrev = PROP_PREVIEW.indexOf(ppv) >= 0 ? ppv : 'living';
-  // 10평대 — 안방욕실이 없는 구성이라 M.BATH 탭으로 들어가지 않는다
+  // 18평 — 안방욕실이 없는 구성이라 M.BATH 탭으로 들어가지 않는다
   if (state.type === 'p10' && state.view === 'mbath') { state.view = 'bath'; state.space = 'bath'; }
   if (state.type === 'p10' && state.propsPrev === 'mbath') state.propsPrev = 'bath';
-  // 40·50평대 전용 방3 — 다른 평형으로 열리면 방2로 내려 준다
+  // 45·54평 전용 방3 — 다른 평형으로 열리면 방2로 내려 준다
   if (state.view === 'room3' && state.type !== 'p40' && state.type !== 'p50') { state.view = 'room2'; state.space = 'room2'; }
-  // 10평대 방2 — 원룸형이라 방1로 내려 준다
+  // 18평 방2 — 원룸형이라 방1로 내려 준다
   if (state.view === 'room2' && state.type === 'p10') { state.view = 'room1'; state.space = 'room1'; }
 
   /* ═══════════ 3. 도우미 ═══════════ */
@@ -3961,6 +4092,8 @@
       return po.pyScale ? procFactor('wall') : 1;
     }
     var fac = procFactor(CAT_PROC[cat] || 'wall');
+    // 주방 구조(ㅡ자·ㄱ자·ㄷ자)에 따라 상하부장·상판·주방 벽 단가가 함께 움직인다
+    if (CAT_PROC[cat] === 'kitchen') fac *= kitchenObj().mult;
     if (cat === 'bathTile' || cat === 'bathFix') return fac * bathRoomObj().fix;
     if (cat === 'bathJoint') return fac * bathRoomObj().joint;
     return fac;
@@ -4004,7 +4137,7 @@
     return shortMan(r10(o.c * factorOf(cat, val)));
   }
 
-  function togPrice(k) { return shortMan(r10(TOG[k].a * procFactor(TOG_PROC[k] || 'wall'))); }
+  function togPrice(k) { var f = procFactor(TOG_PROC[k] || 'wall'); if (TOG_PROC[k] === 'kitchen') f *= kitchenObj().mult; return shortMan(r10(TOG[k].a * f)); }
 
   /* ── 소품 헬퍼 — 카테고리 키(prop_*)에서 지금 고른 소품과 금액을 꺼낸다 */
   function propItem(cat) {
@@ -4160,7 +4293,7 @@
   /* ═══════════ 5. 견적 계산 ═══════════ */
 
   /* 필름 '방문·문틀 n틀' — 손잡이와 같은 평형별 문 수(DOOR_COUNT)에 맞춰 라벨을 맞춘다.
-     (금액은 30평대 7틀 기준 단가에 평형 필름 계수를 곱해 틀당 단가가 비슷하게 유지된다) */
+     (금액은 34평 7틀 기준 단가에 평형 필름 계수를 곱해 틀당 단가가 비슷하게 유지된다) */
   function syncFilmDoors() {
     var o = DATA.film && DATA.film.doors;
     if (!o) return;
@@ -4168,7 +4301,7 @@
     o.n = '방문·문틀 ' + n + '틀';
     o.s = '방문·문틀 ' + n + '틀 (무광 필름)';
     var info = INFO['film:doors'];
-    if (info) info.s = '방문·문틀 ' + n + '틀 (30평 기준 단가) · 무광 필름';
+    if (info) info.s = '방문·문틀 ' + n + '틀 (34평 기준 단가) · 무광 필름';
     var tiles = document.querySelectorAll('[data-set="film"][data-val="doors"] .nm');
     for (var i = 0; i < tiles.length; i++) {
       if (tiles[i].textContent !== o.n) tiles[i].textContent = o.n;
@@ -4181,6 +4314,7 @@
     var f = T.f;
     function tf(proc) { return procFactor(proc); }
     var room = bathRoomObj();
+    var kit = kitchenObj();
     var wall = DATA.wall[state.wall], floor = DATA.floor[state.floor], art = DATA.art[state.art],
         light = DATA.light[state.light], brand = DATA.brand[state.brand], door = DATA.door[state.door],
         counter = DATA.counter[state.counter], kwall = DATA.kwall[state.kwall],
@@ -4197,7 +4331,7 @@
     function line(k, s, v, opt) {
       opt = opt || {};
       var fac = (typeof opt.f === 'number') ? opt.f : (opt.fixed ? 1 : tf(opt.proc || 'wall'));
-      return { k: k, s: s, v: r10(v * fac), off: !!opt.off };
+      return { k: k, s: s, v: r10(v * fac * (opt.k || 1)), off: !!opt.off };
     }
 
     /* 방·안방은 같은 옵션 셋을 키만 바꿔 쓴다 */
@@ -4220,6 +4354,30 @@
       };
     }
 
+    /* 집 상태(철거) — 신축 부분철거 / 구축 전체 올철거(기본) / 확장·구조변경 */
+    function demolGroup() {
+      var D = DEMOL[state.demol] || DEMOL.full;
+      return { n: '철거', sub: D.n + ' · 인건 · 폐기물 · 양중', lines: D.lines.map(function (ln) {
+        return line(ln.k, ln.s, ln.c, { proc: 'demol', fixed: !!ln.fixed });
+      }) };
+    }
+    /* 목공 마감 — 기본 몰딩 / 우물천장·간접등(기본) / 무몰딩·히든도어 */
+    function carpGroup() {
+      var C = CARP[state.carp] || CARP.cove;
+      return { n: '목공', sub: C.n + ' · 천장·문선 · 인건', lines: C.lines.map(function (ln) {
+        return line(ln.k, ln.s, ln.c, { proc: 'carp', fixed: !!ln.fixed });
+      }) };
+    }
+    /* 추가 옵션 — 샷시 전면 교체 · 시스템에어컨 · 발코니 확장 (평형 실단가) */
+    function optGroup() {
+      var O = typeObj().opt || {};
+      return { n: '추가 옵션', sub: '샷시 · 시스템에어컨 · 발코니 확장', lines: [
+        { k: '샷시 전체 교체', s: typeObj().n + ' 기준 · 창호·양중 포함', v: (O.sash || 0) * 10000, off: !on('sash') },
+        { k: '시스템에어컨 (3~5대)', s: typeObj().n + ' 기준 · 실내외기·설치', v: (O.air || 0) * 10000, off: !on('aircon') },
+        { k: '발코니 확장', s: '거실·침실 확장 · 신고·동의서 별도', v: (O.balc || 0) * 10000, off: !on('balcony') }
+      ] };
+    }
+
     var groups = [
       { n: '현관·중문', sub: midDoor.n + ' · ' + shoeCab.n + ' · ' + entryTile.n + ' · ' + fireDoor.n, lines: [
         line('중문 — ' + midDoor.n, midDoor.s, midDoor.c, { proc: 'entry', off: state.midDoor === 'none' }),
@@ -4227,23 +4385,23 @@
         line('현관 타일 — ' + entryTile.n, entryTile.s, entryTile.c, { proc: 'entry' }),
         line('방화문 필름 — ' + fireDoor.n, fireDoor.s, fireDoor.c, { proc: 'entry', off: state.fireDoor === 'none' })
       ] },
-      { n: '부엌', sub: brand.n + ' · ' + counter.n + ' · ' + kwall.n, lines: [
-        line('일자 주방 상하부장', brand.s, brand.c, { proc: 'kitchen' }),
-        line('마감재류', '가구 마감재', 400000, { proc: 'kitchen' }),
-        line('상판 — ' + counter.n, counter.s, counter.c, { proc: 'kitchen' }),
+      { n: '부엌', sub: kit.n + ' ' + kit.len + ' · ' + brand.n + ' · ' + counter.n, lines: [
+        line(kit.n + ' 주방 상하부장 (' + kit.len + ')', brand.s, brand.c, { proc: 'kitchen', k: kit.mult }),
+        line('마감재류', '가구 마감재 · 아일랜드 몸체 포함', 400000, { proc: 'kitchen', k: kit.mult }),
+        line('상판 — ' + counter.n, counter.s, counter.c, { proc: 'kitchen', k: kit.mult }),
         line('주방 문 — ' + door.n, door.s, door.c, { fixed: true }),
-        line('서랍 3개', '깊은 서랍 15만 × 3', 450000, { proc: 'kitchen', off: !on('drawer') }),
-        line('싱크볼·후드·수전', '국산 기본형', 1000000, { proc: 'kitchen' }),
-        line('냉장고장', '빌트인 냉장고장 + 마감재', 1200000, { proc: 'kitchen', off: !on('fridge') }),
-        line('주방 벽 — ' + kwall.n, kwall.s, kwall.c, { proc: 'kitchen' }),
-        line('시공비 및 물류비', '가구 시공·반입', 2000000, { proc: 'kitchen' })
+        line('서랍 3개', '깊은 서랍 15만 × 3', 450000, { proc: 'kitchen', k: kit.mult, off: !on('drawer') }),
+        line('싱크볼·후드·수전', '국산 기본형', 1000000, { proc: 'kitchen', k: kit.mult }),
+        line('냉장고장', '빌트인 냉장고장 + 마감재', 1200000, { proc: 'kitchen', k: kit.mult, off: !on('fridge') }),
+        line('주방 벽 — ' + kwall.n, kwall.s, kwall.c, { proc: 'kitchen', k: kit.mult }),
+        line('시공비 및 물류비', '가구 시공·반입', 2000000, { proc: 'kitchen', k: kit.mult })
       ] },
-      { n: '마루 (전체)', sub: floor.n + ' · 걸레받이 · 철거·샌딩', lines: [
+      { n: '마루 (전체)', sub: floor.n + ' · 걸레받이 · 샌딩 (철거는 철거 공정)', lines: [
         line(floor.b, floor.s, floor.c, { proc: 'floor' }),
         line('걸레받이', '90mm · 마루 걸레받이', 400000, { proc: 'floor', off: !on('baseboard') }),
-        line('기존 바닥재 철거·샌딩', '철거 후 샌딩', 1500000, { proc: 'floor', off: !on('removal') })
+        line('바닥 샌딩·요철 보수', '철거 후 바닥 평활·샌딩', 1500000, { proc: 'floor', off: !on('removal') })
       ] },
-      { n: '도배 (전체)', sub: wall.b + (S.wall ? ' · 타워형 +6%' : ''), tower: S.wall, lines: [
+      { n: '도배 (전체)', sub: wall.b + ' · 초배·부직포·인건 포함' + (S.wall ? ' · 타워형 +6%' : ''), tower: S.wall, lines: [
         line('벽지·부자재·인건비', wall.s, wall.c, { proc: 'wall' })
       ] },
       { n: '아트월', sub: art.n, lines: [
@@ -4281,23 +4439,33 @@
                  s: it ? (it.full + (it.pyScale ? ' · ' + typeObj().n + ' 비례' : ' · 1세트')) : pc.n + ' 미설치',
                  v: v, off: !it };
       }) },
-      { n: '철거·부대', sub: '보양 · 폐기물 · 주방 철거', lines: [
-        line('주방가구 철거', '일자 상하부장', 500000, { proc: 'demol' }),
-        line('주방 벽체 타일 철거', '기존 타일 철거', 400000, { proc: 'demol' }),
-        line('보양작업', '엘리베이터·외부 동선', 500000, { fixed: true }),
-        line('폐기물 처리', '공사기간 내 수거', 1200000, { proc: 'demol' })
-      ] }
     ];
 
-    // 10평대는 원룸·소형 투룸이라 방2와 안방욕실을 빼고, 40·50평대만 방3을 더한다
+    /* 철거(집 상태) · 목공 마감은 견적 맨 앞에, 추가 옵션은 맨 뒤에 붙인다 —
+       실제 공사 순서(철거 → 목공 → 마감)대로 읽히게. */
+    groups.unshift(carpGroup());
+    groups.unshift(demolGroup());
+    groups.push(optGroup());
+
+    // 18평는 원룸·소형 투룸이라 방2와 안방욕실을 빼고, 45·54평만 방3을 더한다
     if (state.type === 'p10') {
       groups = groups.filter(function (g) { return g.n !== '방2' && g.n !== '안방욕실'; });
     }
-    // 40·50평대만 방3이 하나 더 있다 — 다른 평형에서는 금액·탭 모두에서 빠진다
+    // 45·54평만 방3이 하나 더 있다 — 다른 평형에서는 금액·탭 모두에서 빠진다
     if (hasRoom3()) {
       var r3idx = -1;
       groups.forEach(function (g, i) { if (g.n === '방2') r3idx = i; });
       groups.splice(r3idx + 1, 0, roomGroup('방3', 'r3Wall', 'r3Floor', 'r3Closet', 'r3Light'));
+    }
+    // 방2 용도 — 드레스룸이면 이름을 바꾸고 시스템 행거·코너장을 평형 실단가로 더한다
+    if (state.r2Use === 'dress' && state.type !== 'p10') {
+      groups.forEach(function (g) {
+        if (g.n !== '방2') return;
+        g.n = '드레스룸';
+        g.sub = '시스템 행거 · 코너장 · ' + g.sub;
+        g.lines.push({ k: '드레스룸 시스템 행거 · 코너장', s: '시스템 행거 + 코너 수납 + LED 센서등 · ' + typeObj().n,
+                       v: (R2USE[state.type] || 0) * 10000, off: false });
+      });
     }
 
     var subtotal = 0;
@@ -4372,7 +4540,7 @@
 
   function wallToneFor(sp) { return WALL_TONE[state[spaceWallKey(sp)]] || 'white'; }
   function wallTone() { return wallToneFor(state.space); }
-  // 주방 시안(30평대)은 화이트/그레이 2종 컷만 있다 — 벽지 톤을 흑/백으로만 나눈다
+  // 주방 시안(34평)은 화이트/그레이 2종 컷만 있다 — 벽지 톤을 흑/백으로만 나눈다
   function wallImgFor(sp) { var t = wallToneFor(sp); return (t === 'gray' || t === 'deepgray') ? 'gray' : 'white'; }
   function wallImg() { return wallImgFor(state.space); }
   /* 바닥 톤 — 방이 '거실 동일'이면 거실 바닥 톤을 그대로 따라간다.
@@ -4446,7 +4614,7 @@
   }
 
   // 간판·주방·욕실·거실 모든 시안의 파일 경로를 한 곳에서 만든다 (뷰어·카드 공용)
-  // 30평대 판상형은 벽지 톤(화이트/그레이) × 바닥 × 아트월 컷을 그대로 쓰고,
+  // 34평 판상형은 벽지 톤(화이트/그레이) × 바닥 × 아트월 컷을 그대로 쓰고,
   // 나머지 톤은 컷을 바꾸지 않는다 — 벽 색은 surfCv가 그 위에 칠한다.
   // (예전에는 톤 전용 컷(living-wall-*)으로 사진을 통째로 갈아, 벽지를 고르면
   //  고른 마루·아트월이 사진에서 사라지고 오크 바닥으로 되돌아갔다)
@@ -4476,7 +4644,7 @@
      kind:'door'  = 실제 문·붙박이장·문틀 (돋보기에 이 자리를 크게 보여 준다)
      kind:'frame' = 사진에 문이 없어 창호 프레임에 시공한 컷 */
   var DOOR_FILM = {
-    /* 30평대 판상형 기본 컷 12장(벽지 화이트/그레이 × 바닥 × 아트월, living-white/gray-*) —
+    /* 34평 판상형 기본 컷 12장(벽지 화이트/그레이 × 바닥 × 아트월, living-white/gray-*) —
        복도 끝 방문 + 문틀. 컷마다 문 자리가 같아 한 벌로 쓴다.
        frame = 창호·샷시(창호 실내면·문선), mold = 몰딩·걸레받이.
        시공 범위(방문·문틀 / 창호·샷시 / 전체)에 따라 이 셋을 골라 칠한다. */
@@ -4502,7 +4670,7 @@
         { q: [[0.0000, 0.0920], [0.2220, 0.0860], [0.2220, 0.1040], [0.0000, 0.1100]], a: 0.80 }
       ]
     },
-    /* 30평대 타워형 — 사진에 방문이 없어 창호 프레임·문선에만 시공한다 */
+    /* 34평 타워형 — 사진에 방문이 없어 창호 프레임·문선에만 시공한다 */
     living30t: { kind: 'frame', regions: [],
       frame: [
         { q: [[0.0600, 0.1560], [1.0000, 0.1400], [1.0000, 0.1640], [0.0600, 0.1800]], a: 0.95 },
@@ -4517,7 +4685,7 @@
         { q: [[0.0000, 0.0200], [0.1460, 0.0140], [0.1460, 0.0300], [0.0000, 0.0360]], a: 0.80 }
       ]
     },
-    /* 20평대 판상형 — 왼쪽으로 트인 방 입구의 문선(문짝 없이 트인 구조) */
+    /* 25평 판상형 — 왼쪽으로 트인 방 입구의 문선(문짝 없이 트인 구조) */
     living20p: { kind: 'door',
       regions: [
         { q: [[0.0195, 0.0000], [0.0320, 0.0000], [0.0320, 0.7880], [0.0195, 0.7780]], a: 0.92 },
@@ -4536,7 +4704,7 @@
         { q: [[0.1120, 0.1960], [0.3300, 0.1900], [0.3300, 0.2080], [0.1120, 0.2140]], a: 0.80 }
       ]
     },
-    /* 10평대 판상형 — 왼쪽 벽면을 채운 붙박이장 문짝 */
+    /* 18평 판상형 — 왼쪽 벽면을 채운 붙박이장 문짝 */
     living10p: { kind: 'door',
       regions: [
         { q: [[0.0000, 0.0000], [0.2040, 0.0000], [0.2040, 0.8420], [0.0000, 0.9240]], a: 0.94 }
@@ -4552,7 +4720,7 @@
         { q: [[0.6720, 0.6100], [1.0000, 0.6140], [1.0000, 0.6360], [0.6720, 0.6320]], a: 0.85 }
       ]
     },
-    /* 10평대 타워형 — 왼쪽으로 열린 방문 */
+    /* 18평 타워형 — 왼쪽으로 열린 방문 */
     living10t: { kind: 'door',
       regions: [
         { q: [[0.0120, 0.0060], [0.0720, 0.0000], [0.0760, 0.7880], [0.0140, 0.7980]], a: 0.94 },
@@ -4568,7 +4736,7 @@
         { q: [[0.6600, 0.6000], [1.0000, 0.6060], [1.0000, 0.6280], [0.6600, 0.6220]], a: 0.85 }
       ]
     },
-    /* 20평대 타워형 — 왼쪽 열린 방문 + 문틀 */
+    /* 25평 타워형 — 왼쪽 열린 방문 + 문틀 */
     living20t: { kind: 'door',
       regions: [
         { q: [[0.0100, 0.0080], [0.0620, 0.0000], [0.0660, 0.7520], [0.0120, 0.7600]], a: 0.95 },
@@ -4585,7 +4753,7 @@
         { q: [[0.7200, 0.6040], [0.9180, 0.6080], [0.9180, 0.6300], [0.7200, 0.6260]], a: 0.85 }
       ]
     },
-    /* 40평대 — 사진에 방문이 없어 창호 프레임·문선에 시공한다 */
+    /* 45평 — 사진에 방문이 없어 창호 프레임·문선에 시공한다 */
     living40p: { kind: 'frame', regions: [],
       frame: [
         { q: [[0.0450, 0.2660], [0.1420, 0.2620], [0.1420, 0.2840], [0.0450, 0.2880]], a: 0.95 },
@@ -4613,7 +4781,7 @@
         { q: [[0.1520, 0.5860], [0.3480, 0.5900], [0.3480, 0.6120], [0.1520, 0.6080]], a: 0.85 }
       ]
     },
-    /* 50평대 판상형 — 다이닝과 거실을 가르는 키큰 수납장(숨은문) 문짝 */
+    /* 54평 판상형 — 다이닝과 거실을 가르는 키큰 수납장(숨은문) 문짝 */
     living50p: { kind: 'door',
       regions: [
         { q: [[0.2180, 0.3260], [0.2810, 0.3200], [0.2810, 0.6180], [0.2180, 0.6120]], a: 0.95 },
@@ -4632,7 +4800,7 @@
         { q: [[0.0000, 0.2760], [0.2820, 0.2800], [0.2820, 0.2980], [0.0000, 0.2940]], a: 0.80 }
       ]
     },
-    /* 50평대 타워형 — 50p 컷을 좌우 반전한 구도라 좌표도 뒤집는다 */
+    /* 54평 타워형 — 50p 컷을 좌우 반전한 구도라 좌표도 뒤집는다 */
     living50t: { kind: 'door',
       regions: [
         { q: [[0.7190, 0.3260], [0.7820, 0.3200], [0.7820, 0.6180], [0.7190, 0.6120]], a: 0.95 },
@@ -4787,9 +4955,7 @@
   };
 
   function kitchenBaseKey() {
-    if (state.type === 'p50') return 'grand';
-    if (state.type === 'p40' || state.type === 'p30') return 'wide';
-    return 'compact';
+    return kitchenObj().key;
   }
   function kitchenImgPath() {
     return 'images/kitchen-' + kitchenBaseKey() + '.webp';
@@ -5700,19 +5866,20 @@
     if (isRoom(state.space)) {
       var ri = state.space === 'room3' ? 3 : (state.space === 'room2' ? 2 : 1);
       var rp = ri === 3 ? r.r3 : (ri === 2 ? r.r2 : r.r1);
-      return '방' + ri + ' · ' + rp.wall.n + ' · ' + rp.floor.n + ' · ' + rp.closet.n;
+      var rn = (ri === 2 && state.r2Use === 'dress') ? '드레스룸' : ('방' + ri);
+      return rn + ' · ' + rp.wall.n + ' · ' + rp.floor.n + ' · ' + rp.closet.n;
     }
     return r.wall.cd + ' · ' + r.floor.cd + ' · ' + r.art.n;
   }
 
-  /* 욕실 구성 — 10평대는 거실욕실 1칸 고정, 20~50평대는 거실 + 안방욕실을 바로 고른다 */
+  /* 욕실 구성 — 18평는 거실욕실 1칸 고정, 25~54평는 거실 + 안방욕실을 바로 고른다 */
   function renderBathCfg(r) {
     var box = $('bathCfg');
     if (!box) return;
     if (state.type === 'p10') {
       box.innerHTML =
         '<div class="bc-head"><span class="bc-k">욕실 구성</span><span class="bc-now">거실욕실 1칸</span></div>' +
-        '<p class="bc-note">10평대 원룸형은 <b>거실욕실 1칸</b> 기준입니다. 안방욕실이 없는 구성이라 견적에서도 빠집니다.</p>';
+        '<p class="bc-note">18평 원룸형은 <b>거실욕실 1칸</b> 기준입니다. 안방욕실이 없는 구성이라 견적에서도 빠집니다.</p>';
       return;
     }
     var inc = state.mbScope !== 'keep';
@@ -5732,6 +5899,78 @@
       (inc ? '<button type="button" class="bc-go" data-goto="mbath">안방욕실 사양 바꾸기 →</button>' : '');
   }
 
+
+  /* ── 현장 조건(철거) · 목공 마감 · 추가 옵션 — LIVING·QUOTE 두 곳에 같은 내용 ── */
+  function siteBarHTML(r) {
+    var T = typeObj(), O = T.opt || {};
+    function chip(attr, val, name, sub, pressed, price) {
+      return '<button type="button" class="sb-chip" ' + attr + '="' + val + '" aria-pressed="' + (pressed ? 'true' : 'false') + '">' +
+               '<b>' + name + '</b><small>' + sub + '</small>' +
+               (price ? '<em>' + price + '</em>' : '') +
+             '</button>';
+    }
+    var demol = ['new', 'full', 'ext'].map(function (k) {
+      var d = DEMOL[k];
+      return chip('data-demol', k, d.n, k === 'full' ? '올수리 기본' : (k === 'new' ? '입주·부분' : '확장·구조변경'), state.demol === k);
+    }).join('');
+    var carp = ['base', 'cove', 'hidden'].map(function (k) {
+      var c = CARP[k];
+      return chip('data-carp', k, c.n, k === 'cove' ? '기본' : '', state.carp === k);
+    }).join('');
+    var opts = [
+      ['sash', O.sash, '샷시 전체 교체'],
+      ['aircon', O.air, '시스템에어컨'],
+      ['balcony', O.balc, '발코니 확장']
+    ].map(function (o) {
+      return chip('data-opt', o[0], o[2], OPT_LABEL[o[0]].d, on(o[0]), '+' + o[1] + '만');
+    }).join('');
+
+    return '' +
+      '<div class="sb-row"><span class="sb-k">집 상태 <b>철거 범위</b></span><div class="sb-chips">' + demol + '</div></div>' +
+      '<div class="sb-row"><span class="sb-k">목공 마감 <b>천장·문선</b></span><div class="sb-chips">' + carp + '</div></div>' +
+      '<div class="sb-row"><span class="sb-k">추가 옵션 <b>누르면 바로 가산</b></span><div class="sb-chips">' + opts + '</div></div>' +
+      '<p class="sb-avg">대표 국민평수 <b>' + T.n + '</b> 기준 견적입니다. 실제 평수가 다르면 공급 1평당 약 <b>±110만~130만 원</b>(자재·시공 포함) 정도 차이 납니다.</p>';
+  }
+
+  function renderSiteBar(r) {
+    var html = siteBarHTML(r);
+    ['siteBarLiving', 'siteBarQuote'].forEach(function (id) {
+      var el = $(id);
+      if (el) el.innerHTML = html;
+    });
+    var pn = $('pyNote');
+    if (pn) pn.innerHTML = '대표 국민평수 <b>' + r.type.n + '</b> 기준 견적입니다. 실제 평수가 다르면 공급 1평당 약 <b>±110만~130만 원</b>(자재·시공 포함) 정도 차이 납니다.';
+  }
+
+  /* 주방 구조 3종 — 누르면 시안 컷(kitchen-compact/wide/grand)과 금액이 함께 바뀐다 */
+  function renderKitchenRow(r) {
+    var box = $('kitchenRow');
+    if (!box) return;
+    var K = kitchenObj();
+    box.innerHTML =
+      '<span class="pr-k">주방 구조 <small>' + K.n + ' ' + K.len + ' · 상하부장·상판 금액 연동</small></span>' +
+      '<div class="pr-chips">' + Object.keys(KITCHENS).map(function (k) {
+        var o = KITCHENS[k];
+        return '<button type="button" class="pr-chip" data-kitchen="' + k + '" aria-pressed="' + (state.kitchen === k ? 'true' : 'false') + '">' +
+                 '<b>' + o.n + '</b><small>' + o.sub + '</small></button>';
+      }).join('') + '</div>';
+  }
+
+  /* 방2 용도 — 일반 침실 / 드레스룸 (18평은 방2가 없어 이 줄을 쓰지 않는다) */
+  function renderR2Row(r) {
+    var box = $('r2UseRow');
+    if (!box) return;
+    var add = R2USE[state.type] || 0;
+    box.innerHTML =
+      '<span class="pr-k">방 용도 <small>드레스룸은 시스템 행거·코너장 기준</small></span>' +
+      '<div class="pr-chips">' +
+        '<button type="button" class="pr-chip" data-r2use="bed" aria-pressed="' + (state.r2Use === 'bed' ? 'true' : 'false') + '">' +
+          '<b>일반 침실</b><small>기본 · +0원</small></button>' +
+        '<button type="button" class="pr-chip" data-r2use="dress" aria-pressed="' + (state.r2Use === 'dress' ? 'true' : 'false') + '">' +
+          '<b>드레스룸</b><small>시스템 행거 · +' + add + '만</small></button>' +
+      '</div>';
+  }
+
   function render() {
     var r = calc();
 
@@ -5745,6 +5984,10 @@
       if (tk === 'mbath') tabs[i].hidden = (state.type === 'p10');
       tabs[i].setAttribute('aria-selected', String(tk === state.view && (tk !== 'room3' || r3on)));
     }
+
+    // 방2 탭 이름 — 드레스룸으로 바꾸면 탭도 드레스룸으로
+    var t2sp = document.querySelector('.tab[data-tab="room2"] span');
+    if (t2sp) t2sp.textContent = (state.type !== 'p10' && state.r2Use === 'dress') ? '드레스룸' : '방2';
 
     // 배지
     $('plateModel').textContent = 'MIRI HOUSE · ' + r.type.code;
@@ -5765,6 +6008,9 @@
     $('frameCombo').textContent = frameCombo(r);
     $('finfoK').textContent = state.view === 'quote' ? 'QUOTE SCOPE' : (state.view === 'props' ? 'PROPS · 18종 합성 중' : 'CURRENT SPEC · ' + (state.type === 'p10' ? 6 : (hasRoom3() ? 9 : 8)) + '개 공간');
     renderBathCfg(r);
+    renderSiteBar(r);
+    renderKitchenRow(r);
+    renderR2Row(r);
     $('frameTotal').textContent = won(r.grand);
 
     // 모델 선택기
@@ -5799,7 +6045,7 @@
       if (amt) amt.textContent = '+' + togPrice(k);
     }
 
-    // 선택 상태 (10평대 거실욕실은 1칸 고정이므로 1칸을 선택 상태로 보여 준다)
+    // 선택 상태 (18평 거실욕실은 1칸 고정이므로 1칸을 선택 상태로 보여 준다)
     var sws = document.querySelectorAll('.sw');
     for (var w = 0; w < sws.length; w++) {
       var c = sws[w].getAttribute('data-set');
@@ -5824,8 +6070,8 @@
     if (xl) xl.textContent = r.wall.cd + ' · ' + r.floor.cd + ' · ' + r.film.n;
     var xb2 = $('xlBathCommon');
     if (xb2) xb2.textContent = r.tile.cd + ' · ' + r.bathFix.n;
-    // 10평대는 안방욕실이 없는 구성 — M.BATH로 가는 카드도 감춘다
-    // 10평대는 안방욕실이 없는 구성 — 소품 미리보기 칩도 감춘다
+    // 18평는 안방욕실이 없는 구성 — M.BATH로 가는 카드도 감춘다
+    // 18평는 안방욕실이 없는 구성 — 소품 미리보기 칩도 감춘다
     var pbm = document.querySelector('[data-prop-space="mbath"]');
     if (pbm) pbm.hidden = (state.type === 'p10');
     var p10now = (state.type === 'p10');
@@ -5903,7 +6149,7 @@
     var g = GROUPS[id];
     if (g.tog) {
       var n = 0, sum = 0;
-      g.tog.forEach(function (k) { if (on(k)) { n++; sum += r10(TOG[k].a * procFactor(TOG_PROC[k] || 'wall')); } });
+      g.tog.forEach(function (k) { if (on(k)) { n++; var kf = procFactor(TOG_PROC[k] || 'wall'); if (TOG_PROC[k] === 'kitchen') kf *= kitchenObj().mult; sum += r10(TOG[k].a * kf); } });
       return { n: n + ' / ' + g.tog.length + ' 적용', p: n ? '+' + shortMan(sum) : '제외' };
     }
     var cat = catOf(id);
@@ -5969,6 +6215,9 @@
 
     var specRows =
       row('모델', r.type.n + ' ' + r.type.area + ' · ' + r.struct.n) +
+      row('주방 구조', kitchenObj().n + ' · ' + kitchenObj().len + ' (상하부장·상판 금액 반영)') +
+      row('철거', (DEMOL[state.demol] || DEMOL.full).n + ' · ' + (DEMOL[state.demol] || DEMOL.full).s) +
+      row('목공', (CARP[state.carp] || CARP.cove).n + ' · ' + (CARP[state.carp] || CARP.cove).s) +
       row('현관', r.midDoor.s + ' · ' + r.shoeCab.s + ' · ' + r.entryTile.s + ' · ' + r.fireDoor.s) +
       row('벽지', r.wall.s) +
       row('바닥', r.floor.s) +
@@ -5983,9 +6232,10 @@
         (r.tile.fx ? '<br>' + r.tile.fx : '')) +
       row('안방', r.mWall.s + ' · ' + r.mFloor.s + ' · ' + r.mCloset.s + ' · ' + r.mLight.s) +
       row('방1', r.r1.wall.s + ' · ' + r.r1.floor.s + ' · ' + r.r1.closet.s + ' · ' + r.r1.light.s);
-    // 10평대는 원룸형 — 방2·안방욕실이 없는 구성이라 견적 요약에서도 뺀다
+    // 18평는 원룸형 — 방2·안방욕실이 없는 구성이라 견적 요약에서도 뺀다
     if (state.type !== 'p10') {
-      specRows += row('방2', r.r2.wall.s + ' · ' + r.r2.floor.s + ' · ' + r.r2.closet.s + ' · ' + r.r2.light.s);
+      specRows += row(R2_NAME[state.r2Use] || '일반 침실', r.r2.wall.s + ' · ' + r.r2.floor.s + ' · ' + r.r2.closet.s + ' · ' + r.r2.light.s +
+        (state.r2Use === 'dress' ? ' · 시스템 행거·코너장 +' + (R2USE[state.type] || 0) + '만' : ''));
     }
     if (hasRoom3()) {
       specRows += row('방3', r.r3.wall.s + ' · ' + r.r3.floor.s + ' · ' + r.r3.closet.s + ' · ' + r.r3.light.s);
@@ -6070,7 +6320,14 @@
         '<div class="fs-r"><span class="k">범위</span><span class="v">' + r.film.s + '</span></div>' +
         '<div class="fs-r"><span class="k">품번</span><span class="v">' + r.filmSpec.b + ' · ' + r.filmSpec.n + '</span></div>' +
       '</div>' +
+      '<div class="fs-grp"><h4>현장 조건</h4>' +
+        '<div class="fs-r"><span class="k">철거</span><span class="v">' + (DEMOL[state.demol] || DEMOL.full).n + '</span></div>' +
+        '<div class="fs-r"><span class="k">목공</span><span class="v">' + (CARP[state.carp] || CARP.cove).n + '</span></div>' +
+        '<div class="fs-r"><span class="k">추가 옵션</span><span class="v">' +
+          (['sash','aircon','balcony'].filter(function (k) { return on(k); }).map(function (k) { return OPT_LABEL[k].n; }).join(' · ') || '없음') + '</span></div>' +
+      '</div>' +
       '<div class="fs-grp"><h4>부엌</h4>' +
+        '<div class="fs-r"><span class="k">구조</span><span class="v">' + kitchenObj().n + ' · ' + kitchenObj().len + '</span></div>' +
         '<div class="fs-r"><span class="k">라인업</span><span class="v">' + r.brand.s + '</span></div>' +
         '<div class="fs-r"><span class="k">도어</span><span class="v">' + r.door.s + '</span></div>' +
         '<div class="fs-r"><span class="k">상판</span><span class="v">' + r.counter.s + '</span></div>' +
@@ -6093,9 +6350,9 @@
         ? '<div class="fs-grp"><h4>방1</h4>' +
             '<div class="fs-r"><span class="k">방1</span><span class="v">' + r.r1.wall.n + ' · ' + r.r1.floor.n + ' · ' + r.r1.closet.n + ' · ' + r.r1.light.n + '</span></div>' +
           '</div>'
-        : '<div class="fs-grp"><h4>방1·방2</h4>' +
+        : '<div class="fs-grp"><h4>방1 · ' + (state.r2Use === 'dress' ? '드레스룸' : '방2') + '</h4>' +
             '<div class="fs-r"><span class="k">방1</span><span class="v">' + r.r1.wall.n + ' · ' + r.r1.floor.n + ' · ' + r.r1.closet.n + ' · ' + r.r1.light.n + '</span></div>' +
-            '<div class="fs-r"><span class="k">방2</span><span class="v">' + r.r2.wall.n + ' · ' + r.r2.floor.n + ' · ' + r.r2.closet.n + ' · ' + r.r2.light.n + '</span></div>' +
+            '<div class="fs-r"><span class="k">' + (state.r2Use === 'dress' ? '드레스룸' : '방2') + '</span><span class="v">' + r.r2.wall.n + ' · ' + r.r2.floor.n + ' · ' + r.r2.closet.n + ' · ' + r.r2.light.n + '</span></div>' +
           '</div>') +
       (hasRoom3() ? '<div class="fs-grp"><h4>방3 · ' + r.type.n + '</h4>' +
         '<div class="fs-r"><span class="k">벽지</span><span class="v">' + r.r3.wall.s + '</span></div>' +
@@ -6541,7 +6798,7 @@
 
     /* 커튼 — 거실 창가 (쉬폰 + 암막 이중) */
     curtain: function (ctx) {
-      // 40·50평대는 거실 뒷벽 전체가 창이라 좌우 패널 + 넓은 쉬폰으로, 나머지는 창가 오른쪽에 그린다
+      // 45·54평는 거실 뒷벽 전체가 창이라 좌우 패널 + 넓은 쉬폰으로, 나머지는 창가 오른쪽에 그린다
       var wide = (state.type === 'p40' || state.type === 'p50');
       var x0 = wide ? 26 : 990, x1 = wide ? 1254 : 1280, y0 = wide ? 116 : 158, y1 = wide ? 640 : 692;
       function panel(px0, px1, alpha, col, folds, amp) {
@@ -6826,21 +7083,24 @@
     var r = calc();
     var opts = [];
     ['baseboard', 'removal', 'swt', 'fridge', 'drawer'].forEach(function (k) { if (on(k)) opts.push(TOG[k].n); });
+    ['sash', 'aircon', 'balcony'].forEach(function (k) { if (on(k)) opts.push(OPT_LABEL[k].n + ' +' + typeObj().opt[k] + '만'); });
     return [
       '[미리하우스 확정 스펙] ' + r.type.n + ' ' + r.type.area + ' · ' + r.struct.n,
       '· 모델 | ' + r.type.n + ' (' + r.type.area + ') · ' + r.struct.n + ' · 평형 계수 ×' + r.type.x.toFixed(2) + (state.struct === 'tower' ? ' · 창호·복도 보정 도배 +6% / 필름 +10%' : ''),
       '· 거실 | 벽지 ' + r.wall.s + ' / 바닥 ' + r.floor.s + ' / 아트월 ' + r.art.s + ' / 조명 ' + r.light.s,
       '· 현관 | 중문 ' + r.midDoor.s + ' / 신발장 ' + r.shoeCab.s + ' / 타일 ' + r.entryTile.s + ' / 방화문 필름 ' + r.fireDoor.s,
       '· 필름 | ' + r.film.s + ' / 품번 ' + r.filmSpec.b + ' ' + r.filmSpec.n,
-      '· 주방 | 라인업 ' + r.brand.s + ' / 도어 ' + r.door.s + ' / 상판 ' + r.counter.s + ' / 주방벽 ' + r.kwall.s,
+      '· 주방 | 구조 ' + kitchenObj().n + ' (' + kitchenObj().len + ') / 라인업 ' + r.brand.s + ' / 도어 ' + r.door.s + ' / 상판 ' + r.counter.s + ' / 주방벽 ' + r.kwall.s,
       '· 거실욕실 | 타일 ' + r.tile.s + ' / 연계 ' + (r.tile.fx || '—') + ' / 도기·수전 ' + r.bathFix.s + ' / 줄눈 ' + r.bathJoint.s + ' / ' + (r.room ? r.room.n : '2칸'),
       '· 안방 | 벽지 ' + r.mWall.s + ' / 마루 ' + r.mFloor.s + ' / 붙박이장 ' + r.mCloset.s + ' / 조명 ' + r.mLight.s,
       '· 방1 | 벽지 ' + r.r1.wall.s + ' / 마루 ' + r.r1.floor.s + ' / 붙박이장 ' + r.r1.closet.s + ' / 조명 ' + r.r1.light.s,
-      (state.type === 'p10' ? '' : '· 방2 | 벽지 ' + r.r2.wall.s + ' / 마루 ' + r.r2.floor.s + ' / 붙박이장 ' + r.r2.closet.s + ' / 조명 ' + r.r2.light.s),
+      (state.type === 'p10' ? '' : '· ' + (R2_NAME[state.r2Use] || '일반 침실') + ' (방2) | 벽지 ' + r.r2.wall.s + ' / 마루 ' + r.r2.floor.s + ' / 붙박이장 ' + r.r2.closet.s + ' / 조명 ' + r.r2.light.s + (state.r2Use === 'dress' ? ' / 시스템 행거·코너장 +' + (R2USE[state.type] || 0) + '만' : '')),
       (hasRoom3() ? '· 방3 (' + r.type.n + ') | 벽지 ' + r.r3.wall.s + ' / 마루 ' + r.r3.floor.s + ' / 붙박이장 ' + r.r3.closet.s + ' / 조명 ' + r.r3.light.s : ''),
       (state.type === 'p10' ? '' : '· 안방욕실 | ' + r.mbScope.s + ' · 1칸 (거실욕실과 별도)'),
       '· 문손잡이 | ' + (state.doorHandle === 'keep' ? '기존 유지' : r.dh.s + ' · ' + r.doorCount + '틀 × ' + shortMan(r.dh.c)),
       '· 스위치·콘센트 | ' + (state.switchPlate === 'keep' ? '기존 유지 (표준 교체 포함)' : r.swp.s + ' · ' + r.swPoints + '포인트 × ' + shortMan(r.swp.c)),
+      '· 철거 | ' + (DEMOL[state.demol] || DEMOL.full).n + ' · ' + (DEMOL[state.demol] || DEMOL.full).s,
+      '· 목공 | ' + (CARP[state.carp] || CARP.cove).n + ' · ' + (CARP[state.carp] || CARP.cove).s,
       '· 인테리어 소품 | ' + (r.propSum ? r.propNames + ' (' + shortMan(r.propSum) + ')' : '없음'),
       '· 추가 옵션 | ' + (opts.length ? opts.join(', ') : '없음'),
       '· 예상 금액 | 반셀프 ' + shortMan(r.cmp.self) + ' · 미리하우스 턴키 ' + shortMan(r.cmp.house) + ' · 브랜드 대리점 ' + shortMan(r.cmp.brand) + ' (' + (on('vat') ? 'VAT 포함' : 'VAT 별도') + ')',
@@ -6979,14 +7239,14 @@
     var tt = TYPES[type] ? type : 'p30';
     var over = { type: tt, struct: 'pan' };
     Object.keys(c.set).forEach(function (k) {
-      // 10평대는 원룸형이라 거실욕실이 1칸 고정 — 컨셉의 2칸 값이 덮어쓰지 않게 한다
+      // 18평는 원룸형이라 거실욕실이 1칸 고정 — 컨셉의 2칸 값이 덮어쓰지 않게 한다
       if (k === 'bathRoom' && TYPES[tt].bath) return;
       over[k] = c.set[k];
     });
     return calcWith(over).grand;
   }
 
-  // 카드에 붙는 "30평대 84㎡ 기준" 라벨
+  // 카드에 붙는 "34평 · 전용 84㎡ 기준" 라벨
   function conceptTagHTML(type) {
     var t = TYPES[type] || TYPES.p30;
     return '<span class="cpt-tag"><b>' + t.n + '</b> ' + t.size + ' 기준</span>';
@@ -7000,7 +7260,7 @@
   }
 
   function conceptCardsHTML(type) {
-    // 추천 컨셉 3장은 마지막으로 보던 평형과 무관하게 늘 30평대(84㎡) 판상형 기준으로 보여 준다
+    // 추천 컨셉 3장은 마지막으로 보던 평형과 무관하게 늘 34평(84㎡) 판상형 기준으로 보여 준다
     var tt = 'p30';
     return CONCEPTS.map(function (c, i) {
       return '<button type="button" class="cpt" data-concept="' + c.id + '" aria-label="' + c.n + ' · ' + TYPES[tt].n + ' ' + TYPES[tt].size + ' 기준으로 시작">' +
@@ -7022,14 +7282,14 @@
     for (var i = 0; i < chips.length; i++) {
       chips[i].setAttribute('aria-pressed', String(chips[i].getAttribute('data-intro-type') === state.type));
     }
-    // 컨셉 카드가 30평대 기준이므로 안내 문구도 30평대로 고정한다
+    // 컨셉 카드가 34평 기준이므로 안내 문구도 34평로 고정한다
     var note = $('dockNote');
-    if (note) note.textContent = '30평대 84㎡ 기준 · 누르면 그대로 들어갑니다';
+    if (note) note.textContent = '34평 · 전용 84㎡ 기준 · 누르면 그대로 들어갑니다';
     var row = $('cptRow');
     if (row) row.innerHTML = conceptCardsHTML(state.type);
   }
 
-  /* 10~50평대 다섯 장 + 50평대 바로 옆에 하이엔드 컨시어지 버튼 */
+  /* 18~54평 다섯 장 + 54평 바로 옆에 하이엔드 컨시어지 버튼 */
   function buildPickTypes() {
     var box = $('pickTypes');
     if (!box) return;
@@ -7067,7 +7327,7 @@
 
   /* ═══════════ 대형평수 + 하이엔드 인테리어 컨시어지 ═══════════ */
   var HEEL_SCALE = {
-    p50: { n: '50평대', sub: '135㎡', lo: 8000, hi: 12000 },
+    p50: { n: '54평', sub: '135㎡', lo: 8000, hi: 12000 },
     p60: { n: '60평대', sub: '165~180㎡', lo: 10000, hi: 14000 },
     p70: { n: '70평 이상', sub: '200㎡+', lo: 12500, hi: 17000 },
     pent: { n: '복층·펜트하우스', sub: '250㎡+', lo: 16000, hi: 22000 }
@@ -7185,7 +7445,7 @@
     var c = null;
     for (var i = 0; i < CONCEPTS.length; i++) if (CONCEPTS[i].id === id) c = CONCEPTS[i];
     if (!c) return;
-    // 컨셉 카드 금액은 늘 30평대(84㎡) 판상형 기준이라, 카드를 눌러 들어가면 그 기준으로 연다.
+    // 컨셉 카드 금액은 늘 34평(84㎡) 판상형 기준이라, 카드를 눌러 들어가면 그 기준으로 연다.
     // 타사 비교 시트에서 시작할 때만 그 시트에서 고른 평형·구조를 그대로 받는다.
     var tt = TYPES[type] ? type : 'p30';
     var st = STRUCTS[struct] ? struct : 'pan';
@@ -7193,7 +7453,7 @@
     if (state.struct !== st) { state.struct = st; save('struct', st); }
     var map = {};
     Object.keys(c.set).forEach(function (k) {
-      // 10평대는 원룸형이라 욕실 1칸 고정 — 2칸 값을 들여보내지 않는다
+      // 18평는 원룸형이라 욕실 1칸 고정 — 2칸 값을 들여보내지 않는다
       if (k === 'bathRoom' && typeObj().bath) return;
       map[k] = c.set[k];
     });
@@ -7351,7 +7611,7 @@
   }
 
   function setOption(cat, val) {
-    // 10평대는 원룸형이라 거실욕실이 1칸 고정 — 2칸을 눌러도 바뀌지 않는다
+    // 18평는 원룸형이라 거실욕실이 1칸 고정 — 2칸을 눌러도 바뀌지 않는다
     if (cat === 'bathRoom' && typeObj().bath && val !== typeObj().bath) return;
     var same = state[cat] === val;
     if (!same) {
@@ -7394,7 +7654,8 @@
   function setType(t) {
     if (!TYPES[t] || state.type === t) return;
     state.type = t; save('type', t);
-    // 10평대는 원룸·소형 투룸이라 방2 탭을 쓰지 않는다
+    state.kitchen = KIT_DEFAULT[t] || 'l'; save('kitchen', state.kitchen);
+    // 18평는 원룸·소형 투룸이라 방2 탭을 쓰지 않는다
     if (state.type === 'p10' && state.view === 'room2') { setView('room1'); return; }
     if (state.type === 'p10' && state.view === 'mbath') { setView('bath'); return; }
     if (state.type === 'p10' && state.propsPrev === 'mbath') { state.propsPrev = 'bath'; }
@@ -7441,6 +7702,8 @@
 
   function resetAll() {
     KEYS.forEach(function (k) { state[k] = DEFAULT[k]; save(k, DEFAULT[k]); });
+    ['demol', 'carp', 'r2Use'].forEach(function (k) { state[k] = DEFAULT[k]; save(k, DEFAULT[k]); });
+    state.kitchen = KIT_DEFAULT[state.type] || 'l'; save('kitchen', state.kitchen);
     // 평형(state.type)·구조(state.struct)는 그대로 둔다 — 자재·옵션·연결 조건만 기본값으로
     if (state.view === 'room3' && !hasRoom3()) { state.view = 'room2'; state.space = 'room2'; }
     if (state.view === 'room2' && state.type === 'p10') { state.view = 'room1'; state.space = 'room1'; }
@@ -7745,7 +8008,7 @@
       { sc: 'master',  en: 'MASTER',  kr: '안방' },
       { sc: 'room1',   en: 'ROOM 1',  kr: '방 1' }
     ];
-    // 10평대는 원룸형이라 방2 컷을 넣지 않는다
+    // 18평는 원룸형이라 방2 컷을 넣지 않는다
     if (state.type !== 'p10') list.push({ sc: 'room2', en: 'ROOM 2', kr: '방 2' });
     if (hasRoom3()) list.push({ sc: 'room3', en: 'ROOM 3', kr: '방 3' });
     list.push({ sc: 'bath',  en: 'BATH',   kr: '거실욕실' });
@@ -7755,9 +8018,7 @@
 
   function closetLabel(o) {
     if (!o || !o.n) return '';
-    if (o.n === '없음') return '붙박이장 없음';
-    if (o.n === '기본 PET') return '붙박이장 기본 PET';
-    if (o.n === '시스템장') return '드레스룸 시스템장';
+    if (o.n === '없음') return '붙박이장 미설치';
     return o.n;
   }
   // 방 벽지는 '거실 동일'이면 거실 벽지 이름으로 풀어 쓴다
@@ -8067,18 +8328,22 @@
     y += 28;
 
     var specs = [
+      ['철거', (DEMOL[state.demol] || DEMOL.full).n],
+      ['목공', (CARP[state.carp] || CARP.cove).n],
       ['현관·중문', r.midDoor.n + ' · ' + r.shoeCab.n + ' · ' + r.entryTile.n + ' · ' + r.fireDoor.n],
       ['거실 벽지', r.wall.cd + ' ' + r.wall.n],
       ['거실 바닥', r.floor.cd + ' ' + r.floor.n],
       ['아트월·조명', r.art.n + ' · ' + r.light.n],
-      ['주방 가구', r.brand.n + ' · ' + r.door.n + ' · ' + r.counter.n + ' · ' + r.kwall.n],
+      ['주방', kitchenObj().n + ' ' + kitchenObj().len + ' · ' + r.brand.n + ' · ' + r.counter.n],
+      ['주방 상세', r.door.n + ' · ' + r.kwall.n],
       ['필름 마감', r.film.n + ' · ' + r.filmSpec.cd + ' ' + r.filmSpec.n],
       ['거실욕실', r.tile.cd + ' ' + r.tile.n + ' · ' + r.bathFix.n + ' · ' + r.bathJoint.n],
       ['안방', r.mWall.n + ' · ' + r.mFloor.n + ' · ' + r.mCloset.n + ' · ' + r.mLight.n],
       ['방 1', r.r1.wall.n + ' · ' + r.r1.floor.n + ' · ' + r.r1.closet.n + ' · ' + r.r1.light.n]
     ];
     if (state.type !== 'p10') {
-      specs.push(['방 2', r.r2.wall.n + ' · ' + r.r2.floor.n + ' · ' + r.r2.closet.n + ' · ' + r.r2.light.n]);
+      specs.push([R2_NAME[state.r2Use] || '방 2', r.r2.wall.n + ' · ' + r.r2.floor.n + ' · ' + r.r2.closet.n + ' · ' + r.r2.light.n +
+        (state.r2Use === 'dress' ? ' · 시스템 행거 +' + (R2USE[state.type] || 0) + '만' : '')]);
     }
     if (hasRoom3() && r.r3) {
       specs.push(['방 3 (' + r.type.n + ')', r.r3.wall.n + ' · ' + r.r3.floor.n + ' · ' + r.r3.closet.n + ' · ' + r.r3.light.n]);
@@ -8087,6 +8352,7 @@
     specs.push(['문손잡이', r.dh.n]);
     specs.push(['스위치·콘센트', r.swp.n]);
     specs.push(['인테리어 소품', r.propNames]);
+    specs.push(['추가 옵션', (['sash', 'aircon', 'balcony'].filter(function (k) { return on(k); }).map(function (k) { return OPT_LABEL[k].n; }).join(' · ') || '없음')]);
 
     specs.forEach(function (row, idx) {
       var ry = y + idx * 42;
@@ -8159,6 +8425,9 @@
     });
     ctx.textAlign = 'left';
 
+    ctx.fillStyle = '#8b919b';
+    ctx.font = '500 15px Pretendard, sans-serif';
+    ctx.fillText('대표 국민평수 ' + r.type.n + ' 기준 견적입니다. 실제 평수가 다르면 공급 1평당 약 ±110만~130만 원 차이 납니다.', PAD, H - 58);
     ctx.fillStyle = '#5f6570';
     ctx.font = '500 14px Pretendard, sans-serif';
     ctx.fillText('MIRI HOUSE · 미리하우스 · ' + r.type.n + ' ' + r.type.area + ' ' + r.struct.n + ' · ' + (on('vat') ? 'VAT 포함' : 'VAT 별도') + ' · 실측 후 확정 · @miri_house', PAD, H - 32);
@@ -8243,7 +8512,7 @@
 
     var r = calc();
     if (cardTab === 'spec') {
-      cv.width = 1080; cv.height = 1480;
+      cv.width = 1080; cv.height = 1760;
       var ctxS = cv.getContext('2d');
       ctxS.setTransform(1, 0, 0, 1, 0, 0);
       try {
@@ -8423,17 +8692,23 @@
     var w = DATA.wall[state.wall], f = DATA.floor[state.floor], b = DATA.brand[state.brand],
         c = DATA.counter[state.counter], d = DATA.door[state.door], md = DATA.midDoor[state.midDoor],
         art = DATA.art[state.art], l = DATA.light[state.light];
-    return [
+    var rows = [
       ['평형', T.n + ' · ' + T.area, ''],
       ['구조', S.n, ''],
+      ['철거', (DEMOL[state.demol] || DEMOL.full).n, ''],
+      ['목공', (CARP[state.carp] || CARP.cove).n, ''],
       ['벽지', (w ? w.n : '—') + (art && state.art !== 'paper' ? ' + ' + art.n : ''), ''],
       ['마루', f ? f.n : '—', ''],
       ['조명', l ? l.n : '—', ''],
+      ['주방 구조', kitchenObj().n + ' · ' + kitchenObj().len, ''],
       ['주방', b ? b.n + ' · ' + (c ? c.n : '') : '—', ''],
-      ['문', d ? d.n + (md ? ' · ' + md.n : '') : '—', ''],
-      ['소품', propNames(' · '), ''],
-      ['견적', won(r.grand) + '만원 · ' + (on('vat') ? 'VAT 포함' : 'VAT 별도'), 'is-sum']
+      ['문', d ? d.n + (md ? ' · ' + md.n : '') : '—', '']
     ];
+    if (state.type !== 'p10') rows.push(['방2 용도', (R2_NAME[state.r2Use] || '일반 침실') + (state.r2Use === 'dress' ? ' · 시스템 행거 +' + (R2USE[state.type] || 0) + '만' : ''), '']);
+    rows.push(['추가 옵션', ['sash', 'aircon', 'balcony'].filter(function (k) { return on(k); }).map(function (k) { return OPT_LABEL[k].n; }).join(' · ') || '없음', '']);
+    rows.push(['소품', propNames(' · '), '']);
+    rows.push(['견적', won(r.grand) + '만원 · ' + (on('vat') ? 'VAT 포함' : 'VAT 별도') + ' · ' + T.n + ' 기준', 'is-sum']);
+    return rows;
   }
 
   function render3dPanel() {
@@ -8538,6 +8813,17 @@
 
     var tg = t.closest('[data-tog]');
     if (tg) { toggleTog(tg.getAttribute('data-tog')); return; }
+
+    var dmg = t.closest('[data-demol]');
+    if (dmg) { var dv = dmg.getAttribute('data-demol'); if (DEMOL[dv] && state.demol !== dv) { state.demol = dv; save('demol', dv); render(); } return; }
+    var cpg = t.closest('[data-carp]');
+    if (cpg) { var cv2 = cpg.getAttribute('data-carp'); if (CARP[cv2] && state.carp !== cv2) { state.carp = cv2; save('carp', cv2); render(); } return; }
+    var ktg = t.closest('[data-kitchen]');
+    if (ktg) { var kv = ktg.getAttribute('data-kitchen'); if (KITCHENS[kv] && state.kitchen !== kv) { state.kitchen = kv; save('kitchen', kv); render(); preloadSpace('kitchen'); } return; }
+    var r2g = t.closest('[data-r2use]');
+    if (r2g) { var rv = r2g.getAttribute('data-r2use'); if (state.r2Use !== rv) { state.r2Use = rv; save('r2Use', rv); render(); } return; }
+    var opg = t.closest('[data-opt]');
+    if (opg) { var ov = opg.getAttribute('data-opt'); if (ov) { state[ov] = on(ov) ? '0' : '1'; save(ov, state[ov]); render(); } return; }
 
     var go = t.closest('[data-goto]');
     if (go) { setView(go.getAttribute('data-goto')); return; }
