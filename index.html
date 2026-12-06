@@ -113,16 +113,21 @@
     100% { opacity: 0; transform: translateX(24%); }
   }
 
-  /* brand plate — 배지 자체가 '평형 선택' 버튼이다 (어느 탭에서든 왼쪽 위를 누르면 Step 1로) */
+  /* brand plate — 배지도, 그 아래 '평형 변경' 버튼도 평형 선택(Step 1)으로 간다.
+     배지는 로고만 남기고, 평형 변경은 배지 밖 독립 버튼으로 떼어 시안을 덜 가리게 한다. */
+  .platewrap {
+    position: absolute; top: 10px; left: 10px; z-index: 3;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+    max-width: calc(100% - 92px);
+  }
   .plate {
     --mark-w: 23px; --mark-gap: 7px;
-    position: absolute; top: 10px; left: 10px; z-index: 3;
-    display: block; margin: 0;
+    position: static;
+    display: block; margin: 0; max-width: 100%;
     padding: 5px 7px 5px 6px;
     background: rgba(8,9,11,0.7);
     border: 1px solid rgba(255,255,255,0.14);
     -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-    max-width: calc(100% - 92px);
     font: inherit; color: inherit; text-align: left;
     -webkit-appearance: none; appearance: none; cursor: pointer;
     transition: border-color 0.16s, background 0.16s, transform 0.12s;
@@ -131,16 +136,22 @@
   .plate:active { transform: scale(0.985); border-color: rgba(255,192,0,0.72); }
   .plate:focus-visible { outline: 1px solid var(--y); outline-offset: 2px; }
   .plate-top { display: flex; align-items: center; gap: var(--mark-gap); }
-  /* MIRI HOUSE 줄 '밑' — 누르면 평형이 바뀐다는 걸 알려 주는 작은 골드 칩 (로고 텍스트 시작선에 맞춰 정렬) */
+  /* 배지 바로 아래 독립 '평형 변경' 버튼 — 다크 반투명 + 골드 테두리로 버튼임을 또렷하게 */
   .plate-chg {
     display: inline-flex; align-items: center; gap: 4px;
-    margin: 5px 0 0 calc(var(--mark-w) + var(--mark-gap));
-    padding: 3px 6px 2px;
-    border: 1px solid rgba(255,192,0,0.5);
-    background: rgba(255,192,0,0.1);
+    margin: 0; padding: 4px 8px 3px;
+    border: 1px solid rgba(255,192,0,0.55);
+    background: rgba(8,9,11,0.74);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.28);
     color: var(--y); font-size: 9px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.15;
     white-space: nowrap;
+    -webkit-appearance: none; appearance: none; cursor: pointer;
+    transition: border-color 0.16s, background 0.16s, transform 0.12s;
   }
+  .plate-chg:hover { border-color: rgba(255,192,0,0.85); background: rgba(255,192,0,0.12); }
+  .plate-chg:active { transform: scale(0.97); border-color: rgba(255,192,0,0.9); }
+  .plate-chg:focus-visible { outline: 1px solid var(--y); outline-offset: 2px; }
   .plate-chg em { font-style: normal; }
   .plate-chg svg {
     width: 7px; height: 5px; flex: none; display: block; margin: 1px 0 0;
@@ -509,7 +520,7 @@
   }
   .xnote { margin: 10px 2px 0; font-size: 9.5px; line-height: 1.55; color: var(--dim-2); }
 
-  /* 욕실 구성 — 거실욕실 1칸 + 안방욕실 선택을 한눈에 */
+  /* 욕실 구성 — 욕실 1칸(욕조) / 2칸(샤워부스) 선택을 한눈에 */
   .bathcfg { margin: 0 0 10px; padding: 10px 11px; border: 1px solid var(--line); background: var(--card); }
   .bc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
   .bc-k {
@@ -892,11 +903,12 @@
   /* ══════════════ wide ══════════════ */
   @media (max-width: 420px) {
     /* 폰 폭에서는 배지의 슬로건 줄을 접어 시안을 덜 가린다 */
-    .plate { --mark-w: 19px; --mark-gap: 5px; padding: 5px 7px 5px 6px; max-width: calc(100% - 84px); }
+    .platewrap { max-width: calc(100% - 84px); gap: 5px; }
+    .plate { --mark-w: 19px; --mark-gap: 5px; padding: 5px 7px 5px 6px; }
     .plate-sig { display: none; }
     .plate-txt b { font-size: 11.5px; }
     .plate-mark { height: 14px; }
-    .plate-chg { gap: 3px; margin-top: 3px; padding: 2px 5px 1px; font-size: 8px; }
+    .plate-chg { gap: 3px; padding: 3px 6px 2px; font-size: 8px; }
     .plate-chg svg { width: 6px; height: 4px; }
   }
 
@@ -908,10 +920,11 @@
     .frame { position: absolute; inset: 0; height: auto; }
     .render { object-fit: cover; object-position: center 52%; }
 
-    .plate { --mark-w: 27px; top: 20px; left: 22px; padding: 9px 14px 10px 10px; }
+    .platewrap { top: 20px; left: 22px; gap: 6px; }
+    .plate { --mark-w: 27px; padding: 9px 14px 10px 10px; }
     .plate-sig { margin-top: 7px; padding-top: 6px; font-size: 9.5px; letter-spacing: 0.08em; }
     .plate-mark { height: 20px; }
-    .plate-chg { margin-top: 5px; padding: 3px 7px 2px; font-size: 9.5px; }
+    .plate-chg { padding: 4px 9px 3px; font-size: 9.5px; }
     .plate-chg svg { width: 8px; height: 5px; }
     .plate-txt b { font-size: 15px; }
     .plate-txt span { font-size: 8.5px; }
@@ -1842,6 +1855,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 21 21"/></svg>
       </button>
 
+      <div class="platewrap">
       <button type="button" class="plate" id="plate" aria-haspopup="dialog" aria-label="평형 선택 화면 열기 · 지금 34평 판상형">
         <span class="plate-top">
           <svg class="plate-mark" viewBox="0 0 740 540" aria-hidden="true"><defs><linearGradient id="miriMarkB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3C891"/><stop offset="1" stop-color="#D9B97B"/></linearGradient></defs><path fill="url(#miriMarkB)" d="M208 15 411 199 182 408 182 332 329 200 214 94 88 199 88 534 5 533 5 200Z"/><path fill="#F3EFE2" d="M532 15 329 199 558 408 558 332 411 200 526 94 652 199 652 534 735 533 735 200Z"/><path fill="#D4B472" d="M329 199 370 161 411 199 370 237Z"/></svg>
@@ -1850,9 +1864,12 @@
             <span id="plateSub">판상형 84㎡ · LIVING</span>
           </span>
         </span>
-        <span class="plate-chg" aria-hidden="true"><em>평형 변경</em><svg viewBox="0 0 10 6"><path d="M1.2 1.4 5 5.2l3.8-3.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <span class="plate-sig"><span class="ps-p"><b>Miri</b> 보는 순간, <b>Miri</b> 견적까지</span><span class="plate-code" id="plateCode">LV·111</span></span>
       </button>
+      <button type="button" class="plate-chg" id="plateChg" aria-haspopup="dialog" aria-label="평형 변경 · 평형 선택 화면 열기">
+        <em>평형 변경</em><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1.2 1.4 5 5.2l3.8-3.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      </div>
 
       <div class="util">
         <button type="button" class="ubtn" id="resetBtn" aria-label="자재·옵션 초기화 · 현재 평형 유지" title="자재·옵션만 기본값으로 · 평형과 구조는 그대로">
@@ -1891,8 +1908,7 @@
         <button type="button" class="tab" role="tab" data-tab="room1" aria-selected="false"><i>ROOM 1</i><span>방1</span></button>
         <button type="button" class="tab" role="tab" data-tab="room2" aria-selected="false"><i>ROOM 2</i><span>방2</span></button>
         <button type="button" class="tab" role="tab" data-tab="room3" aria-selected="false" hidden><i>ROOM 3</i><span>방3</span></button>
-        <button type="button" class="tab" role="tab" data-tab="bath" aria-selected="false"><i>BATH</i><span>거실욕실</span></button>
-        <button type="button" class="tab" role="tab" data-tab="mbath" aria-selected="false"><i>M.BATH</i><span>안방욕실</span></button>
+        <button type="button" class="tab" role="tab" data-tab="bath" aria-selected="false"><i>BATH</i><span>욕실</span></button>
         <button type="button" class="tab" role="tab" data-tab="props" aria-selected="false"><i>PROPS</i><span>인테리어 소품</span></button>
         <button type="button" class="tab" role="tab" data-tab="quote" aria-selected="false"><i>QUOTE</i><span>견적 · 연결</span></button>
       </div>
@@ -1939,13 +1955,6 @@
         <div class="minisum" data-minisum="master"></div>
       </div>
 
-      <!-- 안방욕실 -->
-      <div class="view" data-view="mbath" hidden>
-        <p class="lead">안방욕실은 거실욕실과 <b>따로</b> 사양을 잡습니다. 1칸 기준으로 <b>기존 유지 · 도기·수전만 교체 · 타일 포함 전체 올수리</b> 중에서 고르면 그 금액이 견적에 별도로 합산됩니다.</p>
-        <div id="cardsMbath"></div>
-        <div class="minisum" data-minisum="mbath"></div>
-      </div>
-
       <!-- 방1 -->
       <div class="view" data-view="room1" hidden>
         <p class="lead">방1은 <b>자녀방</b> 기준으로 <b>붙박이장(기본 PET)</b>이 기본 포함입니다. <b>벽지 · 마루 · 붙박이장 · 조명</b>을 고르면 방1 시안과 견적이 바로 바뀌고, 붙박이장은 <b>없음</b>으로 뺄 수도 있습니다. 벽지·마루를 <b>거실 동일</b>로 두면 전체 공정에 이미 들어 있어 추가 금액이 없습니다.</p>
@@ -1968,9 +1977,9 @@
         <div class="minisum" data-minisum="room2"></div>
       </div>
 
-      <!-- 거실욕실 -->
+      <!-- 욕실 -->
       <div class="view" data-view="bath" hidden>
-        <p class="lead"><b>욕실 타일 품번 · 도기·수전 등급 · 줄눈</b>을 고르면 위 욕실 시안과 견적이 바로 바뀝니다. 이 탭은 <b>거실욕실(공용) 1칸</b>이고, 안방욕실은 아래 구성에서 함께 잡습니다.</p>
+        <p class="lead"><b>욕실 타일 품번 · 도기·수전 등급 · 줄눈</b>을 고르면 위 욕실 시안과 견적이 바로 바뀝니다. 위 <b>욕실 구성</b>에서 <b>1칸(욕조)</b> · <b>2칸(샤워부스)</b>을 고르면 시안 컷과 견적이 함께 바뀝니다.</p>
         <div class="bathcfg" id="bathCfg"></div>
         <div id="cardsBath"></div>
         <p class="xnote">타일은 다온타일·대명세라믹스 포세린 카탈로그 품번이고, 도기·수전은 대림바스 2026 카탈로그 품번(CL-823 · DL-L5612 등)을 타일별로 연계해 두었습니다. 금액은 타일 자재+시공(방수·철거 포함) 1칸 기준 추정치이며, 시안은 도기·수전 등급과 줄눈·타일 톤(라이트 / 다크)에 맞춰 바뀝니다.</p>
@@ -1985,8 +1994,7 @@
           <div class="chips pb-chips" id="propSpaceChips">
             <button type="button" class="chip" data-prop-space="living" aria-pressed="true">거실</button>
             <button type="button" class="chip" data-prop-space="kitchen" aria-pressed="false">주방</button>
-            <button type="button" class="chip" data-prop-space="bath" aria-pressed="false">거실욕실</button>
-            <button type="button" class="chip" data-prop-space="mbath" aria-pressed="false">안방욕실</button>
+            <button type="button" class="chip" data-prop-space="bath" aria-pressed="false">욕실</button>
             <button type="button" class="chip" data-prop-space="entry" aria-pressed="false">현관</button>
           </div>
         </div>
@@ -2124,10 +2132,10 @@
           ※ 2026-10-28 포레나광교 84C 실견적(2안) 단가에 선택 사양 차이를 반영한 예상 금액입니다. 한샘 2026.07 바닥재·벽지 카탈로그와 유로 EO·밀란 ML 2026.09 카탈로그의 등급 구성을 따랐고, 등급별 금액은 카탈로그 등급 차이를 반영한 추정치입니다. 필름·욕실 단가는 2026-12-05 시세표(적정 턴키 중간값, VAT 포함)를 VAT 별도로 환산했습니다. 벽지·마루 단가도 2026-12-06 시세 DB의 84㎡ 적정선(실크 도배 320~380만 · 강마루 350~420만 원, VAT 포함)에 맞춰 다시 잡았습니다.
         </p>
         <p class="footnote">
-          ※ 현관·중문 · 안방 · 방1 · 방2 · 방3(45·54평 전용) · 안방욕실 단가는 2026-12-06 평형별 시세 DB(18·25·34·45·54평, 적정 턴키 중간값)에서 잡았습니다. 45평은 전용 115㎡, 54평은 전용 135㎡ 기준이고, 욕실은 거실욕실 1칸 + 안방욕실(선택)으로 잡습니다. 3칸 이상 욕실·아일랜드 주방 추가는 별도 상담입니다.
+          ※ 현관·중문 · 안방 · 방1 · 방2 · 방3(45·54평 전용) · 욕실 단가는 2026-12-06 평형별 시세 DB(18·25·34·45·54평, 적정 턴키 중간값)에서 잡았습니다. 45평은 전용 115㎡, 54평은 전용 135㎡ 기준이고, 욕실은 <b>1칸(욕조) · 2칸(샤워부스)</b>로 잡고, 2칸은 1칸 금액에 두 번째 칸(욕실 1칸의 약 92%)을 더해 계산합니다. 3칸 이상 욕실·아일랜드 주방 추가는 별도 상담입니다.
         </p>
         <p class="footnote">
-          ※ 평형별 금액은 34평(전용 84㎡) 단가를 기준으로, 2026-12-06 네이버 카페 실견적(박목수 열린견적서·셀인)에서 뽑은 공정별 '고정비 + 면적비례' 계수를 적용합니다 — 도배·마루 0.58 / 0.76 / 1.00 / 1.30 / 1.58, 주방 0.82 / 0.93 / 1.00 / 1.10 / 1.20, 욕실 0.80 / 0.93 / 1.00 / 1.16 / 1.38, 철거·목공 0.62 / 0.84 / 1.00 / 1.26 / 1.58, 현관·방 0.72~0.64 / 0.86~0.80 / 1.00 / 1.20~1.26 / 1.44~1.52 (18 · 25 · 34 · 45 · 54평). 18평은 원룸형이라 방2·안방욕실 없이 거실욕실 1칸으로 잡고, 타워형은 창호·복도 보정으로 도배 +6%, 필름 +10%를 더합니다. 철거는 집 상태(신축 부분철거 / 구축 전체 올철거 / 확장·구조변경)로, 목공은 기본 몰딩 / 우물천장·간접등 / 무몰딩·히든도어로 실단가가 바뀝니다. 욕실·세탁실 설비, 난방배관 연장, 엘리베이터 사용료·공사보증금, 실측 후 사양 변경은 별도입니다.
+          ※ 평형별 금액은 34평(전용 84㎡) 단가를 기준으로, 2026-12-06 네이버 카페 실견적(박목수 열린견적서·셀인)에서 뽑은 공정별 '고정비 + 면적비례' 계수를 적용합니다 — 도배·마루 0.58 / 0.76 / 1.00 / 1.30 / 1.58, 주방 0.82 / 0.93 / 1.00 / 1.10 / 1.20, 욕실 0.80 / 0.93 / 1.00 / 1.16 / 1.38, 철거·목공 0.62 / 0.84 / 1.00 / 1.26 / 1.58, 현관·방 0.72~0.64 / 0.86~0.80 / 1.00 / 1.20~1.26 / 1.44~1.52 (18 · 25 · 34 · 45 · 54평). 18평은 원룸형이라 방2 없이 욕실 1칸을 기본으로 잡고, 타워형은 창호·복도 보정으로 도배 +6%, 필름 +10%를 더합니다. 철거는 집 상태(신축 부분철거 / 구축 전체 올철거 / 확장·구조변경)로, 목공은 기본 몰딩 / 우물천장·간접등 / 무몰딩·히든도어로 실단가가 바뀝니다. 욕실·세탁실 설비, 난방배관 연장, 엘리베이터 사용료·공사보증금, 실측 후 사양 변경은 별도입니다.
         </p>
         <p class="footnote">
           ※ 표준 올수리(철거 + 목공 + 전체 마감 + 욕실·주방, 샷시·에어컨·확장 제외) 시장 평균 — 18평 3,000만 · 25평 4,150만 · 34평 4,550만 · 45평 5,900만 · 54평 7,300만 원(VAT 포함, 2026-12-06 네이버 카페 실견적 보정). 지금은 <b id="ftNow">34평 전용 84㎡</b> 기준으로 계산했습니다.
@@ -2331,7 +2339,7 @@
      작은 평형의 평당 단가가 비싸지고 큰 평형은 평당 단가가 낮아진다.
      fac = 공정별 계수, opt = 추가 옵션 실단가(만 원), avg = 표준 올수리 평균(VAT 포함, 만 원). */
   var TYPES = {
-    p10: { code: '18PY', n: '18평', sub: '10평대 · 44㎡', size: '44㎡',  area: '전용 44㎡',  m2: 44,  f: 0.56, x: 0.62, bath: '1', avg: 3000,
+    p10: { code: '18PY', n: '18평', sub: '10평대 · 44㎡', size: '44㎡',  area: '전용 44㎡',  m2: 44,  f: 0.56, x: 0.62, avg: 3000,
            opt: { sash: 380, air: 360, balc: 250 },
            fac: { wall: 0.58, floor: 0.58, art: 0.62, film: 0.60, light: 0.58, kitchen: 0.82, bath: 0.80, room: 0.64, entry: 0.72, demol: 0.62, carp: 0.60 } },
     p20: { code: '25PY', n: '25평', sub: '20평대 · 59㎡', size: '59㎡',  area: '전용 59㎡',  m2: 59,  f: 0.80, x: 0.80, avg: 4150,
@@ -2536,7 +2544,7 @@
     bathFix: {
       none:     { n: '기존 유지', b: '도기·수전 교체 없음', s: '기존 유지', c: 0, p: '—', e: '제외',
                   sw: 'repeating-linear-gradient(45deg,#232427 0 5px,#2b2c30 5px 10px)' },
-      standard: { n: '국산 표준', b: '아메리칸스탠다드·대림 도기·수전', s: '국산 표준 (아메리칸스탠다드·대림)', c: 3600000, p: '360만', e: '2칸',
+      standard: { n: '국산 표준', b: '아메리칸스탠다드·대림 도기·수전', s: '국산 표준 (아메리칸스탠다드·대림)', c: 3600000, p: '360만', e: '1칸',
                   sw: 'linear-gradient(105deg,#4d5056 0%,#9aa0a8 28%,#5b5f66 52%,#8d939b 76%,#43464c 100%)' },
       premium:  { n: '프리미엄', b: '휴젠트급 · 세라믹·무광 수전', s: '프리미엄 (휴젠트급)', c: 4700000, p: '470만', e: '+110만',
                   sw: 'linear-gradient(115deg,#2b2d31 0%,#4a4e55 44%,#1d1f22 100%)' }
@@ -2544,17 +2552,17 @@
     bathJoint: {
       none:     { n: '연마·보수', b: '기존 줄눈 연마만', s: '줄눈 연마·보수', c: 0, p: '—', e: '제외',
                   sw: 'linear-gradient(146deg,#8d8a84,#6f6c66)' },
-      poly:     { n: '폴리우레아', b: '바닥 2칸 · 수명 3~5년', s: '폴리우레아 (바닥)', c: 350000, p: '35만', e: '2칸',
+      poly:     { n: '폴리우레아', b: '바닥 1칸 · 수명 3~5년', s: '폴리우레아 (바닥)', c: 350000, p: '35만', e: '1칸',
                   sw: 'linear-gradient(146deg,#ded8cc,#c2bcb0)' },
-      cera:     { n: '케라폭시', b: '바닥 2칸 · 수명 8~10년', s: '케라폭시 (바닥)', c: 640000, p: '64만', e: '2칸',
+      cera:     { n: '케라폭시', b: '바닥 1칸 · 수명 8~10년', s: '케라폭시 (바닥)', c: 640000, p: '64만', e: '1칸',
                   sw: 'linear-gradient(146deg,#6f7276,#4a4d51)' },
-      ceraFull: { n: '케라폭시 전체', b: '벽 포함 2칸', s: '케라폭시 (벽 포함 전체)', c: 2050000, p: '205만', e: '+141만',
+      ceraFull: { n: '케라폭시 전체', b: '벽 포함 1칸', s: '케라폭시 (벽 포함 전체)', c: 2050000, p: '205만', e: '+141만',
                   sw: 'linear-gradient(146deg,#3a3c40,#242629)' }
     },
     bathRoom: {
-      '1': { n: '1칸', b: '공용욕실 1개', s: '1칸', c: 0, p: '1칸', e: '기준', fix: 0.62, joint: 0.55,
+      '1': { n: '1칸', b: '욕조 있는 욕실 1개', s: '욕실 1칸 · 욕조 시안', c: 0, p: '1칸', e: '욕조', fix: 0.62, joint: 0.55, mult: 1.00,
              sw: 'linear-gradient(146deg,#3f4247,#232528)' },
-      '2': { n: '2칸', b: '욕실 2개', s: '2칸', c: 0, p: '2칸', e: '기본', fix: 1.00, joint: 1.00,
+      '2': { n: '2칸', b: '샤워부스 욕실까지 2개', s: '욕실 2칸 · 샤워부스 시안', c: 0, p: '1칸 + 두 번째 칸', e: '샤워부스', fix: 0.62, joint: 0.55, mult: 1.92,
              sw: 'linear-gradient(146deg,#5a5f66,#2c2f33)' }
     }
   };
@@ -2722,7 +2730,7 @@
     });
   });
 
-  /* ── 7개 공간 확장 — 현관·중문 / 안방 / 방1·방2 / 안방욕실 ───────────────────
+  /* ── 6개 공간 확장 — 현관·중문 / 안방 / 방1·방2 / 욕실 ───────────────────────
      금액은 34평(전용 84㎡) 기준. 2026-12-06 시세표(적정 턴키 중간값, VAT 별도)와
      한샘 5,150만·안나키친 5,269만 실견적의 세부 단가를 교차해 잡았다. */
   function roomWallOpt(id, price, e) {
@@ -2804,16 +2812,6 @@
   DATA.r3Wall = DATA.mWall;   DATA.r3Floor = DATA.mFloor;
   DATA.r3Closet = DATA.mCloset; DATA.r3Light = DATA.mLight;
 
-  /* 안방욕실 — 1칸 기준, 거실욕실과 별도 */
-  DATA.mbScope = {
-    keep: { n: '기존 유지', b: '도기·타일 손대지 않음', s: '안방욕실 기존 유지', c: 0, p: '—', e: '제외',
-            sw: 'repeating-linear-gradient(45deg,#232427 0 5px,#2b2c30 5px 10px)' },
-    fix:  { n: '도기·수전만 교체', b: '도기·수전 교체 · 타일 재사용', s: '안방욕실 도기·수전만 교체', c: 1900000, p: '190만', e: '1칸',
-            sw: 'linear-gradient(105deg,#4d5056 0%,#9aa0a8 28%,#5b5f66 52%,#8d939b 76%,#43464c 100%)' },
-    full: { n: '타일 포함 올수리', b: '철거·방수·타일·도기 전면', s: '안방욕실 타일 포함 전체 올수리', c: 3500000, p: '350만', e: '1칸',
-            sw: 'linear-gradient(115deg,#2b2d31 0%,#4a4e55 44%,#1d1f22 100%)' }
-  };
-
   /* ── 품번별 시안 그레이드 ─────────────────────────────────────────────
      52컷 이미지 한도 안에서, 같은 베이스 컷을 쓰는 품번끼리도 누를 때마다
      화면이 확실히 달라지게 한다.
@@ -2826,7 +2824,7 @@
     door: 0.12, brand: 0.12, counter: 0.10, kwall: 0.10,
     bathTile: 0.52, bathFix: 0.24, bathJoint: 0.12, bathRoom: 0.06,
     midDoor: 0.12, shoeCab: 0.12, entryTile: 0.36, fireDoor: 0.06,
-    mWall: 0.38, mFloor: 0.24, mCloset: 0.14, mLight: 0.06, mbScope: 0.26,
+    mWall: 0.38, mFloor: 0.24, mCloset: 0.14, mLight: 0.06,
     r1Wall: 0.38, r1Floor: 0.24, r1Closet: 0.14, r1Light: 0.06,
     r2Wall: 0.38, r2Floor: 0.24, r2Closet: 0.14, r2Light: 0.06,
     r3Wall: 0.38, r3Floor: 0.24, r3Closet: 0.14, r3Light: 0.06
@@ -2972,11 +2970,6 @@
   GRADE.mLight = {
     flat: { b: 1.00, c: 1.02, s: 1.00, sp: 0.00, hr: 0, tint: [252, 248, 240], a: 0.08 },
     cove: { b: 1.01, c: 0.98, s: 1.04, sp: 0.04, hr: 0, tint: [255, 228, 180], a: 0.13 }
-  };
-  GRADE.mbScope = {
-    keep: { b: 1.01, c: 0.99, s: 0.97, sp: 0.01, hr: 0, tint: [178, 176, 168], a: 0.10 },
-    fix:  { b: 1.00, c: 1.03, s: 0.95, sp: 0.00, hr: 0, tint: [150, 154, 160], a: 0.16 },
-    full: { b: 0.98, c: 1.05, s: 0.92, sp: 0.00, hr: 0, tint: [96, 100, 106],  a: 0.20 }
   };
   // 안방·방1·방2는 벽지·마루 카탈로그 품번을 그대로 쓰므로 기존 등급을 따라간다
   GRADE.mWall = GRADE.wall;  GRADE.mFloor = GRADE.floor;
@@ -3540,12 +3533,12 @@
       s: '국산 표준 도기·수전 · 2칸 기준',
       m: '아메리칸스탠다드·대림 도기와 국산 수전으로 교체합니다. 변기·세면기·수전·거울·슬라이드장이 기본 구성입니다.',
       r: '노후 욕실을 무난하게 새로 쓰고 싶을 때.',
-      w: '2칸 기준 금액입니다. 1칸이면 계수가 줄어들고, 프리미엄 수전은 별도 협의입니다.'
+      w: '1칸 기준 금액이고, 2칸이면 두 번째 칸이 더해집니다. 프리미엄 수전은 별도 협의입니다.'
     },
     'bathFix:premium': {
-      s: '프리미엄 도기·수전 · 휴젠트급 · 2칸',
+      s: '프리미엄 도기·수전 · 휴젠트급 · 1칸',
       m: '휴젠트급 도기와 세라믹·무광 수전으로 올린 사양. 표면 코팅과 수전 질감이 달라집니다.',
-      r: '욕실을 호텔처럼 보이게 하고 싶은 안방욕실.',
+      r: '욕실을 호텔처럼 보이게 하고 싶을 때.',
       w: '표준 대비 110만 원 추가입니다. 무광 수전은 물때가 남기 쉬워 관리 방식을 미리 확인하세요.'
     },
     'bathJoint:none': {
@@ -3573,16 +3566,16 @@
       w: '바닥만 시공할 때보다 141만 원가량 높습니다. 벽 타일 상태가 나쁘면 줄눈보다 타일 교체가 먼저입니다.'
     },
     'bathRoom:1': {
-      s: '욕실 1칸',
-      m: '공용욕실 한 칸을 기준으로 타일·도기·줄눈 금액을 계산합니다. 18평 원룸형은 1칸으로 고정됩니다.',
-      r: '투룸 이하 소형 평형.',
-      w: '칸 수를 줄이면 도기·줄눈 계수가 함께 줄어 총액이 낮아집니다.'
+      s: '욕실 1칸 · 욕조 시안',
+      m: '욕실 한 칸을 기준으로 타일·도기·줄눈 금액을 계산하고, 시안은 욕조가 있는 욕실 컷으로 보여 줍니다. 18평부터 54평까지 어디서나 고를 수 있습니다.',
+      r: '욕실이 하나인 집, 또는 한 칸만 새로 할 때.',
+      w: '욕실이 두 개인 집에서 1칸만 하면 두 욕실의 타일 색이 달라 보일 수 있습니다.'
     },
     'bathRoom:2': {
-      s: '욕실 2칸',
-      m: '공용욕실과 안방욕실을 포함한 2칸 기준입니다. 타일·도기·줄눈이 각각 2칸 계수로 계산됩니다.',
-      r: '34평 이상, 욕실이 두 개인 집.',
-      w: '안방욕실을 따로 손대지 않으려면 안방욕실 탭에서 기존 유지를 고르세요.'
+      s: '욕실 2칸 · 샤워부스 시안',
+      m: '1칸 금액에 두 번째 칸(욕실 1칸 단가의 약 92%)을 더해 계산하고, 시안은 샤워부스가 있는 욕실 컷으로 바뀝니다. 34평 표준 기준 1칸 407만 → 2칸 782만(VAT 별도)입니다.',
+      r: '욕실이 두 개인 25평 이상 집.',
+      w: '두 번째 칸은 철거·방수·타일·도기를 모두 새로 하므로 1칸 금액의 90% 이상이 듭니다.'
     },
 
     /* 하드웨어 · 소품 — '유지/없음' 기본값 */
@@ -3794,24 +3787,6 @@
       r: '안방·아이방을 은은하게 만들고 싶을 때.',
       w: '우물 깊이만큼 층고가 낮아집니다. 실견적 항목이라 마감재에 따라 금액이 달라집니다.'
     },
-    'mbScope:keep': {
-      s: '안방욕실 기존 유지',
-      m: '안방욕실의 도기·타일을 손대지 않습니다. 거실욕실 공정과 별도로 계산되는 공간입니다.',
-      r: '안방욕실이 비교적 최근에 시공됐을 때.',
-      w: '거실욕실만 새로 하면 두 욕실의 타일 색이 달라 보일 수 있습니다.'
-    },
-    'mbScope:fix': {
-      s: '도기·수전만 교체 · 타일 재사용 (1칸)',
-      m: '타일은 그대로 두고 변기·세면기·수전만 교체합니다. 철거 범위가 작아 공사 기간이 짧습니다.',
-      r: '타일은 멀쩡한데 도기가 낡았을 때.',
-      w: '기존 타일 타공 위치가 새 도기와 맞지 않으면 타일 보수가 필요합니다.'
-    },
-    'mbScope:full': {
-      s: '철거·방수·타일·도기 전면 올수리 (1칸)',
-      m: '철거부터 방수·타일·도기·수전까지 전면 시공합니다. 줄눈은 별도 항목으로 계산됩니다.',
-      r: '오래된 안방욕실을 완전히 새로 할 때.',
-      w: '방수층 양생에 3~4일이 필요해 일정을 여유 있게 잡아야 합니다. 방수 하자 보증 기간을 계약서에 적으세요.'
-    }
   };
   Object.keys(INFO_MORE).forEach(function (k) { INFO[k] = INFO_MORE[k]; });
 
@@ -3873,7 +3848,6 @@
     r3Floor:  { n: '마루', kick: 'FLOORING', hint: '거실 동일 · 별도 마루', cat: 'r3Floor' },
     r3Closet: { n: '붙박이장', kick: 'CLOSET', hint: '없음 · 기본 PET · 시스템장', cat: 'r3Closet' },
     r3Light:  { n: '조명', kick: 'LIGHTING', hint: '다운라이트 · 간접조명', cat: 'r3Light' },
-    mbScope:  { n: '안방욕실 사양', kick: 'MASTER BATH', hint: '유지 · 도기만 · 전체 올수리', cat: 'mbScope' },
     /* 하드웨어 — 문손잡이·스위치·콘센트 */
     doorHandle:   { n: '방문 손잡이', kick: 'DOOR HANDLE', hint: '도무스 · 예림 10종 · 문 1틀 단가', cat: 'doorHandle' },
     switchPlate:  { n: '스위치·콘센트', kick: 'SWITCH & SOCKET', hint: '진흥 · 르그랑 · JUNG 10종 · 포인트당', cat: 'switchPlate' }
@@ -3902,15 +3876,14 @@
     living:  ['wall', 'floor', 'art', 'light', 'film', 'doorHandle', 'switchPlate'],
     kitchen: ['brand', 'door', 'counter', 'kwall', 'extras'],
     master:  ['mWall', 'mFloor', 'mCloset', 'mLight'],
-    mbath:   ['mbScope'],
     room1:   ['r1Wall', 'r1Floor', 'r1Closet', 'r1Light'],
     room2:   ['r2Wall', 'r2Floor', 'r2Closet', 'r2Light'],
     room3:   ['r3Wall', 'r3Floor', 'r3Closet', 'r3Light'],
     bath:    ['bathTile', 'bathFix', 'bathJoint'],
     props:   PROP_CATS.map(function (pc) { return pc.cat; })
   };
-  var ALL_ORDER = ORDER.entry.concat(ORDER.living, ORDER.kitchen, ORDER.master, ORDER.room1, ORDER.room2, ORDER.room3, ORDER.bath, ORDER.mbath, ORDER.props);
-  var SPACES = ['entry', 'living', 'kitchen', 'master', 'room1', 'room2', 'room3', 'bath', 'mbath'];
+  var ALL_ORDER = ORDER.entry.concat(ORDER.living, ORDER.kitchen, ORDER.master, ORDER.room1, ORDER.room2, ORDER.room3, ORDER.bath, ORDER.props);
+  var SPACES = ['entry', 'living', 'kitchen', 'master', 'room1', 'room2', 'room3', 'bath'];
 
   /* 기본 조합 = 표준 올수리(B 패키지)
      — 철거·도배·마루·필름·욕실(타일·도기)·주방·조명·중문까지.
@@ -3921,13 +3894,12 @@
     wall: 'PR028-01', floor: 'JG2006', art: 'paper', light: 'cove',
     brand: 'ml100', door: 'cream', counter: 'acrylic', kwall: 'porcelain',
     film: 'doors', filmSpec: 'S245',
-    bathTile: '612541', bathFix: 'standard', bathJoint: 'cera', bathRoom: '2',
+    bathTile: '612541', bathFix: 'standard', bathJoint: 'cera', bathRoom: '1',
     midDoor: 'slim', shoeCab: 'keep', entryTile: 'porcelain', fireDoor: 'film',
     mWall: 'same', mFloor: 'same', mCloset: 'none', mLight: 'flat',
     r1Wall: 'same', r1Floor: 'same', r1Closet: 'none', r1Light: 'flat',
     r2Wall: 'same', r2Floor: 'same', r2Closet: 'none', r2Light: 'flat',
     r3Wall: 'same', r3Floor: 'same', r3Closet: 'none', r3Light: 'flat',
-    mbScope: 'keep',
     doorHandle: 'keep', switchPlate: 'keep',
     baseboard: '1', removal: '1', swt: '1', fridge: '0', drawer: '1', vat: '1',
     demol: 'full', carp: 'cove', kitchen: 'l', r2Use: 'bed',
@@ -3942,7 +3914,7 @@
               'mWall', 'mFloor', 'mCloset', 'mLight',
               'r1Wall', 'r1Floor', 'r1Closet', 'r1Light',
               'r2Wall', 'r2Floor', 'r2Closet', 'r2Light',
-              'r3Wall', 'r3Floor', 'r3Closet', 'r3Light', 'mbScope',
+              'r3Wall', 'r3Floor', 'r3Closet', 'r3Light',
               'doorHandle', 'switchPlate'].concat(PROP_CATS.map(function (pc) { return pc.cat; })).concat([
               'baseboard', 'removal', 'swt', 'fridge', 'drawer', 'vat']).concat(['sash', 'aircon', 'balcony']);
 
@@ -3995,7 +3967,7 @@
         wall: '2020-1', floor: 'MOROCCAN', art: 'paper', light: 'flat',
         brand: 'ml100', door: 'cream', counter: 'acrylic', kwall: 'porcelain',
         film: 'doors', filmSpec: 'S208',
-        bathTile: '612541', bathFix: 'standard', bathJoint: 'poly', bathRoom: '2'
+        bathTile: '612541', bathFix: 'standard', bathJoint: 'poly'
       }
     }
   ];
@@ -4038,9 +4010,9 @@
 
   var LS = 'cfg2_';
   var state = { view: 'living', space: 'living', type: 'p30', struct: 'pan', acc: '', propsPrev: 'living' };
-  // 소품 탭에서 미리보는 공간 — 거실 / 주방 / 거실욕실 / 안방욕실 / 현관
-  var PROP_PREVIEW = ['living', 'kitchen', 'bath', 'mbath', 'entry'];
-  var PROP_SPACE_KR = { living: '거실', kitchen: '주방', bath: '거실욕실', mbath: '안방욕실', entry: '현관' };
+  // 소품 탭에서 미리보는 공간 — 거실 / 주방 / 욕실 / 현관
+  var PROP_PREVIEW = ['living', 'kitchen', 'bath', 'entry'];
+  var PROP_SPACE_KR = { living: '거실', kitchen: '주방', bath: '욕실', entry: '현관' };
 
   function read(key, fallback) {
     var v = null;
@@ -4105,9 +4077,6 @@
   } catch (e) {}
   var ppv = read('propSpace', 'living');
   state.propsPrev = PROP_PREVIEW.indexOf(ppv) >= 0 ? ppv : 'living';
-  // 18평 — 안방욕실이 없는 구성이라 M.BATH 탭으로 들어가지 않는다
-  if (state.type === 'p10' && state.view === 'mbath') { state.view = 'bath'; state.space = 'bath'; }
-  if (state.type === 'p10' && state.propsPrev === 'mbath') state.propsPrev = 'bath';
   // 45·54평 전용 방3 — 다른 평형으로 열리면 방2로 내려 준다
   if (state.view === 'room3' && state.type !== 'p40' && state.type !== 'p50') { state.view = 'room2'; state.space = 'room2'; }
   // 18평 방2 — 원룸형이라 방1로 내려 준다
@@ -4133,17 +4102,22 @@
     var v = t.fac ? t.fac[proc] : null;
     return (typeof v === 'number') ? v : t.f;
   }
-  /* 지금 평형의 거실욕실 칸수 — 안방욕실을 따로 잡으므로 거실욕실은 항상 1칸 */
+  /* 욕실 칸수 — 1칸(욕조) / 2칸(샤워부스). 모든 평형에서 그대로 고를 수 있다.
+     1칸 = 카탈로그 단가 × 0.62, 2칸 = 0.62 × 1.92 (1칸 + 두 번째 칸 92%).
+     → 34평 표준(무광 포세린 · 국산 표준 · 케라폭시) 1칸 407만 / 2칸 782만 (VAT 별도) */
   function bathRoomObj() {
-    return DATA.bathRoom['1'];
+    return DATA.bathRoom[state.bathRoom === '2' ? '2' : '1'];
   }
+  function bathCount() { return state.bathRoom === '2' ? 2 : 1; }
+  /* 욕실 컷 — 1칸은 욕조 컷(lbath), 2칸은 샤워부스 컷(bath) */
+  function bathShot() { return state.bathRoom === '2' ? 'shower' : 'tub'; }
   var CAT_PROC = {
     wall: 'wall', mWall: 'wall', r1Wall: 'wall', r2Wall: 'wall', r3Wall: 'wall',
     floor: 'floor', mFloor: 'floor', r1Floor: 'floor', r2Floor: 'floor', r3Floor: 'floor',
     art: 'art', light: 'light',
     brand: 'kitchen', counter: 'kitchen', kwall: 'kitchen', door: 'kitchen',
     film: 'film', filmSpec: 'film',
-    bathTile: 'bath', bathFix: 'bath', bathJoint: 'bath', mbScope: 'bath',
+    bathTile: 'bath', bathFix: 'bath', bathJoint: 'bath',
     midDoor: 'entry', shoeCab: 'entry', entryTile: 'entry', fireDoor: 'entry',
     mLight: 'room', r1Light: 'room', r2Light: 'room', r3Light: 'room',
     mCloset: 'room', r1Closet: 'room', r2Closet: 'room', r3Closet: 'room'
@@ -4163,8 +4137,8 @@
     var fac = procFactor(CAT_PROC[cat] || 'wall');
     // 주방 구조(ㅡ자·ㄱ자·ㄷ자)에 따라 상하부장·상판·주방 벽 단가가 함께 움직인다
     if (CAT_PROC[cat] === 'kitchen') fac *= kitchenObj().mult;
-    if (cat === 'bathTile' || cat === 'bathFix') return fac * bathRoomObj().fix;
-    if (cat === 'bathJoint') return fac * bathRoomObj().joint;
+    if (cat === 'bathTile' || cat === 'bathFix') return fac * bathRoomObj().fix * bathRoomObj().mult;
+    if (cat === 'bathJoint') return fac * bathRoomObj().joint * bathRoomObj().mult;
     return fac;
   }
 
@@ -4239,7 +4213,7 @@
   function swatchHTML(cat, val) {
     var o = DATA[cat][val];
     var hasInfo = !!INFO[cat + ':' + val];
-    var locked = (cat === 'bathRoom' && typeObj().bath && val !== typeObj().bath);
+    var locked = false;   // 18평도 1칸 / 2칸을 그대로 고를 수 있다
     return '<div class="sw' + (locked ? ' locked' : '') + '" data-set="' + cat + '" data-val="' + val + '" role="button" tabindex="0" aria-pressed="false">' +
       '<span class="tilewrap">' +
         '<span class="tile" style="background:' + o.sw + '"></span>' +
@@ -4249,7 +4223,7 @@
       (o.cd ? '<span class="cd">' + o.cd + '</span>' : '') +
       '<span class="nm">' + o.n + '</span>' +
       '<span class="pr" data-cat="' + cat + '" data-val="' + val + '" data-cost="' + o.c + '">' + optPrice(cat, o, val) + '</span>' +
-      (locked ? '<span class="tg">원룸형 1칸</span>' : (o.e ? '<span class="tg">' + o.e + '</span>' : '')) +
+      (locked ? '<span class="tg">고정</span>' : (o.e ? '<span class="tg">' + o.e + '</span>' : '')) +
     '</div>';
   }
 
@@ -4321,12 +4295,8 @@
       '<button type="button" data-goto="living">거실 보기 →</button></div>';
 
     $('cardsMaster').innerHTML = cardList(ORDER.master) +
-      '<div class="xcard" id="xMasterMbath"><span class="xb"><span class="xk">MASTER BATH</span><span class="xv" id="xlMaster"></span></span>' +
-      '<button type="button" data-goto="mbath">안방욕실 보기 →</button></div>';
-
-    $('cardsMbath').innerHTML = cardList(ORDER.mbath) +
-      '<div class="xcard"><span class="xb"><span class="xk">BATH</span><span class="xv" id="xlMbath"></span></span>' +
-      '<button type="button" data-goto="bath">거실욕실 보기 →</button></div>';
+      '<div class="xcard" id="xMasterBath"><span class="xb"><span class="xk">BATH</span><span class="xv" id="xlMaster"></span></span>' +
+      '<button type="button" data-goto="bath">욕실 보기 →</button></div>';
 
     buildRoomCards();
 
@@ -4339,8 +4309,8 @@
       '<button type="button" data-goto="living">거실 보기 →</button></div>';
 
     $('cardsBath').innerHTML = ORDER.bath.map(function (id, i) { return cardHTML(id, pad(i + 1)); }).join('') +
-      '<div class="xcard" id="xBathMbath"><span class="xb"><span class="xk">MASTER BATH</span><span class="xv" id="xlBathCommon"></span></span>' +
-      '<button type="button" data-goto="mbath">안방욕실 보기 →</button></div>';
+      '<div class="xcard"><span class="xb"><span class="xk">LIVING</span><span class="xv" id="xlBathLiving"></span></span>' +
+      '<button type="button" data-goto="living">거실 보기 →</button></div>';
 
     var cp = $('cardsProps');
     if (cp) cp.innerHTML = cardList(ORDER.props);
@@ -4388,7 +4358,6 @@
         bathFix = DATA.bathFix[state.bathFix], bathJoint = DATA.bathJoint[state.bathJoint],
         midDoor = DATA.midDoor[state.midDoor], shoeCab = DATA.shoeCab[state.shoeCab],
         entryTile = DATA.entryTile[state.entryTile], fireDoor = DATA.fireDoor[state.fireDoor],
-        mbScope = DATA.mbScope[state.mbScope],
         dh = DATA.doorHandle[state.doorHandle], swp = DATA.switchPlate[state.switchPlate];
 
     /* line(k, s, v, opt) — opt.proc 를 주면 그 공정의 평형 계수, opt.fixed 면 계수 없이,
@@ -4476,17 +4445,14 @@
         line('필름 — ' + film.n, film.s, film.c, { proc: 'film', off: state.film === 'none' }),
         line('품번 — ' + filmSpec.b, filmSpec.s, filmSpec.c, { proc: 'film', off: state.film === 'none' })
       ] },
-      { n: '거실욕실', sub: tile.b + ' · ' + bathFix.n + ' · ' + room.n, lines: [
-        { k: '욕실 타일 — ' + tile.b, s: tile.s + ' · 방수·철거 포함 · ' + room.n, v: r10(tile.c * room.fix * tf('bath')), off: false },
-        { k: '도기·수전 — ' + bathFix.n, s: bathFix.s + ' · ' + room.n, v: r10(bathFix.c * room.fix * tf('bath')), off: false },
-        { k: '줄눈 — ' + bathJoint.n, s: bathJoint.s + ' · ' + room.n, v: r10(bathJoint.c * room.joint * tf('bath')), off: false }
+      { n: '욕실', sub: '욕실 ' + room.n + ' · ' + tile.b + ' · ' + bathFix.n, lines: [
+        { k: '욕실 타일 — ' + tile.b, s: tile.s + ' · 방수·철거 포함 · ' + room.n, v: r10(tile.c * room.fix * room.mult * tf('bath')), off: false },
+        { k: '도기·수전 — ' + bathFix.n, s: bathFix.s + ' · ' + room.n, v: r10(bathFix.c * room.fix * room.mult * tf('bath')), off: false },
+        { k: '줄눈 — ' + bathJoint.n, s: bathJoint.s + ' · ' + room.n, v: r10(bathJoint.c * room.joint * room.mult * tf('bath')), off: false }
       ] },
       roomGroup('안방', 'mWall', 'mFloor', 'mCloset', 'mLight'),
       roomGroup('방1', 'r1Wall', 'r1Floor', 'r1Closet', 'r1Light'),
       roomGroup('방2', 'r2Wall', 'r2Floor', 'r2Closet', 'r2Light'),
-      { n: '안방욕실', sub: mbScope.n + ' · 1칸 · 거실욕실과 별도', lines: [
-        { k: '안방욕실 — ' + mbScope.n, s: mbScope.s + ' · 1칸', v: r10(mbScope.c * tf('bath')), off: state.mbScope === 'keep' }
-      ] },
       { n: '전기', sub: light.n + ' · 콘센트·스위치', lines: [
         line(light.n, light.s, light.c, { proc: 'light' }),
         line('콘센트·스위치 교체', '기존 스위치·콘센트 표준 교체', 1500000,
@@ -4512,9 +4478,9 @@
     groups.unshift(demolGroup());
     groups.push(optGroup());
 
-    // 18평는 원룸·소형 투룸이라 방2와 안방욕실을 빼고, 45·54평만 방3을 더한다
+    // 18평는 원룸·소형 투룸이라 방2를 빼고, 45·54평만 방3을 더한다
     if (state.type === 'p10') {
-      groups = groups.filter(function (g) { return g.n !== '방2' && g.n !== '안방욕실'; });
+      groups = groups.filter(function (g) { return g.n !== '방2'; });
     }
     // 45·54평만 방3이 하나 더 있다 — 다른 평형에서는 금액·탭 모두에서 빠진다
     if (hasRoom3()) {
@@ -4561,7 +4527,7 @@
       wall: wall, floor: floor, art: art, light: light, brand: brand, door: door,
       counter: counter, kwall: kwall, film: film, filmSpec: filmSpec,
       tile: tile, bathFix: bathFix, bathJoint: bathJoint, room: room, type: T, struct: S,
-      midDoor: midDoor, shoeCab: shoeCab, entryTile: entryTile, fireDoor: fireDoor, mbScope: mbScope,
+      midDoor: midDoor, shoeCab: shoeCab, entryTile: entryTile, fireDoor: fireDoor,
       dh: dh, swp: swp, doorCount: doorCount(), swPoints: swPoints(), propNames: propNames(), propSum: propSum(),
       mWall: DATA.mWall[state.mWall], mFloor: DATA.mFloor[state.mFloor],
       mCloset: DATA.mCloset[state.mCloset], mLight: DATA.mLight[state.mLight],
@@ -4649,7 +4615,6 @@
 
   // 욕실 시안은 도기·수전 등급 3단 × 줄눈 톤 2단 = 6컷. 칸수는 견적에만 반영된다.
   function bathFixTone(sp) {
-    if (sp === 'mbath') return state.mbScope === 'full' ? 'premium' : state.mbScope === 'fix' ? 'standard' : 'existing';
     if (state.bathFix === 'premium') return 'premium';
     if (state.bathFix === 'none') return 'existing';
     return 'standard';
@@ -4658,9 +4623,9 @@
     var tileDark = DATA.bathTile[state.bathTile].tone === 'dark';
     return (state.bathJoint === 'cera' || state.bathJoint === 'ceraFull' || tileDark) ? 'dark' : 'light';
   }
-  /* 안방욕실 = 유리 샤워부스 컷(기존 6컷), 거실욕실 = 욕조 컷(lbath 6컷) — 한눈에 구분된다 */
+  /* 1칸 = 욕조 컷(lbath 6컷), 2칸 = 샤워부스 컷(bath 6컷) — 누르면 사진이 통째로 바뀐다 */
   function bathImgPath(sp) {
-    if (sp === 'mbath') return 'images/bath-' + bathFixTone(sp) + '-' + bathJointTone() + '.png';
+    if (bathShot() === 'shower') return 'images/bath-' + bathFixTone('bath') + '-' + bathJointTone() + '.png';
     return 'images/lbath-' + bathFixTone('bath') + '-' + bathJointTone() + '.webp';
   }
 
@@ -4695,7 +4660,7 @@
     var sp = state.space;
     var cc0 = conceptCut(sp);
     if (cc0) return cc0;
-    if (sp === 'bath' || sp === 'mbath') return bathImgPath(sp);
+    if (sp === 'bath') return bathImgPath(sp);
     if (sp === 'entry') return entryImgPath();
     if (sp === 'master' || isRoom(sp)) return roomImgPath(sp);
     if (sp === 'kitchen') return kitchenImgPath();
@@ -5638,7 +5603,6 @@
 
   function gradeCatsFor(space) {
     if (space === 'bath') return ['bathTile', 'bathFix', 'bathJoint'];
-    if (space === 'mbath') return ['mbScope', 'bathTile', 'bathJoint'];
     if (space === 'kitchen') return ['wall', 'floor', 'door', 'filmSpec', 'film', 'brand', 'counter', 'kwall'];
     if (space === 'entry') return ['midDoor', 'shoeCab', 'entryTile', 'fireDoor', 'wall', 'floor'];
     if (space === 'master') return [spaceWallKey('master'), spaceFloorKey('master'), 'mCloset', 'mLight'];
@@ -5682,7 +5646,7 @@
     for (var i = 0; i < layers.length; i++) layers[i].style.filter = f;
     document.documentElement.setAttribute('data-grade', f);
 
-    var bath = (sp === 'bath' || sp === 'mbath'), kitchen = (sp === 'kitchen');
+    var bath = (sp === 'bath'), kitchen = (sp === 'kitchen');
     var room = (sp === 'master' || isRoom(sp));
     var entry = (sp === 'entry');
     var wCat = spaceWallKey(sp), fCat = spaceFloorKey(sp);
@@ -5711,10 +5675,9 @@
     setGradeLayer('gKwall', kitchen ? tintGrad('kwall', 'band') : (entry ? tintGrad('shoeCab', 'right') : null),
       kitchen ? gv('kwall', state.kwall).a * 0.48 * cDim : (entry ? gv('shoeCab', state.shoeCab).a * 1.35 : 0));
     setGradeLayer('gArt', (!bath && !kitchen && !room && !entry) ? tintGrad('art', 'mid') : null, gv('art', state.art).a);
-    /* 욕실 — 타일이 면 전체, 도기·수전(안방욕실은 사양)은 하단, 줄눈은 전체에 얇게 */
-    setGradeLayer('gBath', bath ? tintGrad('bathTile', 'top') : null, gv('bathTile', state.bathTile).a * (sp === 'mbath' ? 0.55 : 1));
-    setGradeLayer('gFix', bath ? tintGrad(sp === 'mbath' ? 'mbScope' : 'bathFix', 'floor') : null,
-      sp === 'mbath' ? gv('mbScope', state.mbScope).a : gv('bathFix', state.bathFix).a * 0.95);
+    /* 욕실 — 타일이 면 전체, 도기·수전은 하단, 줄눈은 전체에 얇게 */
+    setGradeLayer('gBath', bath ? tintGrad('bathTile', 'top') : null, gv('bathTile', state.bathTile).a);
+    setGradeLayer('gFix', bath ? tintGrad('bathFix', 'floor') : null, gv('bathFix', state.bathFix).a * 0.95);
     setGradeLayer('gJoint', bath ? tintGrad('bathJoint', 'flat') : null, gv('bathJoint', state.bathJoint).a * 0.6);
     setGradeLayer('gRoom', entry ? tintGrad('fireDoor', 'flat') : null,
       entry ? gv('fireDoor', state.fireDoor).a * 0.8 : 0);
@@ -5762,7 +5725,6 @@
     var box = $('specChips');
     if (!box) return;
     var cats = state.space === 'bath' ? ['bathTile', 'bathFix', 'bathJoint']
-      : state.space === 'mbath' ? ['mbScope']
       : state.space === 'entry' ? ['midDoor', 'shoeCab', 'entryTile']
       : state.space === 'master' ? [spaceWallKey('master'), 'mFloor', 'mCloset']
       : isRoom(state.space) ? [spaceWallKey(state.space), spaceFloorKey(state.space), spaceClosetKey(state.space)]
@@ -5846,10 +5808,12 @@
 
   function allPaths(space) {
     var out = [], walls = ['white'];
-    if (space === 'bath' || space === 'mbath') {
-      var pre = space === 'mbath' ? 'bath-' : 'lbath-', ext = space === 'mbath' ? '.png' : '.webp';
-      ['existing', 'standard', 'premium'].forEach(function (f) {
-        ['light', 'dark'].forEach(function (j) { out.push('images/' + pre + f + '-' + j + ext); });
+    if (space === 'bath') {
+      ['lbath-', 'bath-'].forEach(function (pre) {
+        var ext = (pre === 'bath-') ? '.png' : '.webp';
+        ['existing', 'standard', 'premium'].forEach(function (f) {
+          ['light', 'dark'].forEach(function (j) { out.push('images/' + pre + f + '-' + j + ext); });
+        });
       });
       return out;
     } else if (space === 'entry') {
@@ -5926,9 +5890,6 @@
       var rc = Object.keys(DATA[rk + 'Closet']).indexOf(state[rk + 'Closet']) + 1;
       return 'R' + ri + '·' + rw + rc;
     }
-    if (state.space === 'mbath') {
-      return 'MB·B' + (Object.keys(DATA.mbScope).indexOf(state.mbScope) + 1);
-    }
     if (state.space === 'bath') {
       var fx = Object.keys(DATA.bathFix).indexOf(state.bathFix);
       var jt = Object.keys(DATA.bathJoint).indexOf(state.bathJoint);
@@ -5951,7 +5912,6 @@
     if (state.space === 'bath') {
       return r.tile.cd + ' · ' + r.bathFix.n + ' · ' + (r.room ? r.room.n : '2칸');
     }
-    if (state.space === 'mbath') return '안방욕실 · ' + r.mbScope.n + ' · 1칸';
     if (state.space === 'entry') return r.midDoor.n + ' · ' + r.shoeCab.n + ' · ' + r.entryTile.n;
     if (state.space === 'master') return r.mWall.n + ' · ' + r.mFloor.n + ' · ' + r.mCloset.n;
     if (isRoom(state.space)) {
@@ -5963,31 +5923,23 @@
     return r.wall.cd + ' · ' + r.floor.cd + ' · ' + r.art.n;
   }
 
-  /* 욕실 구성 — 18평는 거실욕실 1칸 고정, 25~54평는 거실 + 안방욕실을 바로 고른다 */
+  /* 욕실 구성 — 18~54평 모두 1칸(욕조) / 2칸(샤워부스)을 바로 고른다.
+     1칸은 욕조 컷 + 1칸 금액, 2칸은 샤워부스 컷 + (1칸 + 두 번째 칸) 금액으로 바뀐다. */
   function renderBathCfg(r) {
     var box = $('bathCfg');
     if (!box) return;
-    if (state.type === 'p10') {
-      box.innerHTML =
-        '<div class="bc-head"><span class="bc-k">욕실 구성</span><span class="bc-now">거실욕실 1칸</span></div>' +
-        '<p class="bc-note">18평 원룸형은 <b>거실욕실 1칸</b> 기준입니다. 안방욕실이 없는 구성이라 견적에서도 빠집니다.</p>';
-      return;
-    }
-    var inc = state.mbScope !== 'keep';
-    var mb = DATA.mbScope[state.mbScope];
-    var mbCost = inc ? r10(mb.c * procFactor('bath')) : 0;
+    var two = state.bathRoom === '2';
+    var one = r10((r.tile.c * r.room.fix + r.bathFix.c * r.room.fix + r.bathJoint.c * r.room.joint) * procFactor('bath'));
+    var add = r10(one * (DATA.bathRoom['2'].mult - 1));
     box.innerHTML =
-      '<div class="bc-head"><span class="bc-k">욕실 구성</span><span class="bc-now">거실 1칸' + (inc ? ' + 안방 1칸' : '') + '</span></div>' +
+      '<div class="bc-head"><span class="bc-k">욕실 구성</span><span class="bc-now">욕실 ' + (two ? '2칸' : '1칸') + ' · ' + (two ? '샤워부스 컷' : '욕조 컷') + '</span></div>' +
       '<div class="bc-chips">' +
-        '<button type="button" class="chip" data-bath-count="1" aria-pressed="' + String(!inc) + '">1칸<small>거실욕실만</small></button>' +
-        '<button type="button" class="chip" data-bath-count="2" aria-pressed="' + String(inc) + '">2칸<small>거실 + 안방</small></button>' +
+        '<button type="button" class="chip" data-bath-count="1" aria-pressed="' + String(!two) + '">1칸<small>욕조</small></button>' +
+        '<button type="button" class="chip" data-bath-count="2" aria-pressed="' + String(two) + '">2칸<small>샤워부스</small></button>' +
       '</div>' +
-      '<p class="bc-note">' + (inc
-        ? '안방욕실 <b>' + mb.n + '</b> · ' + shortMan(mbCost) + '을 견적에 함께 잡았습니다.'
-        : (state.type === 'p20'
-            ? '안방욕실이 있는 집이라면 <b>2칸</b>을 누르세요. 안방욕실 1칸까지 함께 잡힙니다.'
-            : '이 평형은 보통 <b>거실 + 안방 2칸</b>입니다. 2칸을 누르면 안방욕실까지 함께 잡힙니다.')) + '</p>' +
-      (inc ? '<button type="button" class="bc-go" data-goto="mbath">안방욕실 사양 바꾸기 →</button>' : '');
+      '<p class="bc-note">' + (two
+        ? '욕실 <b>2칸</b> 기준입니다. 1칸 <b>' + shortMan(one) + '</b> + 두 번째 칸 <b>' + shortMan(add) + '</b> = <b>' + shortMan(one + add) + '</b> (VAT 별도 · ' + r.type.n + ' 표준 사양).'
+        : '욕실 <b>1칸(욕조)</b> 기준 <b>' + shortMan(one) + '</b> (VAT 별도 · ' + r.type.n + ' 표준 사양). 2칸을 누르면 샤워부스 욕실까지 <b>+' + shortMan(add) + '</b> 더합니다.') + '</p>';
   }
 
 
@@ -6072,7 +6024,6 @@
       var tk = tabs[i].getAttribute('data-tab');
       if (tk === 'room3') tabs[i].hidden = !r3on;
       if (tk === 'room2') tabs[i].hidden = (state.type === 'p10');
-      if (tk === 'mbath') tabs[i].hidden = (state.type === 'p10');
       tabs[i].setAttribute('aria-selected', String(tk === state.view && (tk !== 'room3' || r3on)));
     }
 
@@ -6086,7 +6037,7 @@
     if (plateBtn) plateBtn.setAttribute('aria-label', '평형 선택 화면 열기 · 지금 ' + r.type.n + ' ' + r.struct.n);
     var PLATE_SPACE = {
       entry: 'ENTRY', living: 'LIVING', kitchen: 'KITCHEN', master: 'MASTER',
-      mbath: 'MASTER BATH', room1: 'ROOM 1', room2: 'ROOM 2', room3: 'ROOM 3', bath: 'BATH', quote: 'QUOTE'
+      room1: 'ROOM 1', room2: 'ROOM 2', room3: 'ROOM 3', bath: 'BATH', quote: 'QUOTE'
     };
     var plateSpace = state.view === 'quote' ? 'QUOTE' : (state.view === 'props' ? 'PROPS' : (PLATE_SPACE[state.space] || 'LIVING'));
     $('plateSub').textContent = r.type.code + ' · ' + r.struct.n + ' ' + r.type.size + ' · ' + plateSpace;
@@ -6135,7 +6086,7 @@
       if (amt) amt.textContent = '+' + togPrice(k);
     }
 
-    // 선택 상태 (18평 거실욕실은 1칸 고정이므로 1칸을 선택 상태로 보여 준다)
+    // 선택 상태 (욕실 칸수는 모든 평형에서 그대로 고른 값)
     var sws = document.querySelectorAll('.sw');
     for (var w = 0; w < sws.length; w++) {
       var c = sws[w].getAttribute('data-set');
@@ -6158,21 +6109,12 @@
     if (xk) xk.textContent = r.brand.n + ' · ' + r.door.n + ' · ' + r.counter.n;
     var xl = $('xlLiving');
     if (xl) xl.textContent = r.wall.cd + ' · ' + r.floor.cd + ' · ' + r.film.n;
-    var xb2 = $('xlBathCommon');
-    if (xb2) xb2.textContent = r.tile.cd + ' · ' + r.bathFix.n;
-    // 18평는 안방욕실이 없는 구성 — M.BATH로 가는 카드도 감춘다
-    // 18평는 안방욕실이 없는 구성 — 소품 미리보기 칩도 감춘다
-    var pbm = document.querySelector('[data-prop-space="mbath"]');
-    if (pbm) pbm.hidden = (state.type === 'p10');
-    var p10now = (state.type === 'p10');
-    var xbm = $('xBathMbath'); if (xbm) xbm.hidden = p10now;
-    var xmm = $('xMasterMbath'); if (xmm) xmm.hidden = p10now;
+    var xb2 = $('xlBathLiving');
+    if (xb2) xb2.textContent = r.wall.n + ' · ' + r.floor.n;
     var xe = $('xlEntry');
     if (xe) xe.textContent = r.wall.cd + ' · ' + r.floor.cd + ' · ' + r.film.n;
     var xm = $('xlMaster');
-    if (xm) xm.textContent = r.mbScope.n + ' · 1칸';
-    var xmb = $('xlMbath');
-    if (xmb) xmb.textContent = r.tile.cd + ' · ' + r.bathFix.n + ' · ' + (r.room ? r.room.n : '2칸');
+    if (xm) xm.textContent = r.tile.cd + ' · ' + r.room.n + (state.bathRoom === '2' ? ' · 샤워부스' : ' · 욕조');
     var xr1 = $('xlRoom1');
     if (xr1) xr1.textContent = r.r1.wall.n + ' · ' + r.r1.floor.n + ' · ' + r.r1.closet.n;
     var xr2 = $('xlRoom2');
@@ -6199,12 +6141,12 @@
   }
 
   /* 소품 탭에서는 고른 소품이 있는 쪽으로 시안을 살짝 밀어 보여 준다
-     (커튼은 창가 오른쪽, 안방욕실 LED 거울은 왼쪽 — 그대로 두면 폰 화면에 잘려 보인다) */
+     (커튼은 창가 오른쪽, 욕실 LED 거울은 왼쪽 — 그대로 두면 폰 화면에 잘려 보인다) */
   function syncFocus() {
     var op = 'center 52%';
     if (state.view === 'props') {
       if (state.space === 'living') op = (state.type === 'p40' || state.type === 'p50') ? 'center 52%' : 'right 52%';
-      else if (state.space === 'mbath') op = 'left 52%';
+      else if (state.space === 'bath') op = (state.bathRoom === '2' ? 'right 52%' : 'left 52%');
     }
     ['renderA', 'renderB', 'doorCv', 'surfCv', 'propCv'].forEach(function (id) {
       var el = $(id);
@@ -6251,7 +6193,6 @@
     if (id === 'bathFix' || id === 'bathJoint') name = o.n + ' · ' + (r.room ? r.room.n : '2칸');
     var price = o.c ? shortMan(r10(o.c * factorOf(cat))) : (o.c === 0 ? (o.p || '포함') : '');
     if (id === 'bathRoom') price = (r.room ? r.room.n : '2칸') + ' 기준';
-    if (id === 'mbScope') price = o.c ? price : '제외';
     return { n: name, p: price };
   }
 
@@ -6318,20 +6259,17 @@
       row('상판', r.counter.s) +
       row('주방 벽', r.kwall.s) +
       row('필름', r.film.s + ' · ' + r.filmSpec.s) +
-      row('거실욕실', r.tile.s + ' · ' + r.bathFix.s + ' · ' + r.bathJoint.s + ' · 1칸' +
+      row('욕실 ' + r.room.n, r.tile.s + ' · ' + r.bathFix.s + ' · ' + r.bathJoint.s +
         (r.tile.fx ? '<br>' + r.tile.fx : '')) +
       row('안방', r.mWall.s + ' · ' + r.mFloor.s + ' · ' + r.mCloset.s + ' · ' + r.mLight.s) +
       row('방1', r.r1.wall.s + ' · ' + r.r1.floor.s + ' · ' + r.r1.closet.s + ' · ' + r.r1.light.s);
-    // 18평는 원룸형 — 방2·안방욕실이 없는 구성이라 견적 요약에서도 뺀다
+    // 18평는 원룸형 — 방2가 없는 구성이라 견적 요약에서도 뺀다
     if (state.type !== 'p10') {
       specRows += row(R2_NAME[state.r2Use] || '일반 침실', r.r2.wall.s + ' · ' + r.r2.floor.s + ' · ' + r.r2.closet.s + ' · ' + r.r2.light.s +
         (state.r2Use === 'dress' ? ' · 시스템 행거·코너장 +' + (R2USE[state.type] || 0) + '만' : ''));
     }
     if (hasRoom3()) {
       specRows += row('방3', r.r3.wall.s + ' · ' + r.r3.floor.s + ' · ' + r.r3.closet.s + ' · ' + r.r3.light.s);
-    }
-    if (state.type !== 'p10') {
-      specRows += row('안방욕실', r.mbScope.s + ' · 1칸');
     }
     specRows +=
       row('방문 손잡이', r.dh.s + ' · ' + r.doorCount + '틀 × ' + shortMan(r.dh.c)) +
@@ -6423,7 +6361,7 @@
         '<div class="fs-r"><span class="k">상판</span><span class="v">' + r.counter.s + '</span></div>' +
         '<div class="fs-r"><span class="k">주방 벽</span><span class="v">' + r.kwall.s + '</span></div>' +
       '</div>' +
-      '<div class="fs-grp"><h4>거실욕실</h4>' +
+      '<div class="fs-grp"><h4>욕실 · ' + r.room.n + '</h4>' +
         '<div class="fs-r"><span class="k">타일</span><span class="v">' + r.tile.s + '</span></div>' +
         '<div class="fs-r"><span class="k">연계 설비</span><span class="v">' + (r.tile.fx || '—') + '</span></div>' +
         '<div class="fs-r"><span class="k">도기·수전</span><span class="v">' + r.bathFix.s + '</span></div>' +
@@ -6450,9 +6388,6 @@
         '<div class="fs-r"><span class="k">붙박이장</span><span class="v">' + r.r3.closet.s + '</span></div>' +
         '<div class="fs-r"><span class="k">조명</span><span class="v">' + r.r3.light.s + '</span></div>' +
       '</div>' : '') +
-      (state.type === 'p10' ? '' : '<div class="fs-grp"><h4>안방욕실</h4>' +
-        '<div class="fs-r"><span class="k">사양</span><span class="v">' + r.mbScope.s + ' · 1칸</span></div>' +
-      '</div>') +
       '<div class="fs-grp"><h4>문손잡이 · 스위치</h4>' +
         '<div class="fs-r"><span class="k">방문 손잡이</span><span class="v">' +
           (state.doorHandle === 'keep' ? '기존 유지' : r.dh.s + ' · ' + r.doorCount + '틀 × ' + shortMan(r.dh.c)) + '</span></div>' +
@@ -6742,7 +6677,7 @@
     'pend-ph5': 'kitchen', 'pend-snowman25': 'kitchen', 'pend-snowman40': 'kitchen',
     'curtain-double': 'living', 'blind-wood': 'living', 'blind-combi': 'living',
     'lock-dr700': 'entry', 'lock-l50': 'entry',
-    'mirror-bijung': 'mbath', 'mirror-square': 'mbath',
+    'mirror-bijung': 'bath', 'mirror-square': 'bath',
     'bath-set4': 'bath', 'bidet-novita': 'bath',
     'sensor-entry': 'entry', 'sensor-kitchen': 'kitchen', 'switch-aqara': 'entry'
   };
@@ -6758,10 +6693,10 @@
     'blind-combi':    { sp: ['living', 'master'], f: 'combi' },
     'lock-dr700':     { sp: ['entry'], f: 'lock', c: [42, 44, 48], light: 0 },
     'lock-l50':       { sp: ['entry'], f: 'lock', c: [92, 95, 100], light: 1 },
-    'mirror-bijung':  { sp: ['bath', 'mbath'], f: 'mirrorwave' },
-    'mirror-square':  { sp: ['bath', 'mbath'], f: 'mirrorsq' },
-    'bath-set4':      { sp: ['bath', 'mbath'], f: 'bathset' },
-    'bidet-novita':   { sp: ['bath', 'mbath'], f: 'bidet' },
+    'mirror-bijung':  { sp: ['bath', 'tub', 'shower'], f: 'mirrorwave' },
+    'mirror-square':  { sp: ['bath', 'tub', 'shower'], f: 'mirrorsq' },
+    'bath-set4':      { sp: ['bath', 'tub', 'shower'], f: 'bathset' },
+    'bidet-novita':   { sp: ['bath', 'tub', 'shower'], f: 'bidet' },
     'sensor-entry':   { sp: ['entry'], f: 'sensor' },
     'sensor-kitchen': { sp: ['kitchen'], f: 'ledstrip' },
     'switch-aqara':   { sp: ['entry'], f: 'swhub' }
@@ -7009,8 +6944,8 @@
 
     /* 비정형 LED 간접조명 거울 */
     mirrorwave: function (ctx, fx, sp) {
-      var x0 = sp === 'mbath' ? 96 : 700, x1 = sp === 'mbath' ? 352 : 1128;
-      var y0 = 16, y1 = sp === 'mbath' ? 292 : 298;
+      var x0 = sp === 'shower' ? 96 : 700, x1 = sp === 'shower' ? 352 : 1128;
+      var y0 = 16, y1 = sp === 'shower' ? 292 : 298;
       warmGlow(ctx, (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) * 0.62, '255,232,186', 0.34);
       ctx.save();
       ctx.shadowColor = 'rgba(255,226,170,0.9)';
@@ -7034,8 +6969,8 @@
       ctx.stroke();
     },
     mirrorsq: function (ctx, fx, sp) {
-      var x0 = sp === 'mbath' ? 100 : 704, x1 = sp === 'mbath' ? 350 : 1124;
-      var y0 = 20, y1 = sp === 'mbath' ? 288 : 292;
+      var x0 = sp === 'shower' ? 100 : 704, x1 = sp === 'shower' ? 350 : 1124;
+      var y0 = 20, y1 = sp === 'shower' ? 288 : 292;
       warmGlow(ctx, (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) * 0.66, '255,236,198', 0.3);
       ctx.save();
       ctx.shadowColor = 'rgba(255,230,180,0.95)';
@@ -7055,7 +6990,7 @@
 
     /* 욕실 액세서리 4품 — 수건걸이·휴지걸이·컵대·비누대 (무광 니켈) */
     bathset: function (ctx, fx, sp) {
-      var ox = sp === 'mbath' ? 408 : 1168, oy = sp === 'mbath' ? 190 : 372;
+      var ox = sp === 'shower' ? 408 : 1168, oy = sp === 'shower' ? 190 : 372;
       var mat = 'rgba(206,209,212,0.95)';
       ctx.save();
       ctx.strokeStyle = mat; ctx.lineWidth = 5; ctx.lineCap = 'round';
@@ -7081,13 +7016,13 @@
 
     /* 비데 — 변기 옆 조작판 + 시트 라인 */
     bidet: function (ctx, fx, sp) {
-      var x = sp === 'mbath' ? 742 : 1150, y = sp === 'mbath' ? 470 : 636;
+      var x = sp === 'shower' ? 742 : 1150, y = sp === 'shower' ? 470 : 636;
       ctx.save();
       ctx.shadowColor = 'rgba(0,0,0,0.35)'; ctx.shadowBlur = 8;
       var g = ctx.createLinearGradient(x, y, x + 40, y + 60);
       g.addColorStop(0, 'rgba(252,252,250,0.98)'); g.addColorStop(1, 'rgba(214,216,214,0.98)');
       ctx.fillStyle = g;
-      rr(ctx, x, y, sp === 'mbath' ? 26 : 44, sp === 'mbath' ? 46 : 62, 6); ctx.fill();
+      rr(ctx, x, y, sp === 'shower' ? 26 : 44, sp === 'shower' ? 46 : 62, 6); ctx.fill();
       ctx.restore();
       ctx.fillStyle = 'rgba(120,124,126,0.8)';
       for (var i = 0; i < 3; i++) {
@@ -7095,7 +7030,7 @@
       }
       ctx.strokeStyle = 'rgba(245,250,252,0.9)'; ctx.lineWidth = 3;
       ctx.beginPath();
-      if (sp === 'mbath') ctx.ellipse(672, 468, 58, 26, 0, Math.PI * 0.05, Math.PI * 0.95);
+      if (sp === 'shower') ctx.ellipse(672, 468, 58, 26, 0, Math.PI * 0.05, Math.PI * 0.95);
       else ctx.ellipse(1068, 604, 118, 52, 0, Math.PI * 0.06, Math.PI * 0.94);
       ctx.stroke();
     },
@@ -7152,7 +7087,7 @@
     var ctx = cv.getContext('2d');
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, cv.width, cv.height);
-    var sp = state.space, n = 0;
+    var sp = (state.space === 'bath') ? bathShot() : state.space, n = 0;
     if (state.view !== 'quote') {
       PROP_CATS.forEach(function (pc) {
         var it = propItem(pc.cat);
@@ -7183,12 +7118,11 @@
       '· 현관 | 중문 ' + r.midDoor.s + ' / 신발장 ' + r.shoeCab.s + ' / 타일 ' + r.entryTile.s + ' / 방화문 필름 ' + r.fireDoor.s,
       '· 필름 | ' + r.film.s + ' / 품번 ' + r.filmSpec.b + ' ' + r.filmSpec.n,
       '· 주방 | 구조 ' + kitchenObj().n + ' (' + kitchenObj().len + ') / 라인업 ' + r.brand.s + ' / 도어 ' + r.door.s + ' / 상판 ' + r.counter.s + ' / 주방벽 ' + r.kwall.s,
-      '· 거실욕실 | 타일 ' + r.tile.s + ' / 연계 ' + (r.tile.fx || '—') + ' / 도기·수전 ' + r.bathFix.s + ' / 줄눈 ' + r.bathJoint.s + ' / ' + (r.room ? r.room.n : '2칸'),
+      '· 욕실 (' + r.room.n + ') | 타일 ' + r.tile.s + ' / 연계 ' + (r.tile.fx || '—') + ' / 도기·수전 ' + r.bathFix.s + ' / 줄눈 ' + r.bathJoint.s + ' / 시안 ' + (state.bathRoom === '2' ? '샤워부스' : '욕조'),
       '· 안방 | 벽지 ' + r.mWall.s + ' / 마루 ' + r.mFloor.s + ' / 붙박이장 ' + r.mCloset.s + ' / 조명 ' + r.mLight.s,
       '· 방1 | 벽지 ' + r.r1.wall.s + ' / 마루 ' + r.r1.floor.s + ' / 붙박이장 ' + r.r1.closet.s + ' / 조명 ' + r.r1.light.s,
       (state.type === 'p10' ? '' : '· ' + (R2_NAME[state.r2Use] || '일반 침실') + ' (방2) | 벽지 ' + r.r2.wall.s + ' / 마루 ' + r.r2.floor.s + ' / 붙박이장 ' + r.r2.closet.s + ' / 조명 ' + r.r2.light.s + (state.r2Use === 'dress' ? ' / 시스템 행거·코너장 +' + (R2USE[state.type] || 0) + '만' : '')),
       (hasRoom3() ? '· 방3 (' + r.type.n + ') | 벽지 ' + r.r3.wall.s + ' / 마루 ' + r.r3.floor.s + ' / 붙박이장 ' + r.r3.closet.s + ' / 조명 ' + r.r3.light.s : ''),
-      (state.type === 'p10' ? '' : '· 안방욕실 | ' + r.mbScope.s + ' · 1칸 (거실욕실과 별도)'),
       '· 문손잡이 | ' + (state.doorHandle === 'keep' ? '기존 유지' : r.dh.s + ' · ' + r.doorCount + '틀 × ' + shortMan(r.dh.c)),
       '· 스위치·콘센트 | ' + (state.switchPlate === 'keep' ? '기존 유지 (표준 교체 포함)' : r.swp.s + ' · ' + r.swPoints + '포인트 × ' + shortMan(r.swp.c)),
       '· 철거 | ' + (DEMOL[state.demol] || DEMOL.full).n + ' · ' + (DEMOL[state.demol] || DEMOL.full).s,
@@ -7254,7 +7188,6 @@
 
   function setView(v) {
     if (v === 'room3' && !hasRoom3()) return;
-    if (v === 'mbath' && state.type === 'p10') return;
     var prev = state.view;
     state.view = v;
     if (v === 'props') {
@@ -7275,7 +7208,6 @@
 
     var tabEl = document.querySelector('.tab[data-tab="' + v + '"]');
     if (tabEl) scrollTabIntoView(tabEl);
-    if (v === 'mbath') openCardGroup('mbScope');
     if (v === 'props') openCardGroup(ORDER.props[0]);
 
     if (prev !== v) {
@@ -7331,8 +7263,6 @@
     var tt = TYPES[type] ? type : 'p30';
     var over = { type: tt, struct: 'pan' };
     Object.keys(c.set).forEach(function (k) {
-      // 18평는 원룸형이라 거실욕실이 1칸 고정 — 컨셉의 2칸 값이 덮어쓰지 않게 한다
-      if (k === 'bathRoom' && TYPES[tt].bath) return;
       over[k] = c.set[k];
     });
     return calcWith(over).grand;
@@ -7539,7 +7469,6 @@
       var tb = document.querySelector('.tab[data-tab="' + back + '"]');
       v = (tb && !tb.hidden) ? back : (state.view || 'living');
       if (v === 'room3' && !hasRoom3()) v = 'living';
-      if (v === 'mbath' && state.type === 'p10') v = 'bath';
     }
     setView(v);
     document.dispatchEvent(new CustomEvent('miri-enter', { detail: { from: kind || 'pick' } }));
@@ -7557,8 +7486,6 @@
     if (state.struct !== st) { state.struct = st; save('struct', st); }
     var map = {};
     Object.keys(c.set).forEach(function (k) {
-      // 18평는 원룸형이라 욕실 1칸 고정 — 2칸 값을 들여보내지 않는다
-      if (k === 'bathRoom' && typeObj().bath) return;
       map[k] = c.set[k];
     });
     setStateMap(map);
@@ -7611,7 +7538,6 @@
     fireDoor:  { label: '방화문에 적용 중',    dir: 'mid',  code: 'FIRE DOOR' },
     mCloset:   { label: '붙박이장에 적용 중',  dir: 'mid',  code: 'CLOSET' },
     mLight:    { label: '방 조명에 적용 중',   dir: 'up',   code: 'LIGHTING' },
-    mbScope:   { label: '안방욕실에 적용 중',  dir: 'mid',  code: 'MASTER BATH' },
     bathRoom:  { label: '욕실 수에 적용 중',   dir: 'mid',  code: 'BATH ROOMS' },
     doorHandle:{ label: '방문 손잡이에 적용 중', dir: 'mid', code: 'DOOR HANDLE' },
     switchPlate:{ label: '스위치·콘센트에 적용 중', dir: 'mid', code: 'SWITCH & SOCKET' }
@@ -7637,7 +7563,6 @@
     // 소품 탭은 방을 빌려 보여 주므로 공간이 아니라 탭 기준으로 소품 7종을 먼저 인정한다
     if (state.view === 'props') return PROP_CATS.map(function (pc) { return pc.cat; });
     if (space === 'bath') return ['bathTile', 'bathFix', 'bathJoint', 'bathRoom'];
-    if (space === 'mbath') return ['mbScope'];
     if (space === 'entry') return ['midDoor', 'shoeCab', 'entryTile', 'fireDoor'];
     if (space === 'master') return ['mWall', 'mFloor', 'mCloset', 'mLight'];
     if (isRoom(space)) { var rk = roomPrefix(space); return [rk + 'Wall', rk + 'Floor', rk + 'Closet', rk + 'Light']; }
@@ -7646,7 +7571,6 @@
   }
   function loupeDefaultCat(space) {
     if (space === 'bath') return 'bathTile';
-    if (space === 'mbath') return 'mbScope';
     if (space === 'entry') return 'midDoor';
     if (space === 'master') return 'mWall';
     if (isRoom(space)) return roomPrefix(space) + 'Wall';
@@ -7715,8 +7639,6 @@
   }
 
   function setOption(cat, val) {
-    // 18평는 원룸형이라 거실욕실이 1칸 고정 — 2칸을 눌러도 바뀌지 않는다
-    if (cat === 'bathRoom' && typeObj().bath && val !== typeObj().bath) return;
     var same = state[cat] === val;
     if (!same) {
       state[cat] = val;
@@ -7761,8 +7683,6 @@
     state.kitchen = KIT_DEFAULT[t] || 'l'; save('kitchen', state.kitchen);
     // 18평는 원룸·소형 투룸이라 방2 탭을 쓰지 않는다
     if (state.type === 'p10' && state.view === 'room2') { setView('room1'); return; }
-    if (state.type === 'p10' && state.view === 'mbath') { setView('bath'); return; }
-    if (state.type === 'p10' && state.propsPrev === 'mbath') { state.propsPrev = 'bath'; }
     if (!hasRoom3() && state.view === 'room3') { setView(state.type === 'p10' ? 'room1' : 'room2'); return; }
     render(); preloadSpace(state.space);
   }
@@ -7811,7 +7731,6 @@
     // 평형(state.type)·구조(state.struct)는 그대로 둔다 — 자재·옵션·연결 조건만 기본값으로
     if (state.view === 'room3' && !hasRoom3()) { state.view = 'room2'; state.space = 'room2'; }
     if (state.view === 'room2' && state.type === 'p10') { state.view = 'room1'; state.space = 'room1'; }
-    if (state.view === 'mbath' && state.type === 'p10') { state.view = 'bath'; state.space = 'bath'; }
     buildRoomCards();
     state.mode = DEF_CONNECT.mode; save('reqMode', state.mode);
     state.area = DEF_CONNECT.area; save('reqArea', state.area);
@@ -7994,7 +7913,7 @@
   function spaceImgPath(space) {
     var cc0 = conceptCut(space);
     if (cc0) return cc0;
-    if (space === 'bath' || space === 'mbath') return bathImgPath(space);
+    if (space === 'bath') return bathImgPath(space);
     if (space === 'entry') return entryImgPath();
     if (space === 'master' || isRoom(space)) return roomImgPath(space);
     if (space === 'kitchen') return kitchenImgPath();
@@ -8141,8 +8060,7 @@
     // 18평는 원룸형이라 방2 컷을 넣지 않는다
     if (state.type !== 'p10') list.push({ sc: 'room2', en: 'ROOM 2', kr: '방 2' });
     if (hasRoom3()) list.push({ sc: 'room3', en: 'ROOM 3', kr: '방 3' });
-    list.push({ sc: 'bath',  en: 'BATH',   kr: '거실욕실' });
-    if (state.type !== 'p10') list.push({ sc: 'mbath', en: 'M.BATH', kr: '안방욕실' });
+    list.push({ sc: 'bath',  en: 'BATH',   kr: '욕실' });
     return list;
   }
 
@@ -8161,8 +8079,7 @@
     if (sc === 'room1') return roomWallName(r.r1.wall, r) + ' · ' + closetLabel(r.r1.closet);
     if (sc === 'room2') return roomWallName(r.r2.wall, r) + ' · ' + closetLabel(r.r2.closet);
     if (sc === 'room3') return r.r3 ? (roomWallName(r.r3.wall, r) + ' · ' + closetLabel(r.r3.closet)) : '';
-    if (sc === 'mbath') return r.mbScope.n + ' · ' + r.bathJoint.n;
-    if (sc === 'bath') return r.tile.n + ' · ' + r.bathFix.n;
+    if (sc === 'bath') return r.tile.n + ' · ' + r.bathFix.n + ' · ' + r.room.n;
     return r.wall.n + ' · ' + r.floor.n;
   }
 
@@ -8230,6 +8147,7 @@
   function propOnCanvas(ctx, sp, dx, dy, dw, dh, ax, ay) {
     var SW = 1280, SH = 720;
     var s = Math.max(dw / SW, dh / SH);
+    var vsp = (sp === 'bath') ? bathShot() : sp;
     var ox = dx + (dw - SW * s) * (ax === undefined ? 0.5 : ax);
     var oy = dy + (dh - SH * s) * (ay === undefined ? 0.5 : ay);
     ctx.save();
@@ -8238,10 +8156,10 @@
     ctx.scale(s, s);
     PROP_CATS.forEach(function (pc) {
       var it = propItem(pc.cat); if (!it) return;
-      var fx = PROP_FX[it.id]; if (!fx || fx.sp.indexOf(sp) < 0) return;
+      var fx = PROP_FX[it.id]; if (!fx || fx.sp.indexOf(vsp) < 0) return;
       var fn = PROP_DRAW[fx.f]; if (!fn) return;
       ctx.save();
-      try { fn(ctx, fx, sp, it); } catch (e) {}
+      try { fn(ctx, fx, vsp, it); } catch (e) {}
       ctx.restore();
     });
     ctx.restore();
@@ -8370,7 +8288,7 @@
       ['벽지', r.wall.cd + ' ' + r.wall.n],
       ['바닥', r.floor.cd + ' ' + r.floor.n],
       ['주방', r.brand.n + ' · ' + r.counter.n],
-      ['욕실', r.tile.cd + ' · ' + r.bathFix.n + ' · ' + r.mbScope.n],
+      ['욕실 ' + r.room.n, r.tile.cd + ' · ' + r.bathFix.n + ' · ' + r.bathJoint.n],
       ['하드·소품', r.dh.n + ' · ' + r.swp.n + ' · ' + (r.propSum ? shortMan(r.propSum) : '소품 없음')]
     ];
     // 라벨 폭을 실제로 재서 값 열을 그 뒤로 밀어 둔다(하드·소품처럼 긴 라벨이 값과 붙지 않게)
@@ -8467,7 +8385,7 @@
       ['주방', kitchenObj().n + ' ' + kitchenObj().len + ' · ' + r.brand.n + ' · ' + r.counter.n],
       ['주방 상세', r.door.n + ' · ' + r.kwall.n],
       ['필름 마감', r.film.n + ' · ' + r.filmSpec.cd + ' ' + r.filmSpec.n],
-      ['거실욕실', r.tile.cd + ' ' + r.tile.n + ' · ' + r.bathFix.n + ' · ' + r.bathJoint.n],
+      ['욕실 (' + r.room.n + ')', r.tile.cd + ' ' + r.tile.n + ' · ' + r.bathFix.n + ' · ' + r.bathJoint.n],
       ['안방', r.mWall.n + ' · ' + r.mFloor.n + ' · ' + r.mCloset.n + ' · ' + r.mLight.n],
       ['방 1', r.r1.wall.n + ' · ' + r.r1.floor.n + ' · ' + r.r1.closet.n + ' · ' + r.r1.light.n]
     ];
@@ -8478,7 +8396,6 @@
     if (hasRoom3() && r.r3) {
       specs.push(['방 3 (' + r.type.n + ')', r.r3.wall.n + ' · ' + r.r3.floor.n + ' · ' + r.r3.closet.n + ' · ' + r.r3.light.n]);
     }
-    specs.push(['안방욕실', r.mbScope.n + ' · 1칸']);
     specs.push(['문손잡이', r.dh.n]);
     specs.push(['스위치·콘센트', r.swp.n]);
     specs.push(['인테리어 소품', r.propNames]);
@@ -8832,7 +8749,8 @@
       ['조명', l ? l.n : '—', ''],
       ['주방 구조', kitchenObj().n + ' · ' + kitchenObj().len, ''],
       ['주방', b ? b.n + ' · ' + (c ? c.n : '') : '—', ''],
-      ['문', d ? d.n + (md ? ' · ' + md.n : '') : '—', '']
+      ['문', d ? d.n + (md ? ' · ' + md.n : '') : '—', ''],
+      ['욕실', r.tile.n + ' · ' + r.bathFix.n + ' · ' + r.bathJoint.n + ' · ' + r.room.n + ' (' + (state.bathRoom === '2' ? '샤워부스 컷' : '욕조 컷') + ')', '']
     ];
     if (state.type !== 'p10') rows.push(['방2 용도', (R2_NAME[state.r2Use] || '일반 침실') + (state.r2Use === 'dress' ? ' · 시스템 행거 +' + (R2USE[state.type] || 0) + '만' : ''), '']);
     rows.push(['추가 옵션', ['sash', 'aircon', 'balcony'].filter(function (k) { return on(k); }).map(function (k) { return OPT_LABEL[k].n; }).join(' · ') || '없음', '']);
@@ -8926,9 +8844,16 @@
     var bcount = t.closest('[data-bath-count]');
     if (bcount) {
       var want2 = bcount.getAttribute('data-bath-count') === '2';
-      if (want2 && state.mbScope === 'keep') { state.mbScope = 'full'; save('mbScope', 'full'); }
-      if (!want2 && state.mbScope !== 'keep') { state.mbScope = 'keep'; save('mbScope', 'keep'); }
+      var nv = want2 ? '2' : '1';
+      if (state.bathRoom !== nv) {
+        state.bathRoom = nv;
+        save('bathRoom', nv);
+        // 돋보기 샘플도 방금 고른 칸수로 — 1칸/2칸 안내가 시안 위에 같이 뜬다
+        loupeSel = { cat: 'bathRoom', val: nv };
+        loupeClosed = false;
+      }
       render();
+      preloadSpace('bath');
       return;
     }
 
@@ -9039,7 +8964,7 @@
     /* 평형 선택 화면 · 하이엔드 컨시어지 */
     if (t.closest('#pickHeel')) { openHeel(); return; }
     if (t.closest('#pickBack')) { closePick(); return; }
-    if (t.closest('.plate')) { openPick('badge'); return; }
+    if (t.closest('.plate') || t.closest('#plateChg')) { openPick('badge'); return; }
     var hs = t.closest('[data-heel-scale]');
     if (hs) { heelSel.scale = hs.getAttribute('data-heel-scale'); renderHeel(); return; }
     var hi = t.closest('[data-heel-item]');
