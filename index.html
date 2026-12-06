@@ -1345,10 +1345,10 @@
 
   /* ══════════════ 내집 구경하기 카드 ══════════════ */
   .card-sheet { max-width: 452px; }
-  .card-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 10px 0 0; }
+  .card-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin: 10px 0 0; }
   .card-tab {
-    padding: 8px 10px; font-size: 11px; font-weight: 700; text-align: center;
-    border: 1px solid #2b2e35; background: #131519; color: #8c929c;
+    padding: 8px 4px; font-size: 10.5px; line-height: 1.25; font-weight: 700; text-align: center;
+    border: 1px solid #2b2e35; background: #131519; color: #8c929c; letter-spacing: -0.02em;
   }
   .card-tab[aria-selected="true"] {
     border-color: var(--y); background: rgba(255,192,0,0.12); color: var(--y);
@@ -1356,6 +1356,81 @@
   .card-preview { display: block; margin: 9px 0 0; border: 1px solid #2a2d33; background: #08090b; }
   .card-preview img { display: block; width: 100%; height: auto; }
   .card-note { margin: 8px 0 10px; font-size: 9px; line-height: 1.5; color: #7c818a; text-align: center; }
+
+  /* ── 로딩 브릿지 — 버튼을 누르면 약 2초 먼저 뜨는 화면. 광고/스폰서 슬롯이 여기에 들어간다.
+        실제 광고는 #cardLoading 안의 #adSlot(.ad-stage)만 교체하면 된다. ── */
+  .card-loading { margin: 9px 0 0; padding: 9px 9px 11px; background: #08090b; border: 1px solid #2a2d33; }
+  .ad-slot {
+    border: 1px dashed #3b3f47; padding: 7px 8px 8px;
+    background: linear-gradient(135deg,#12141a 0%,#0b0c0f 55%,#0f1116 100%);
+  }
+  .ad-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .ad-tag { font-family: 'Barlow Condensed','Pretendard',sans-serif; font-size: 8px; letter-spacing: 0.24em; color: #6d737c; }
+  .ad-badge { font-family: 'Barlow Condensed','Pretendard',sans-serif; font-size: 8px; letter-spacing: 0.14em; color: #0b0c0e; background: rgba(255,192,0,0.86); padding: 2px 5px; }
+  .ad-stage {
+    position: relative; margin-top: 7px; min-height: 94px; overflow: hidden;
+    border: 1px solid #24272e;
+    background:
+      radial-gradient(120% 140% at 88% 0%, rgba(255,192,0,0.18), rgba(255,192,0,0) 58%),
+      linear-gradient(120deg,#171a21 0%,#0d0f13 70%);
+    display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 4px;
+    padding: 11px 12px;
+  }
+  .ad-stage::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(100deg, rgba(255,255,255,0) 35%, rgba(255,255,255,0.07) 50%, rgba(255,255,255,0) 65%);
+    transform: translateX(-100%); animation: adSweep 2.6s linear infinite;
+  }
+  @keyframes adSweep { to { transform: translateX(100%); } }
+  .ad-mark {
+    position: absolute; right: 9px; bottom: 4px; font-family: 'Barlow Condensed','Pretendard',sans-serif;
+    font-size: 32px; font-weight: 700; letter-spacing: 0.16em; color: rgba(255,255,255,0.07);
+  }
+  .ad-copy { position: relative; z-index: 1; }
+  .ad-copy b { display: block; font-size: 11.5px; font-weight: 800; color: #f2f4f7; letter-spacing: -0.02em; }
+  .ad-copy span { display: block; margin-top: 3px; font-size: 9px; line-height: 1.5; color: #8d939d; letter-spacing: -0.01em; }
+  .ad-cta {
+    position: relative; z-index: 1; margin-top: 4px; padding: 2px 6px;
+    font-family: 'Barlow Condensed','Pretendard',sans-serif; font-size: 8.5px; letter-spacing: 0.1em;
+    color: var(--y); border: 1px solid rgba(255,192,0,0.4);
+  }
+  .load-bar { position: relative; height: 3px; margin: 11px 0 7px; background: #1c1f25; overflow: hidden; }
+  .load-bar i {
+    display: block; height: 100%; width: 3%;
+    background: linear-gradient(90deg,#ffc000,#ffe082); box-shadow: 0 0 10px rgba(255,192,0,0.5);
+  }
+  .load-row { display: flex; align-items: center; gap: 7px; }
+  .load-row b { font-family: 'Barlow Condensed','Pretendard',sans-serif; font-size: 12px; letter-spacing: 0.04em; color: var(--y); min-width: 32px; }
+  .load-row span { min-width: 0; font-size: 9.5px; color: #9aa0a8; letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .load-status { margin: 5px 0 0; font-size: 9px; line-height: 1.5; color: #6f757e; letter-spacing: -0.01em; }
+
+  /* ── 3D 구현하기 준비 화면 ── */
+  .card3d {
+    margin: 9px 0 0; padding: 12px 12px 13px; border: 1px solid #2a2d33;
+    background: radial-gradient(120% 100% at 50% 0%, #16191f 0%, #08090b 72%);
+  }
+  .c3d-orb { width: 60px; height: 60px; margin: 1px auto 9px; perspective: 240px; }
+  .c3d-cube { position: relative; width: 60px; height: 60px; transform-style: preserve-3d; animation: c3dspin 9s linear infinite; }
+  .c3d-cube i { position: absolute; inset: 0; border: 1px solid rgba(255,192,0,0.42); background: rgba(255,192,0,0.045); }
+  .c3d-cube i:nth-child(1) { transform: translateZ(30px); }
+  .c3d-cube i:nth-child(2) { transform: rotateY(180deg) translateZ(30px); }
+  .c3d-cube i:nth-child(3) { transform: rotateY(90deg) translateZ(30px); }
+  .c3d-cube i:nth-child(4) { transform: rotateY(-90deg) translateZ(30px); }
+  .c3d-cube i:nth-child(5) { transform: rotateX(90deg) translateZ(30px); }
+  .c3d-cube i:nth-child(6) { transform: rotateX(-90deg) translateZ(30px); }
+  @keyframes c3dspin { from { transform: rotateX(-20deg) rotateY(0deg); } to { transform: rotateX(-20deg) rotateY(360deg); } }
+  .c3d-title { display: block; text-align: center; font-size: 13px; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+  .c3d-sub { display: block; margin-top: 4px; text-align: center; font-size: 9px; line-height: 1.55; color: #8d939d; letter-spacing: -0.01em; }
+  .c3d-rows { margin: 11px 0 0; border-top: 1px solid var(--line-2); }
+  .c3d-row { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line-2); }
+  .c3d-row dt { font-size: 9px; color: #6d727b; }
+  .c3d-row dd { margin: 0; font-size: 10px; line-height: 1.5; color: #e2e5e9; letter-spacing: -0.01em; }
+  .c3d-row.is-sum dd { color: var(--y); font-weight: 800; }
+  .c3d-engine { margin-top: 11px; padding: 10px 11px; border: 1px solid rgba(255,192,0,0.28); background: rgba(255,192,0,0.05); text-align: center; }
+  .c3d-engine b { display: block; font-size: 10.5px; font-weight: 800; color: var(--y); letter-spacing: -0.01em; }
+  .c3d-engine p { margin: 4px 0 0; font-size: 9px; line-height: 1.5; color: #a9afb8; }
+  .c3d-link { display: inline-block; margin-top: 8px; padding: 5px 10px; font-size: 9.5px; font-weight: 800; color: #0b0c0e; background: var(--y); text-decoration: none; }
+
   .cardbtn {
     display: flex; align-items: center; gap: 11px; width: 100%; margin-top: 10px; padding: 13px 13px;
     border: 1px solid rgba(255,192,0,0.42); text-align: left;
@@ -2069,9 +2144,51 @@
     <div class="card-tabs" role="tablist">
       <button type="button" class="card-tab" data-card-tab="photo" aria-selected="true">전 공간 룩북</button>
       <button type="button" class="card-tab" data-card-tab="spec" aria-selected="false">전체 스펙 · 견적표</button>
+      <button type="button" class="card-tab" data-card-tab="3d" aria-selected="false">3D 구현하기</button>
     </div>
-    <div class="card-preview"><img id="cardImg" alt="내집 구경하기 시안 카드"></div>
+
+    <!-- ── 로딩 브릿지 — 위 버튼을 누르면 약 2초 먼저 이 화면이 뜬다.
+         광고/스폰서 슬롯: #adSlot (data-ad-slot="card-loading").
+         실제 광고(자재 브랜드 배너·동영상)는 .ad-stage 안쪽 SPONSOR CREATIVE 구간만 교체하면 된다. ── -->
+    <div class="card-loading" id="cardLoading" hidden aria-live="polite">
+      <div class="ad-slot" id="adSlot" data-ad-slot="card-loading">
+        <div class="ad-top">
+          <span class="ad-tag">AD · SPONSOR SLOT</span>
+          <span class="ad-badge">SPONSORED</span>
+        </div>
+        <div class="ad-stage">
+          <span class="ad-mark" aria-hidden="true">MIRI</span>
+          <div class="ad-copy">
+            <b>스폰서 영역 · 자재 브랜드 광고 탑재 예정</b>
+            <span>벽지 · 마루 · 주방 브랜드의 배너나 짧은 영상이 이 자리에 들어갑니다.</span>
+          </div>
+          <span class="ad-cta">광고 문의 @miri_house</span>
+        </div>
+      </div>
+      <div class="load-bar"><i id="cardBar"></i></div>
+      <div class="load-row">
+        <b id="cardLoadPct">0%</b>
+        <span id="cardLoadStep">시안을 준비하는 중</span>
+      </div>
+      <p class="load-status" id="cardLoadStatus"></p>
+    </div>
+
+    <div class="card-preview" id="cardPreview"><img id="cardImg" alt="내집 구경하기 시안 카드"></div>
     <canvas id="cardCanvas" width="1080" height="1920" style="display:none" aria-hidden="true"></canvas>
+
+    <!-- ── 3D 구현하기 준비 화면 ── -->
+    <div class="card3d" id="card3d" hidden>
+      <div class="c3d-orb" aria-hidden="true"><div class="c3d-cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <b class="c3d-title">선택한 스펙 기반 3D 공간 생성</b>
+      <span class="c3d-sub">지금 고른 조합을 그대로 3D 씬으로 옮겨 방을 돌려 보는 화면입니다.</span>
+      <dl class="c3d-rows" id="c3dRows"></dl>
+      <div class="c3d-engine">
+        <b>3D 구현 엔진 연결 준비 중</b>
+        <p>추후 원클릭 3D 뷰어 · AI 렌더링 오픈 예정</p>
+        <a class="c3d-link" href="prompt:미리하우스 3D 구현 먼저 열리면 알려줘">먼저 열리면 알려줘 →</a>
+      </div>
+    </div>
+
     <p class="card-note" id="cardNote">이미지를 길게 눌러 저장할 수도 있어요. (1080×1920 JPG)</p>
     <div class="sheet-actions">
       <a class="sheet-pick" id="cardSave" href="#" download="miri-house.jpg" style="display:flex;align-items:center;justify-content:center;text-decoration:none">이미지 저장하기</a>
@@ -7189,6 +7306,17 @@
   var cardTab = 'photo';
   var filterSupport = null;
 
+  /* ── 로딩 브릿지(광고/스폰서 슬롯) 상태 — 버튼을 누르면 이 시간만큼 광고 슬롯이 먼저 노출된다.
+       실제 광고 단가·노출 길이를 바꿀 때는 CARD_LOAD_MS 값만 조정하면 된다. */
+  var cardLoad = { token: 0, minDone: false, ready: false, revealed: false };
+  var cardLoadTimer = null, cardLoadTick = null;
+  var CARD_LOAD_MS = { photo: 1900, spec: 2000, '3d': 1900 };
+  var CARD_LOAD_STEPS = {
+    photo: ['거실 히어로 컷을 고르는 중', '전 공간 시안을 합성하는 중', 'MIRI HOUSE 룩북을 조판하는 중'],
+    spec: ['선택한 자재·시세를 대조하는 중', '공정별 견적을 계산하는 중', '견적표를 조판하는 중'],
+    '3d': ['선택 스펙을 3D 씬으로 변환하는 중', '자재 텍스처를 매핑하는 중', '3D 뷰어 연결을 준비하는 중']
+  };
+
   function supportsFilter(ctx) {
     if (filterSupport === null) {
       try { ctx.filter = 'none'; filterSupport = (ctx.filter === 'none'); } catch (e) { filterSupport = false; }
@@ -7427,7 +7555,7 @@
     var regions = entry.regions;
     var tex = filmTexOf(state.filmSpec);
     if (!tex || !tex.ready) {
-      if (tex && tex.queue) tex.queue.push(function () { renderCardCanvas(); });
+      if (tex && tex.queue) tex.queue.push(scheduleCardRedraw);
       return;
     }
     drawFilmOverlay(ctx, img, regions, tex, dx, dy, dw, dh, ax, ay, entry.kind);
@@ -7810,9 +7938,13 @@
     applyCardUrl(cardSheetUrl);
   }
 
-  function renderCardCanvas() {
+  /* token 을 주면 그 로딩 회차용 렌더 — 끝나는 대로 로딩 화면을 걷어낸다.
+     token 없이(질감·필름 텍스처가 늦게 도착했을 때) 부르면 조용히 다시 그리기만 한다. */
+  function renderCardCanvas(token) {
     var sheet = $('cardSheet'), cv = $('cardCanvas');
     if (!sheet || !cv) return;
+    var live = (typeof token === 'number');
+    if (live && token !== cardLoad.token) return;
     syncCardTabs();
     var img = $('cardImg');
     if (img) { img.removeAttribute('src'); }
@@ -7826,6 +7958,15 @@
     var note = $('cardNote');
     if (note) note.textContent = '이미지를 그리는 중이에요…';
 
+    function finish() {
+      finalizeCanvasUrl(sheet, cv);
+      if (live && token === cardLoad.token) { cardLoad.ready = true; maybeRevealCard(token); }
+    }
+    function fail() {
+      applyCardUrl('');
+      if (live && token === cardLoad.token) { cardLoad.ready = true; maybeRevealCard(token); }
+    }
+
     var r = calc();
     if (cardTab === 'spec') {
       cv.width = 1080; cv.height = 1480;
@@ -7834,10 +7975,10 @@
       try {
         drawSpecCard(ctxS, cv.width, cv.height, r);
       } catch (e) {
-        applyCardUrl('');
+        fail();
         return;
       }
-      finalizeCanvasUrl(sheet, cv);
+      finish();
       return;
     }
 
@@ -7850,7 +7991,8 @@
     var paths = ['living'].concat(spaces.map(function (sp) { return sp.sc; })).map(spaceImgPath);
 
     loadImages(paths, function (imgs) {
-      if (sheet.hidden || cardTab !== 'photo') return;
+      if (live ? token !== cardLoad.token
+               : (sheet.hidden || cardTab !== 'photo' || cardTab === '3d')) return;
       // 주방 칸은 실제 고른 자재를 칠한 컷으로 그린다
       try {
         var kIdx = -1;
@@ -7860,11 +8002,25 @@
       try {
         drawCard(ctx, cv.width, cv.height, r, imgs, spaces);
       } catch (e) {
-        applyCardUrl('');
+        fail();
         return;
       }
-      finalizeCanvasUrl(sheet, cv);
+      finish();
     });
+  }
+
+  function scheduleCardRedraw() {
+    var sheet = $('cardSheet');
+    if (!sheet || sheet.hidden) return;
+    if (cardTab === '3d') return;
+    renderCardCanvas();
+  }
+
+  function syncCardTitle() {
+    var t = $('cardTitle');
+    if (!t) return;
+    t.textContent = cardTab === '3d' ? '3D 구현하기 · 준비 화면'
+      : (cardTab === 'spec' ? '전체 스펙 · 견적표' : '전 공간 룩북 · 스펙 카드');
   }
 
   var kitchenPaintedCache = {};
@@ -7893,20 +8049,142 @@
     return flat;
   }
 
+  /* ═══════════ 8c-2. 로딩 브릿지 — 광고/스폰서 슬롯 ═══════════ */
+
+  function escHTML(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /* 지금 고른 평형·구조·벽지·마루 한 줄 — 로딩 화면의 안내 문구 */
+  function cardSpecLine() {
+    var T = typeObj(), S = structObj();
+    var w = DATA.wall[state.wall], f = DATA.floor[state.floor];
+    return T.n + ' ' + T.area + ' · ' + S.n + (w ? ' · ' + w.n : '') + (f ? ' · ' + f.n : '');
+  }
+
+  function cardStage(stage) {
+    var load = $('cardLoading'), prev = $('cardPreview'), three = $('card3d'),
+        note = $('cardNote'), save = $('cardSave');
+    if (load) load.hidden = stage !== 'loading';
+    if (prev) prev.hidden = stage !== 'preview';
+    if (three) three.hidden = stage !== '3d';
+    if (note) note.hidden = stage !== 'preview';
+    if (save) save.hidden = stage !== 'preview';
+  }
+
+  function cardLoadReset() {
+    if (cardLoadTimer) { clearTimeout(cardLoadTimer); cardLoadTimer = null; }
+    if (cardLoadTick) { clearInterval(cardLoadTick); cardLoadTick = null; }
+    cardLoad.minDone = false; cardLoad.ready = false; cardLoad.revealed = false;
+  }
+
+  function maybeRevealCard(token) {
+    if (token !== cardLoad.token || cardLoad.revealed) return;
+    if (!cardLoad.minDone || !cardLoad.ready) return;
+    cardLoad.revealed = true;
+    if (cardLoadTick) { clearInterval(cardLoadTick); cardLoadTick = null; }
+    if (cardTab === '3d') {
+      render3dPanel();
+      cardStage('3d');
+    } else {
+      cardStage('preview');
+    }
+  }
+
+  function startCardLoad(tab) {
+    var sheet = $('cardSheet');
+    if (!sheet || sheet.hidden) return;
+    tab = (tab === 'spec') ? 'spec' : (tab === '3d' ? '3d' : 'photo');
+    cardTab = tab;
+    var token = ++cardLoad.token;
+    cardLoadReset();
+    syncCardTabs();
+    syncCardTitle();
+
+    var ms = CARD_LOAD_MS[tab] || 1900;
+    var steps = CARD_LOAD_STEPS[tab] || CARD_LOAD_STEPS.photo;
+    var bar = $('cardBar'), pct = $('cardLoadPct'), step = $('cardLoadStep'), status = $('cardLoadStatus');
+    if (status) {
+      status.textContent = (tab === '3d' ? '3D 씬 생성 준비 · ' : '생성 중 · ') + cardSpecLine();
+    }
+    if (step) step.textContent = steps[0];
+    if (pct) pct.textContent = '0%';
+    if (bar) { bar.style.transition = 'none'; bar.style.width = '3%'; }
+    cardStage('loading');
+
+    requestAnimationFrame(function () {
+      if (token !== cardLoad.token || !bar) return;
+      bar.style.transition = 'width ' + ms + 'ms linear';
+      bar.style.width = '100%';
+    });
+
+    var t0 = Date.now();
+    cardLoadTick = setInterval(function () {
+      if (token !== cardLoad.token) return;
+      var p = Math.min(0.97, (Date.now() - t0) / ms);
+      if (pct) pct.textContent = Math.round(p * 100) + '%';
+      if (step) step.textContent = steps[Math.min(steps.length - 1, Math.floor(p * steps.length))];
+    }, 90);
+
+    cardLoadTimer = setTimeout(function () {
+      if (token !== cardLoad.token) return;
+      cardLoad.minDone = true;
+      if (pct) pct.textContent = '100%';
+      if (step) step.textContent = tab === '3d' ? '3D 뷰어 준비 완료' : '조판 완료';
+      maybeRevealCard(token);
+    }, ms);
+
+    if (tab === '3d') {
+      // 이번 단계에는 3D 엔진이 없다 — 스펙 요약만 준비해 두고 타이머 뒤에 공개한다
+      cardLoad.ready = true;
+      return;
+    }
+    renderCardCanvas(token);
+  }
+
+  /* 3D 준비 화면 — 지금 고른 스펙을 그대로 요약한다 */
+  function build3dRows() {
+    var T = typeObj(), S = structObj(), r = calc();
+    var w = DATA.wall[state.wall], f = DATA.floor[state.floor], b = DATA.brand[state.brand],
+        c = DATA.counter[state.counter], d = DATA.door[state.door], md = DATA.midDoor[state.midDoor],
+        art = DATA.art[state.art], l = DATA.light[state.light];
+    return [
+      ['평형', T.n + ' · ' + T.area, ''],
+      ['구조', S.n, ''],
+      ['벽지', (w ? w.n : '—') + (art && state.art !== 'paper' ? ' + ' + art.n : ''), ''],
+      ['마루', f ? f.n : '—', ''],
+      ['조명', l ? l.n : '—', ''],
+      ['주방', b ? b.n + ' · ' + (c ? c.n : '') : '—', ''],
+      ['문', d ? d.n + (md ? ' · ' + md.n : '') : '—', ''],
+      ['소품', propNames(' · '), ''],
+      ['견적', won(r.grand) + '만원 · ' + (on('vat') ? 'VAT 포함' : 'VAT 별도'), 'is-sum']
+    ];
+  }
+
+  function render3dPanel() {
+    var dl = $('c3dRows');
+    if (!dl) return;
+    dl.innerHTML = build3dRows().map(function (row) {
+      return '<div class="c3d-row ' + row[2] + '"><dt>' + escHTML(row[0]) + '</dt><dd>' + escHTML(row[1]) + '</dd></div>';
+    }).join('');
+  }
+
   function openCard(tab) {
     var sheet = $('cardSheet');
     if (!sheet) return;
-    cardTab = tab === 'spec' ? 'spec' : 'photo';
     sheet.hidden = false;
     document.body.classList.add('sheet-open');
     var card = sheet.querySelector('.sheet-card');
     if (card) card.scrollTop = 0;
-    renderCardCanvas();
+    startCardLoad(tab === 'spec' ? 'spec' : (tab === '3d' ? '3d' : 'photo'));
   }
 
   function closeCard() {
     var el = $('cardSheet');
     if (!el || el.hidden) return;
+    cardLoad.token++;
+    cardLoadReset();
     el.hidden = true;
     document.body.classList.remove('sheet-open');
     revokeCardUrl();
@@ -8124,7 +8402,7 @@
     var ctab = t.closest('[data-card-tab]');
     if (ctab) {
       var nt = ctab.getAttribute('data-card-tab');
-      if (nt && nt !== cardTab) { cardTab = nt; renderCardCanvas(); }
+      if (nt && nt !== cardTab) startCardLoad(nt);
       return;
     }
     if (t.closest('[data-card-close]')) { closeCard(); return; }
