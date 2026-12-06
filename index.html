@@ -115,6 +115,7 @@
 
   /* brand plate — 배지 자체가 '평형 선택' 버튼이다 (어느 탭에서든 왼쪽 위를 누르면 Step 1로) */
   .plate {
+    --mark-w: 23px; --mark-gap: 7px;
     position: absolute; top: 10px; left: 10px; z-index: 3;
     display: block; margin: 0;
     padding: 5px 7px 5px 6px;
@@ -129,19 +130,20 @@
   .plate:hover { border-color: rgba(255,192,0,0.48); background: rgba(8,9,11,0.8); }
   .plate:active { transform: scale(0.985); border-color: rgba(255,192,0,0.72); }
   .plate:focus-visible { outline: 1px solid var(--y); outline-offset: 2px; }
-  .plate-top { display: flex; align-items: center; gap: 7px; }
-  /* 배지 오른쪽 — 누르면 평형이 바뀐다는 걸 알려 주는 작은 골드 칩 */
+  .plate-top { display: flex; align-items: center; gap: var(--mark-gap); }
+  /* MIRI HOUSE 줄 '밑' — 누르면 평형이 바뀐다는 걸 알려 주는 작은 골드 칩 (로고 텍스트 시작선에 맞춰 정렬) */
   .plate-chg {
-    flex: none; margin-left: auto;
-    display: inline-flex; align-items: center; gap: 3px;
-    padding: 3px 5px 3px 5px;
+    display: inline-flex; align-items: center; gap: 4px;
+    margin: 5px 0 0 calc(var(--mark-w) + var(--mark-gap));
+    padding: 3px 6px 2px;
     border: 1px solid rgba(255,192,0,0.5);
     background: rgba(255,192,0,0.1);
     color: var(--y); font-size: 9px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.15;
     white-space: nowrap;
   }
+  .plate-chg em { font-style: normal; }
   .plate-chg svg {
-    width: 7px; height: 5px; flex: none; display: block; margin: 1.5px 0 0 0.5px;
+    width: 7px; height: 5px; flex: none; display: block; margin: 1px 0 0;
   }
   .plate-sig {
     display: flex; align-items: center; gap: 8px; justify-content: space-between;
@@ -152,10 +154,10 @@
   }
   .plate-sig .ps-p { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .plate-sig b { font-weight: 600; color: var(--y); letter-spacing: 0.1em; }
-  .plate-mark { width: 23px; height: 17px; flex: none; display: block; }
+  .plate-mark { width: var(--mark-w); height: 17px; flex: none; display: block; }
   .plate-txt { min-width: 0; }
   .plate-txt b {
-    display: block;
+    display: block; line-height: 1.15;
     font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
     font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -335,6 +337,7 @@
   .mb-note b { color: #8d939d; font-weight: 600; }
 
   /* 현장 조건 · 목공 · 주방 구조 · 방 용도 선택 줄 */
+  .stephead { margin: 0 0 7px; }
   .sitebar { margin: 2px 0 10px; border: 1px solid var(--line); background: var(--card); }
   .sb-row { padding: 7px 8px; border-bottom: 1px solid var(--line-2); }
   .sb-row:last-of-type { border-bottom: 0; }
@@ -895,12 +898,11 @@
   /* ══════════════ wide ══════════════ */
   @media (max-width: 420px) {
     /* 폰 폭에서는 배지의 슬로건 줄을 접어 시안을 덜 가린다 */
-    .plate { padding: 4px 6px; max-width: calc(100% - 84px); }
+    .plate { --mark-w: 19px; --mark-gap: 5px; padding: 5px 7px 5px 6px; max-width: calc(100% - 84px); }
     .plate-sig { display: none; }
     .plate-txt b { font-size: 11.5px; }
-    .plate-mark { width: 19px; height: 14px; }
-    .plate-top { gap: 5px; }
-    .plate-chg { gap: 2px; padding: 3px 4px; font-size: 8px; }
+    .plate-mark { height: 14px; }
+    .plate-chg { gap: 3px; margin-top: 3px; padding: 2px 5px 1px; font-size: 8px; }
     .plate-chg svg { width: 6px; height: 4px; }
   }
 
@@ -912,9 +914,11 @@
     .frame { position: absolute; inset: 0; height: auto; }
     .render { object-fit: cover; object-position: center 52%; }
 
-    .plate { top: 20px; left: 22px; padding: 9px 14px 10px 10px; }
+    .plate { --mark-w: 27px; top: 20px; left: 22px; padding: 9px 14px 10px 10px; }
     .plate-sig { margin-top: 7px; padding-top: 6px; font-size: 9.5px; letter-spacing: 0.08em; }
-    .plate-mark { width: 27px; height: 20px; }
+    .plate-mark { height: 20px; }
+    .plate-chg { margin-top: 5px; padding: 3px 7px 2px; font-size: 9.5px; }
+    .plate-chg svg { width: 8px; height: 5px; }
     .plate-txt b { font-size: 15px; }
     .plate-txt span { font-size: 8.5px; }
     .plate-code { font-size: 10px; padding: 4px 7px 3px; }
@@ -1322,12 +1326,6 @@
     color: #cfd4da; font-size: 13px; line-height: 1;
   }
   .pick-back:active { border-color: var(--y); color: var(--y); }
-  .pick-home {
-    flex: none; margin-left: auto; padding: 6px 8px 5px;
-    border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.04);
-    color: #9aa0a8; font-size: 9px; font-weight: 600; letter-spacing: 0.02em;
-  }
-  .pick-home:active { border-color: var(--y); color: var(--y); }
   .pick-kick {
     font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
     font-size: 9px; font-weight: 600; letter-spacing: 0.22em; color: var(--y);
@@ -1794,7 +1792,6 @@
   <div class="pick-top">
     <button type="button" class="pick-back" id="pickBack" aria-label="이전 화면으로 돌아가기">←</button>
     <span class="pick-kick">STEP 1 · 평형 선택</span>
-    <button type="button" class="pick-home" id="pickHome">처음 화면</button>
   </div>
   <h2 class="pick-h">어느 <b>평수</b>부터<br>볼까요?</h2>
   <p class="pick-sub">평형을 고르면 그 평형·구조의 시안과 표준 올수리 견적이 바로 시작됩니다. 언제든 시안 <b>왼쪽 위 평형 배지</b>를 눌러 이 화면으로 다시 올 수 있어요.</p>
@@ -1858,8 +1855,8 @@
             <b id="plateModel">MIRI HOUSE · 34평</b>
             <span id="plateSub">판상형 84㎡ · LIVING</span>
           </span>
-          <span class="plate-chg" aria-hidden="true"><em>평형</em><svg viewBox="0 0 10 6"><path d="M1.2 1.4 5 5.2l3.8-3.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </span>
+        <span class="plate-chg" aria-hidden="true"><em>평형 변경</em><svg viewBox="0 0 10 6"><path d="M1.2 1.4 5 5.2l3.8-3.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <span class="plate-sig"><span class="ps-p"><b>Miri</b> 보는 순간, <b>Miri</b> 견적까지</span><span class="plate-code" id="plateCode">LV·111</span></span>
       </button>
 
@@ -1912,7 +1909,9 @@
 
       <!-- 현관·중문 -->
       <div class="view" data-view="entry" hidden>
-        <p class="lead"><b>중문 · 신발장 · 현관 타일 · 방화문 필름</b>을 고르면 현관 시안과 견적이 바로 바뀝니다. 현관은 세대당 1개소 기준이고 여기에 평형 계수만 적용됩니다.</p>
+        <div class="stephead"><span class="kick">CHECK FIRST · 현장 조건</span></div>
+        <div class="sitebar" id="siteBarEntry"></div>
+        <p class="lead"><b>중문 · 신발장 · 현관 타일 · 방화문 필름</b>을 고르면 현관 시안과 견적이 바로 바뀝니다. 현관은 세대당 1개소 기준이고 여기에 평형 계수만 적용됩니다. 위에서 정한 <b>철거 범위 · 목공 마감 · 추가 옵션</b>은 집 전체 견적에 그대로 더해집니다.</p>
         <div id="cardsEntry"></div>
         <div class="minisum" data-minisum="entry"></div>
       </div>
@@ -1926,8 +1925,7 @@
           </div>
         </div>
         <p class="mb-note" id="mbNote">시안 · 34평 판상형 / 기존 24컷 (벽지 × 바닥 × 아트월·도어)</p>
-        <div class="sitebar" id="siteBarLiving"></div>
-        <p class="lead"><b>벽지 · 바닥 · 필름</b>을 카탈로그 인기 품번에서 고르면 시안과 견적이 바로 바뀝니다. 필름은 문·문틀에 그대로 입혀 보여 줍니다. <b>평형은 시안 왼쪽 위 배지</b>를 눌러 바꾸고, <b>구조</b>(판상형·타워형)는 위에서 바꾸면 거실·주방 시안도 함께 바뀝니다. 욕실은 <b>BATH</b> 탭에서.</p>
+        <p class="lead"><b>벽지 · 바닥 · 필름</b>을 카탈로그 인기 품번에서 고르면 시안과 견적이 바로 바뀝니다. 필름은 문·문틀에 그대로 입혀 보여 줍니다. <b>평형은 시안 왼쪽 위 배지</b>를 눌러 바꾸고, <b>구조</b>(판상형·타워형)는 위에서 바꾸면 거실·주방 시안도 함께 바뀝니다. 집 상태·목공·추가 옵션은 <b>현관·중문</b> 탭 맨 위에서 정합니다. 욕실은 <b>BATH</b> 탭에서.</p>
         <div id="cardsLiving"></div>
         <div class="minisum" data-minisum="living"></div>
       </div>
@@ -5999,7 +5997,7 @@
   }
 
 
-  /* ── 현장 조건(철거) · 목공 마감 · 추가 옵션 — LIVING·QUOTE 두 곳에 같은 내용 ── */
+  /* ── 현장 조건(철거) · 목공 마감 · 추가 옵션 — ENTRY·QUOTE 두 곳에 같은 내용 ── */
   function siteBarHTML(r) {
     var T = typeObj(), O = T.opt || {};
     function chip(attr, val, name, sub, pressed, price) {
@@ -6033,7 +6031,7 @@
 
   function renderSiteBar(r) {
     var html = siteBarHTML(r);
-    ['siteBarLiving', 'siteBarQuote'].forEach(function (id) {
+    ['siteBarEntry', 'siteBarQuote'].forEach(function (id) {
       var el = $(id);
       if (el) el.innerHTML = html;
     });
@@ -9047,7 +9045,6 @@
     /* 평형 선택 화면 · 하이엔드 컨시어지 */
     if (t.closest('#pickHeel')) { openHeel(); return; }
     if (t.closest('#pickBack')) { closePick(); return; }
-    if (t.closest('#pickHome')) { closePick(); if (window.miriOpenIntro) window.miriOpenIntro(); return; }
     if (t.closest('.plate')) { openPick('badge'); return; }
     var hs = t.closest('[data-heel-scale]');
     if (hs) { heelSel.scale = hs.getAttribute('data-heel-scale'); renderHeel(); return; }
@@ -9154,7 +9151,7 @@
   // 컨셉 선택·견적 비교 진입은 화면이 먼저 그려진 뒤 인트로를 닫는다
   document.addEventListener('miri-enter', function () { setTimeout(close, 60); });
 
-  // 시안 위 배지는 평형 선택 화면을 연다 — 첫 화면은 평형 선택 화면의 '처음 화면' 버튼으로 돌아간다
+  // 시안 위 배지는 평형 선택 화면을 연다
   window.miriOpenIntro = open;
 
   document.addEventListener('keydown', function (e) {
