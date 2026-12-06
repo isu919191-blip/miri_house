@@ -113,23 +113,44 @@
     100% { opacity: 0; transform: translateX(24%); }
   }
 
-  /* brand plate */
+  /* brand plate — 배지 자체가 '평형 선택' 버튼이다 (어느 탭에서든 왼쪽 위를 누르면 Step 1로) */
   .plate {
     position: absolute; top: 10px; left: 10px; z-index: 3;
-    display: block;
-    padding: 5px 8px 5px 6px;
+    display: block; margin: 0;
+    padding: 5px 7px 5px 6px;
     background: rgba(8,9,11,0.7);
     border: 1px solid rgba(255,255,255,0.14);
     -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
     max-width: calc(100% - 92px);
+    font: inherit; color: inherit; text-align: left;
+    -webkit-appearance: none; appearance: none; cursor: pointer;
+    transition: border-color 0.16s, background 0.16s, transform 0.12s;
   }
+  .plate:hover { border-color: rgba(255,192,0,0.48); background: rgba(8,9,11,0.8); }
+  .plate:active { transform: scale(0.985); border-color: rgba(255,192,0,0.72); }
+  .plate:focus-visible { outline: 1px solid var(--y); outline-offset: 2px; }
   .plate-top { display: flex; align-items: center; gap: 7px; }
+  /* 배지 오른쪽 — 누르면 평형이 바뀐다는 걸 알려 주는 작은 골드 칩 */
+  .plate-chg {
+    flex: none; margin-left: auto;
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 3px 5px 3px 5px;
+    border: 1px solid rgba(255,192,0,0.5);
+    background: rgba(255,192,0,0.1);
+    color: var(--y); font-size: 9px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.15;
+    white-space: nowrap;
+  }
+  .plate-chg svg {
+    width: 7px; height: 5px; flex: none; display: block; margin: 1.5px 0 0 0.5px;
+  }
   .plate-sig {
+    display: flex; align-items: center; gap: 8px; justify-content: space-between;
     margin: 5px 0 0; padding-top: 5px;
     border-top: 1px solid rgba(255,255,255,0.13);
     font-size: 8.5px; font-weight: 500; letter-spacing: 0.06em;
     color: #ccd1d9; white-space: nowrap;
   }
+  .plate-sig .ps-p { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .plate-sig b { font-weight: 600; color: var(--y); letter-spacing: 0.1em; }
   .plate-mark { width: 23px; height: 17px; flex: none; display: block; }
   .plate-txt { min-width: 0; }
@@ -146,7 +167,7 @@
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .plate-code {
-    flex: none; margin-left: 2px;
+    flex: none; margin-left: auto;
     font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
     font-size: 9px; letter-spacing: 0.1em; color: var(--y);
     border: 1px solid rgba(255,192,0,0.45);
@@ -273,6 +294,7 @@
     display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 7px; align-items: center;
     padding: 7px 8px; border-bottom: 1px solid var(--line-2);
   }
+  .modelbar .mb-row:last-child { border-bottom: 0; }
   .mb-k {
     font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
     font-size: 8px; font-weight: 500; letter-spacing: 0.16em; color: #5f646d; text-transform: uppercase;
@@ -873,11 +895,13 @@
   /* ══════════════ wide ══════════════ */
   @media (max-width: 420px) {
     /* 폰 폭에서는 배지의 슬로건 줄을 접어 시안을 덜 가린다 */
-    .plate { padding: 4px 7px; max-width: calc(100% - 84px); }
+    .plate { padding: 4px 6px; max-width: calc(100% - 84px); }
     .plate-sig { display: none; }
     .plate-txt b { font-size: 11.5px; }
     .plate-mark { width: 19px; height: 14px; }
     .plate-top { gap: 5px; }
+    .plate-chg { gap: 2px; padding: 3px 4px; font-size: 8px; }
+    .plate-chg svg { width: 6px; height: 4px; }
   }
 
   @media (min-width: 940px) {
@@ -998,7 +1022,6 @@
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   body.intro-open { overflow: hidden; }
-  .plate { cursor: pointer; }
 
   @media (min-width: 940px) {
     .intro-bg { object-position: center 56%; }
@@ -1299,6 +1322,12 @@
     color: #cfd4da; font-size: 13px; line-height: 1;
   }
   .pick-back:active { border-color: var(--y); color: var(--y); }
+  .pick-home {
+    flex: none; margin-left: auto; padding: 6px 8px 5px;
+    border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.04);
+    color: #9aa0a8; font-size: 9px; font-weight: 600; letter-spacing: 0.02em;
+  }
+  .pick-home:active { border-color: var(--y); color: var(--y); }
   .pick-kick {
     font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
     font-size: 9px; font-weight: 600; letter-spacing: 0.22em; color: var(--y);
@@ -1309,6 +1338,7 @@
   }
   .pick-h b { color: var(--y); }
   .pick-sub { margin: 7px 0 0; font-size: 10.5px; line-height: 1.7; color: #8d939d; letter-spacing: -0.01em; }
+  .pick-sub b { color: #cfd4da; font-weight: 600; }
   .pick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 16px; }
   .picktype {
     position: relative; display: flex; flex-direction: column; gap: 2px; padding: 13px 12px 12px;
@@ -1762,11 +1792,12 @@
 <!-- ───────── 평형 선택 (Step 2 · Miri 보기 →) ───────── -->
 <div id="pickStep" hidden aria-label="평형 선택">
   <div class="pick-top">
-    <button type="button" class="pick-back" id="pickBack" aria-label="첫 화면으로 돌아가기">←</button>
+    <button type="button" class="pick-back" id="pickBack" aria-label="이전 화면으로 돌아가기">←</button>
     <span class="pick-kick">STEP 1 · 평형 선택</span>
+    <button type="button" class="pick-home" id="pickHome">처음 화면</button>
   </div>
   <h2 class="pick-h">어느 <b>평수</b>부터<br>볼까요?</h2>
-  <p class="pick-sub">평형을 고르면 그 평형·구조의 시안과 표준 올수리 견적이 바로 시작됩니다. 언제든 화면 위 평형 배지를 눌러 다시 고를 수 있어요.</p>
+  <p class="pick-sub">평형을 고르면 그 평형·구조의 시안과 표준 올수리 견적이 바로 시작됩니다. 언제든 시안 <b>왼쪽 위 평형 배지</b>를 눌러 이 화면으로 다시 올 수 있어요.</p>
   <div class="pick-grid" id="pickTypes"></div>
   <p class="pick-foot">금액은 표준 올수리(VAT 포함) 시장 평균 기준입니다. 자재·현장 상태에 따라 달라집니다.</p>
 </div>
@@ -1820,17 +1851,17 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 21 21"/></svg>
       </button>
 
-      <div class="plate">
-        <div class="plate-top">
+      <button type="button" class="plate" id="plate" aria-haspopup="dialog" aria-label="평형 선택 화면 열기 · 지금 34평 판상형">
+        <span class="plate-top">
           <svg class="plate-mark" viewBox="0 0 740 540" aria-hidden="true"><defs><linearGradient id="miriMarkB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3C891"/><stop offset="1" stop-color="#D9B97B"/></linearGradient></defs><path fill="url(#miriMarkB)" d="M208 15 411 199 182 408 182 332 329 200 214 94 88 199 88 534 5 533 5 200Z"/><path fill="#F3EFE2" d="M532 15 329 199 558 408 558 332 411 200 526 94 652 199 652 534 735 533 735 200Z"/><path fill="#D4B472" d="M329 199 370 161 411 199 370 237Z"/></svg>
-          <div class="plate-txt">
+          <span class="plate-txt">
             <b id="plateModel">MIRI HOUSE · 34평</b>
             <span id="plateSub">판상형 84㎡ · LIVING</span>
-          </div>
-          <div class="plate-code" id="plateCode">LV·111</div>
-        </div>
-        <p class="plate-sig"><b>Miri</b> 보는 순간, <b>Miri</b> 견적까지</p>
-      </div>
+          </span>
+          <span class="plate-chg" aria-hidden="true"><em>평형</em><svg viewBox="0 0 10 6"><path d="M1.2 1.4 5 5.2l3.8-3.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </span>
+        <span class="plate-sig"><span class="ps-p"><b>Miri</b> 보는 순간, <b>Miri</b> 견적까지</span><span class="plate-code" id="plateCode">LV·111</span></span>
+      </button>
 
       <div class="util">
         <button type="button" class="ubtn" id="resetBtn" aria-label="자재·옵션 초기화 · 현재 평형 유지" title="자재·옵션만 기본값으로 · 평형과 구조는 그대로">
@@ -1890,21 +1921,13 @@
       <div class="view" data-view="living">
         <div class="modelbar">
           <div class="mb-row">
-            <span class="mb-k">평형<br>MODEL</span>
-            <div class="mb-opts" id="typeOpts"></div>
-          </div>
-          <div class="mb-row">
             <span class="mb-k">구조<br>STRUCTURE</span>
             <div class="mb-opts" id="structOpts"></div>
-          </div>
-          <div class="mb-foot">
-            <span>평형 계수 <b id="mbFactor">×1.00</b></span>
-            <span>타워형 보정 <b id="mbTower">—</b></span>
           </div>
         </div>
         <p class="mb-note" id="mbNote">시안 · 34평 판상형 / 기존 24컷 (벽지 × 바닥 × 아트월·도어)</p>
         <div class="sitebar" id="siteBarLiving"></div>
-        <p class="lead"><b>벽지 · 바닥 · 필름</b>을 카탈로그 인기 품번에서 고르면 시안과 견적이 바로 바뀝니다. 필름은 문·문틀에 그대로 입혀 보여 줍니다. 위에서 <b>평형·구조</b>를 바꾸면 거실·주방 시안도 그 평형에 맞게 바뀝니다. 욕실은 <b>BATH</b> 탭에서.</p>
+        <p class="lead"><b>벽지 · 바닥 · 필름</b>을 카탈로그 인기 품번에서 고르면 시안과 견적이 바로 바뀝니다. 필름은 문·문틀에 그대로 입혀 보여 줍니다. <b>평형은 시안 왼쪽 위 배지</b>를 눌러 바꾸고, <b>구조</b>(판상형·타워형)는 위에서 바꾸면 거실·주방 시안도 함께 바뀝니다. 욕실은 <b>BATH</b> 탭에서.</p>
         <div id="cardsLiving"></div>
         <div class="minisum" data-minisum="living"></div>
       </div>
@@ -4332,11 +4355,7 @@
   }
 
   function buildModelBar() {
-    $('typeOpts').innerHTML = Object.keys(TYPES).map(function (k) {
-      var t = TYPES[k];
-      return '<button type="button" class="mb-opt" data-model="' + k + '" aria-pressed="false">' +
-               '<b>' + t.n + '</b><i>' + t.sub + '</i></button>';
-    }).join('');
+    // 평형 버튼은 거실 탭에 두지 않는다 — 평형은 시안 왼쪽 위 배지와 평형 선택(Step 1) 화면에서만 바꾼다
     $('structOpts').innerHTML = Object.keys(STRUCTS).map(function (k) {
       var s = STRUCTS[k];
       return '<button type="button" class="mb-opt" data-struct="' + k + '" aria-pressed="false">' +
@@ -6069,15 +6088,18 @@
     var t2sp = document.querySelector('.tab[data-tab="room2"] span');
     if (t2sp && t2sp.textContent !== '방2') t2sp.textContent = '방2';
 
-    // 배지
+    // 배지 — 누르면 평형 선택(Step 1) 화면. 지금 평형·구조를 aria-label에도 반영한다
     $('plateModel').textContent = 'MIRI HOUSE · ' + r.type.n;
+    var plateBtn = $('plate');
+    if (plateBtn) plateBtn.setAttribute('aria-label', '평형 선택 화면 열기 · 지금 ' + r.type.n + ' ' + r.struct.n);
     var PLATE_SPACE = {
       entry: 'ENTRY', living: 'LIVING', kitchen: 'KITCHEN', master: 'MASTER',
       mbath: 'MASTER BATH', room1: 'ROOM 1', room2: 'ROOM 2', room3: 'ROOM 3', bath: 'BATH', quote: 'QUOTE'
     };
     var plateSpace = state.view === 'quote' ? 'QUOTE' : (state.view === 'props' ? 'PROPS' : (PLATE_SPACE[state.space] || 'LIVING'));
     $('plateSub').textContent = r.type.code + ' · ' + r.struct.n + ' ' + r.type.size + ' · ' + plateSpace;
-    $('plateCode').textContent = comboCode(r);
+    var pc = $('plateCode');
+    if (pc) pc.textContent = comboCode(r);
 
     // 뷰어 안내 — 지금 시안이 어느 평형·구조의 몇 컷인지
     var ws = layoutSet();
@@ -6093,13 +6115,9 @@
     renderR2Row(r);
     $('frameTotal').textContent = won(r.grand);
 
-    // 모델 선택기
-    var mOpts = document.querySelectorAll('[data-model]');
-    for (var m = 0; m < mOpts.length; m++) mOpts[m].setAttribute('aria-pressed', String(mOpts[m].getAttribute('data-model') === state.type));
+    // 구조 선택기 (평형은 배지 → 평형 선택 화면에서만)
     var sOpts = document.querySelectorAll('[data-struct]');
     for (var s = 0; s < sOpts.length; s++) sOpts[s].setAttribute('aria-pressed', String(sOpts[s].getAttribute('data-struct') === state.struct));
-    $('mbFactor').textContent = '×' + r.type.x.toFixed(2);
-    $('mbTower').textContent = state.struct === 'tower' ? '+6% / +10%' : '—';
 
     // 옵션 가격 (평형·칸수 계수에 따라 실시간 환산)
     var prices = document.querySelectorAll('[data-cost]');
@@ -7392,10 +7410,13 @@
     syncIntroType();
   }
 
-  function openPick() {
+  /* from — 'badge'면 시안 위 배지에서 연 것이라, 평형을 고르고 나면 보던 탭으로 돌려보낸다 */
+  var pickReturnView = null;
+  function openPick(from) {
     var ps = $('pickStep');
     if (!ps) return;
     buildPickTypes();
+    pickReturnView = (from === 'badge') ? state.view : null;
     ps.hidden = false;
     document.body.classList.add('pick-open');
     ps.scrollTop = 0;
@@ -7517,9 +7538,18 @@
   }
 
   function enterFromPick(kind) {
+    // 배지에서 열었으면 보던 탭으로, 첫 화면에서 들어왔으면 거실부터
+    var back = pickReturnView;
+    pickReturnView = null;
     closePick();
-    setView('living');
-    preloadSpace('living');
+    var v = 'living';
+    if (back) {
+      var tb = document.querySelector('.tab[data-tab="' + back + '"]');
+      v = (tb && !tb.hidden) ? back : (state.view || 'living');
+      if (v === 'room3' && !hasRoom3()) v = 'living';
+      if (v === 'mbath' && state.type === 'p10') v = 'bath';
+    }
+    setView(v);
     document.dispatchEvent(new CustomEvent('miri-enter', { detail: { from: kind || 'pick' } }));
   }
 
@@ -9017,7 +9047,8 @@
     /* 평형 선택 화면 · 하이엔드 컨시어지 */
     if (t.closest('#pickHeel')) { openHeel(); return; }
     if (t.closest('#pickBack')) { closePick(); return; }
-    if (t.closest('.plate')) { openPick(); return; }
+    if (t.closest('#pickHome')) { closePick(); if (window.miriOpenIntro) window.miriOpenIntro(); return; }
+    if (t.closest('.plate')) { openPick('badge'); return; }
     var hs = t.closest('[data-heel-scale]');
     if (hs) { heelSel.scale = hs.getAttribute('data-heel-scale'); renderHeel(); return; }
     var hi = t.closest('[data-heel-item]');
@@ -9123,17 +9154,8 @@
   // 컨셉 선택·견적 비교 진입은 화면이 먼저 그려진 뒤 인트로를 닫는다
   document.addEventListener('miri-enter', function () { setTimeout(close, 60); });
 
-  // 배지(로고)를 누르면 언제든 첫 화면으로
-  var plate = document.querySelector('.plate');
-  if (plate) {
-    plate.setAttribute('role', 'button');
-    plate.setAttribute('tabindex', '0');
-    plate.setAttribute('aria-label', '첫 화면 보기');
-    plate.addEventListener('click', open);
-    plate.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
-    });
-  }
+  // 시안 위 배지는 평형 선택 화면을 연다 — 첫 화면은 평형 선택 화면의 '처음 화면' 버튼으로 돌아간다
+  window.miriOpenIntro = open;
 
   document.addEventListener('keydown', function (e) {
     if ((e.key === 'Escape' || e.key === 'Enter') && !intro.hidden && !intro.classList.contains('out')) close();
