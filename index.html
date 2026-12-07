@@ -1621,7 +1621,8 @@
     width: 104px; height: 100px;
     transform: translateY(-50%);
     animation: loupein 0.28s cubic-bezier(.2,.85,.3,1.1) both;
-    transition: opacity 0.22s ease, transform 0.22s ease;
+    transition: opacity 0.22s ease, transform 0.22s ease,
+                left 0.5s cubic-bezier(.2,.85,.3,1), top 0.5s cubic-bezier(.2,.85,.3,1);
   }
   .loupe.off { opacity: 0; transform: translateY(-50%) scale(0.9); pointer-events: none; animation: none; }
   @keyframes loupein {
@@ -4737,14 +4738,23 @@
                (wallImg() === 'gray' ? 0.5 : 0) + (filmDark ? 1 : 0);
     return dark >= 1.5 ? 'dark' : 'light';
   }
-  /* 18평 거실 — 목공(우물천장)·조명(간접등)을 고르면 같은 사진에 천장만 바뀐다.
-     평탄 천장(-flat) / 우물천장·간접등(-cove) 두 컷이 한 벌이고,
-     마루 톤은 컷을 갈지 않고 재조명 캔버스가 바닥면만 칠한다. */
+  /* 18평 거실 — 목공(우물천장)·조명(간접등)을 고르면 같은 사진에 천장만 바뀌고,
+     아트월(도배/월플러스 스톤/디자인월그란데)을 고르면 같은 사진의 TV 벽만 바뀐다.
+     천장 2종(평탄/우물) × 아트월 3종 = 6컷이 한 구조(판상형/타워형)에 한 벌이다.
+     모든 컷은 원본 사진에서 벽면만 images --edit 으로 다시 그려 구도·가구가 같다. */
   function livingCeilCove() { return state.carp === 'cove' || state.light === 'cove'; }
-  /* 18평 거실 두 구조의 천장 한 벌 — 타워형은 평탄 컷이 기존 파일 그대로다 */
-  var LIVING10_CEIL = {
-    'living-10p-oak': { flat: 'images/living-10p-oak-flat.webp', cove: 'images/living-10p-oak-cove.webp' },
-    'living-10t-oak': { flat: 'images/living-10t-oak.webp',      cove: 'images/living-10t-oak-cove.webp' }
+  function living10ArtKey() { return (state.art === 'stone' || state.art === 'grande') ? state.art : 'paper'; }
+  var LIVING10_ART = {
+    'living-10p-oak': {
+      paper:  { flat: 'images/living-10p-oak-flat.webp',    cove: 'images/living-10p-oak-cove.webp' },
+      stone:  { flat: 'images/living-10p-stone-flat.webp',  cove: 'images/living-10p-stone-cove.webp' },
+      grande: { flat: 'images/living-10p-grande-flat.webp', cove: 'images/living-10p-grande-cove.webp' }
+    },
+    'living-10t-oak': {
+      paper:  { flat: 'images/living-10t-oak.webp',         cove: 'images/living-10t-oak-cove.webp' },
+      stone:  { flat: 'images/living-10t-stone-flat.webp',  cove: 'images/living-10t-stone-cove.webp' },
+      grande: { flat: 'images/living-10t-grande-flat.webp', cove: 'images/living-10t-grande-cove.webp' }
+    }
   };
   function layoutImgPath(space) {
     var set = layoutSet();
@@ -4753,8 +4763,11 @@
     var bank = set[isKit ? 'kitchen' : 'living'];
     if (!bank) return null;
     if (!isKit && state.type === 'p10' && bank.light) {
-      var pair = LIVING10_CEIL[bank.light];
-      if (pair) return livingCeilCove() ? pair.cove : pair.flat;
+      var set10 = LIVING10_ART[bank.light];
+      if (set10) {
+        var pair = set10[living10ArtKey()] || set10.paper;
+        return livingCeilCove() ? pair.cove : pair.flat;
+      }
       return 'images/' + bank.light + (livingCeilCove() ? '-cove' : '-flat') + '.webp';
     }
     var name = bank[isKit ? kitchenTone() : livingTone(bank, space)] || bank.light;
@@ -6602,7 +6615,9 @@
     setGradeLayer('gCounter', kitchen ? tintGrad('counter', 'counter') : null, gv('counter', state.counter).a * 0.72 * cDim);
     setGradeLayer('gKwall', kitchen ? tintGrad('kwall', 'band') : null,
       kitchen ? gv('kwall', state.kwall).a * 0.48 * cDim : 0);
-    setGradeLayer('gArt', (!bath && !kitchen && !room && !entry) ? tintGrad('art', 'mid') : null, gv('art', state.art).a);
+    /* 18평 거실은 사진 자체가 고른 아트월(스톤/그란데)을 보여주므로 색막을 얹지 않는다 */
+    setGradeLayer('gArt', (!bath && !kitchen && !room && !entry) ? tintGrad('art', 'mid') : null,
+      (sp === 'living' && state.type === 'p10') ? 0 : gv('art', state.art).a);
     /* 욕실 — 타일이 면 전체, 도기·수전은 하단, 줄눈은 전체에 얇게 */
     setGradeLayer('gBath', bath ? tintGrad('bathTile', 'top') : null, gv('bathTile', state.bathTile).a);
     setGradeLayer('gFix', bath ? tintGrad('bathFix', 'floor') : null, gv('bathFix', state.bathFix).a * 0.95);
@@ -6778,6 +6793,17 @@
       }
       var ls = layoutSet();
       if (ls) {
+        /* 18평 거실은 천장 × 아트월 6컷을 쓴다 — 쓰지 않는 oak/walnut 대신 실제 컷을 받아 둔다 */
+        var set10p = (state.type === 'p10') ? LIVING10_ART[ls.living && ls.living.light] : null;
+        if (set10p) {
+          ['paper', 'stone', 'grande'].forEach(function (ak) {
+            ['flat', 'cove'].forEach(function (ck) {
+              var ap = set10p[ak][ck];
+              if (out.indexOf(ap) < 0) out.push(ap);
+            });
+          });
+          return out;
+        }
         Object.keys(ls.living).forEach(function (t) {
           var p = 'images/' + ls.living[t] + '.webp';
           if (out.indexOf(p) < 0) out.push(p);
@@ -8611,6 +8637,75 @@
     return { cat: cat, val: val, o: DATA[cat][val] };
   }
 
+  /* ── 돋보기 자리 — 고른 자재가 실제로 시공되는 부위 옆으로 따라간다 ──
+     좌표는 1280×720 시안 사진 기준 정규화(0~1). 평형·구조가 달라도 카메라 구도가 같아
+     한 벌로 쓰고, 18평 거실 아트월처럼 벽 위치가 다른 곳만 따로 둔다. */
+  var LOUPE_SPOT = {
+    living: {
+      wall: [0.255, 0.30], floor: [0.45, 0.86], light: [0.48, 0.09],
+      art: [0.72, 0.28], art10: [0.87, 0.33],
+      switchPlate: [0.33, 0.42]
+    },
+    kitchen: { brand: [0.60, 0.30], door: [0.72, 0.30], counter: [0.62, 0.50], kwall: [0.68, 0.38], filmSpec: [0.88, 0.30] },
+    bath:    { bathTile: [0.28, 0.24], bathFix: [0.62, 0.55], bathJoint: [0.34, 0.34], bathRoom: [0.24, 0.62] },
+    entry:   { midDoor: [0.50, 0.44], shoeCab: [0.85, 0.50], entryTile: [0.50, 0.86], fireDoor: [0.18, 0.45] },
+    master:  { mWall: [0.40, 0.18], mFloor: [0.38, 0.90], mCloset: [0.82, 0.56], mLight: [0.40, 0.06] },
+    room1:   { r1Wall: [0.30, 0.26], r1Floor: [0.45, 0.86], r1Closet: [0.12, 0.62], r1Light: [0.55, 0.06] },
+    room2:   { r2Wall: [0.30, 0.26], r2Floor: [0.45, 0.86], r2Closet: [0.12, 0.62], r2Light: [0.55, 0.06] },
+    room3:   { r3Wall: [0.30, 0.26], r3Floor: [0.45, 0.86], r3Closet: [0.12, 0.62], r3Light: [0.55, 0.06] }
+  };
+  /* 필름·문손잡이는 컷마다 문 자리가 달라 필름 시공 좌표의 중심을 그대로 쓴다 */
+  function filmSpot() {
+    var e = doorFilmEntry(imgPath());
+    if (!e) return null;
+    var rs = (e.regions && e.regions.length) ? e.regions : (e.frame || []);
+    if (!rs.length || !rs[0].q) return null;
+    var q = rs[0].q, sx = 0, sy = 0;
+    for (var i = 0; i < q.length; i++) { sx += q[i][0]; sy += q[i][1]; }
+    return [sx / q.length, sy / q.length];
+  }
+  function loupeSpotFor(cat, sp) {
+    if (/^prop_/.test(cat)) return [0.55, 0.68];
+    if (cat === 'film' || cat === 'filmSpec' || cat === 'doorHandle') {
+      var fs = filmSpot();
+      if (fs) return fs;
+    }
+    if (cat === 'art') return (sp === 'living' && state.type === 'p10') ? LOUPE_SPOT.living.art10 : LOUPE_SPOT.living.art;
+    var set = LOUPE_SPOT[sp] || LOUPE_SPOT.living;
+    return set[cat] || null;
+  }
+  var loupeLeadDir = 'up';
+  function placeLoupe(cat) {
+    var el = $('loupe'), fr = $('frame');
+    if (!el || !fr) return;
+    var a = loupeSpotFor(cat, state.space);
+    var bw = el.offsetWidth || 104, bh = el.offsetHeight || 100;
+    if (!a) { el.style.right = ''; el.style.left = ''; el.style.top = ''; el.classList.remove('left'); loupeLeadDir = 'up'; return; }
+    var fw = fr.clientWidth, fh = fr.clientHeight;
+    /* 사진은 object-fit: cover 로 그려져 좌우·상하가 잘린다 — 잘린 만큼 좌표를 보정한다 */
+    var sc = Math.max(fw / 1280, fh / 720);
+    var px = a[0] * 1280 * sc - (1280 * sc - fw) / 2;
+    var py = a[1] * 720 * sc - (720 * sc - fh) * 0.52;
+    /* 부위를 가리지 않도록 오른쪽에 자리가 있으면 오른쪽, 없으면 왼쪽에 둔다 */
+    var gap = 16, left = (px + gap + bw <= fw - 6) ? px + gap : px - gap - bw;
+    left = Math.max(6, Math.min(fw - bw - 6, left));
+    if (fw - bw - 12 < 6) left = 6;
+    /* 상단 뱃지(평형 배지·초기화 버튼)와 하단 CURRENT SPEC 줄을 가리지 않게 안전 여백을 둔다 */
+    var minC = (fh < bh + 62) ? bh / 2 + 4 : 54 + bh / 2;
+    var maxC = (fh >= bh + 110) ? fh - 56 - bh / 2 : fh - bh / 2 - 8;
+    var cy = Math.max(minC, Math.min(Math.max(minC, maxC), py));
+    /* 왼쪽 위는 평형 배지·'평형 변경' 버튼 자리라 겹치면 그 아래로 내린다 */
+    var plateGuard = (left < 215) ? 82 : 0;
+    if (plateGuard && cy - bh / 2 < plateGuard) cy = Math.min(Math.max(minC, plateGuard + bh / 2), Math.max(minC, maxC));
+    el.style.right = 'auto';
+    el.style.left = Math.round(left) + 'px';
+    el.style.top = Math.round(cy) + 'px';
+    /* 안내선은 돋보기에서 부위를 향한다 — 돋보기가 부위보다 왼쪽이면 선을 오른쪽에 단다 */
+    el.classList.toggle('left', (left + bw) <= px);
+    var dy = py - cy;
+    loupeLeadDir = (dy > bh * 0.30) ? 'down' : (dy < -bh * 0.30 ? 'up' : 'mid');
+  }
+
   function renderLoupe(pulse) {
     var el = $('loupe');
     if (!el) return;
@@ -8646,10 +8741,10 @@
     $('loupeBrand').textContent = o.cd || meta.code;
     $('loupeName').textContent = o.n;
     $('loupeApp').textContent = meta.label;
-    // 현관 신발장·바닥 타일·중문은 시안의 오른쪽·가운데를 보여 주는 자재라 돋보기를 왼쪽으로 비켜 둔다 (신발장을 가리지 않게)
-    el.classList.toggle('left', state.space === 'entry' && (pick.cat === 'shoeCab' || pick.cat === 'entryTile' || pick.cat === 'midDoor'));
+    /* 고른 자재가 시공되는 부위로 돋보기를 옮긴다 (벽지·아트월=벽, 마루=바닥, 중문=문, 상판=상판 …) */
+    placeLoupe(pick.cat);
     var lead = $('loupeLead');
-    if (lead) lead.className = 'loupe-lead' + (meta.dir === 'down' ? ' down' : meta.dir === 'mid' ? ' mid' : '');
+    if (lead) lead.className = 'loupe-lead' + (loupeLeadDir === 'down' ? ' down' : loupeLeadDir === 'mid' ? ' mid' : '');
     el.classList.toggle('off', loupeClosed);
     if (openBtn) openBtn.classList.toggle('on', loupeClosed);
     if (pulse) {
@@ -10098,6 +10193,12 @@
 
   window.addEventListener('resize', syncSticky);
   window.addEventListener('load', syncSticky);
+  /* 화면 폭·높이가 바뀌면 돋보기 자리도 새 프레임 안에서 다시 잡는다 */
+  var loupeResizeT = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(loupeResizeT);
+    loupeResizeT = setTimeout(function () { renderLoupe(false); syncSticky(); }, 120);
+  });
   var tabsBox = document.querySelector('.tabs');
   if (tabsBox) tabsBox.addEventListener('scroll', updateTabFade, { passive: true });
 
