@@ -5081,8 +5081,11 @@
     return 'standard';
   }
   function bathJointTone() {
+    /* 타일 톤이 먼저다 — 밝은 타일을 골랐는데 줄눈 때문에 어두운 욕실 컷이 뜨면
+       타일을 바꿔도 사진이 그대로라 안 바뀌는 것처럼 보인다 */
     var tileDark = DATA.bathTile[state.bathTile].tone === 'dark';
-    return (state.bathJoint === 'cera' || state.bathJoint === 'ceraFull' || tileDark) ? 'dark' : 'light';
+    if (tileDark) return 'dark';
+    return state.bathJoint === 'ceraFull' ? 'dark' : 'light';
   }
   /* 1칸 = 욕조 컷(lbath), 2칸 = 샤워부스 컷(bath) — 누르면 사진이 통째로 바뀐다
      기존 상태(욕실 무변경)는 라이트 줄눈 한 장만 둔다 — 공사를 안 하는 욕실이라 줄눈 선택은 사진을 바꾸지 않는다 */
