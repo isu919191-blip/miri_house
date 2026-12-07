@@ -1755,6 +1755,43 @@
   }
   .loupe-lead.mid { transform: rotate(0deg); }
   .loupe-lead.down { transform: rotate(30deg); }
+  /* ── 질감 돋보기 포인터 — 카드는 부위 옆에, 노란 핀은 그 부위 위에 정확히 ──
+     자재를 바꾸면 핀·지시선·카드가 0.48초 트랜지션으로 부위를 따라 옮겨 간다. */
+  .loupe-pin {
+    position: absolute; left: 0; top: 0; z-index: 3; width: 0; height: 0;
+    pointer-events: none; opacity: 0;
+    transition: opacity 0.16s ease, left 0.48s cubic-bezier(.2,.85,.3,1), top 0.48s cubic-bezier(.2,.85,.3,1);
+  }
+  .loupe-pin.on { opacity: 1; }
+  .loupe-pin i {
+    position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%;
+    border: 1.5px solid rgba(255,192,0,0.95); background: rgba(255,192,0,0.20);
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.5), 0 0 12px rgba(255,192,0,0.6);
+  }
+  .loupe-pin i::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 5px; height: 5px;
+    margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: var(--y);
+    box-shadow: 0 0 8px rgba(255,192,0,0.95);
+  }
+  .loupe-pin::before {
+    content: ""; position: absolute; left: -14px; top: -14px; width: 28px; height: 28px;
+    border-radius: 50%; border: 1px solid rgba(255,192,0,0.55);
+    animation: pinpulse 2s ease-out infinite;
+  }
+  @keyframes pinpulse {
+    0% { transform: scale(0.45); opacity: 0.95; }
+    70% { transform: scale(1.2); opacity: 0; }
+    100% { transform: scale(1.2); opacity: 0; }
+  }
+  .loupe-link {
+    position: absolute; left: 0; top: 0; z-index: 3; height: 1px; width: 0;
+    transform-origin: 0 50%; pointer-events: none; opacity: 0;
+    background: linear-gradient(90deg, rgba(255,192,0,0.95) 0%, rgba(255,192,0,0.36) 58%, rgba(255,192,0,0.10) 100%);
+    transition: opacity 0.16s ease, width 0.48s cubic-bezier(.2,.85,.3,1), transform 0.48s cubic-bezier(.2,.85,.3,1);
+  }
+  .loupe-link.on { opacity: 1; }
+  /* 예전 고정 각도 지시선은 핀→카드 지시선(.loupe-link)이 대신한다 */
+  .loupe-lead { display: none !important; }
   .loupe-open {
     position: absolute; right: 10px; top: 50%; z-index: 5;
     width: 31px; height: 31px; margin-top: -15px; display: none;
@@ -1904,6 +1941,10 @@
       <canvas class="doorcv propcv" id="propCv" width="1280" height="720" aria-hidden="true"></canvas>
       <div class="sweep" id="sweep" aria-hidden="true"></div>
       <div class="applytoast" id="applyToast" aria-live="polite"></div>
+
+      <!-- 선택한 자재가 시공되는 부위를 정확히 가리키는 노란 핀과, 카드까지 잇는 지시선 -->
+      <span class="loupe-pin" id="loupePin" aria-hidden="true"><i></i></span>
+      <span class="loupe-link" id="loupeLink" aria-hidden="true"></span>
 
       <!-- 선택한 자재의 실물 질감을 크게 붙여 보여주는 돋보기 -->
       <div class="loupe" id="loupe" aria-live="polite" aria-label="선택한 자재의 질감 확대">
@@ -6418,6 +6459,8 @@
     if (/^living-40p-/.test(f)) return 'living40p';
     if (/^living-40t-/.test(f)) return 'living40t';
     if (/^living-wall-/.test(f)) return 'living30';
+    /* 34평 판상형 아트월·천장 전용 컷 — 기본 컷과 같은 방·같은 카메라라 복도 문 자리도 같다 */
+    if (/^living-30-(stone|wood|flat)$/.test(f)) return 'living30';
     if (/^concept-japandi-living/.test(f)) return 'conceptJapandi';
     if (/^concept-warm-living/.test(f)) return 'conceptWarm';
     if (/^concept-value-living/.test(f)) return 'conceptValue';
@@ -9468,18 +9511,162 @@
      한 벌로 쓰고, 18평 거실 아트월처럼 벽 위치가 다른 곳만 따로 둔다. */
   var LOUPE_SPOT = {
     living: {
-      wall: [0.255, 0.30], floor: [0.45, 0.86], light: [0.48, 0.09],
+      wall: [0.255, 0.30], floor: [0.45, 0.75], light: [0.48, 0.09],
       art: [0.72, 0.28], art10: [0.87, 0.33],
       switchPlate: [0.33, 0.42]
     },
     kitchen: { brand: [0.60, 0.30], door: [0.72, 0.30], counter: [0.62, 0.50], kwall: [0.68, 0.38], filmSpec: [0.88, 0.30] },
     bath:    { bathTile: [0.28, 0.24], bathFix: [0.62, 0.55], bathJoint: [0.34, 0.34], bathRoom: [0.24, 0.62] },
-    entry:   { midDoor: [0.50, 0.44], shoeCab: [0.85, 0.50], entryTile: [0.50, 0.86], fireDoor: [0.18, 0.45] },
-    master:  { mWall: [0.40, 0.18], mFloor: [0.38, 0.90], mCloset: [0.82, 0.56], mLight: [0.40, 0.06] },
-    room1:   { r1Wall: [0.30, 0.26], r1Floor: [0.45, 0.86], r1Closet: [0.12, 0.62], r1Light: [0.55, 0.06] },
-    room2:   { r2Wall: [0.30, 0.26], r2Floor: [0.45, 0.86], r2Closet: [0.12, 0.62], r2Light: [0.55, 0.06] },
-    room3:   { r3Wall: [0.30, 0.26], r3Floor: [0.45, 0.86], r3Closet: [0.12, 0.62], r3Light: [0.55, 0.06] }
+    entry:   { midDoor: [0.50, 0.44], shoeCab: [0.85, 0.50], entryTile: [0.50, 0.75], fireDoor: [0.18, 0.45] },
+    master:  { mWall: [0.40, 0.18], mFloor: [0.38, 0.75], mCloset: [0.82, 0.56], mLight: [0.40, 0.06] },
+    room1:   { r1Wall: [0.30, 0.26], r1Floor: [0.45, 0.75], r1Closet: [0.12, 0.62], r1Light: [0.55, 0.06] },
+    room2:   { r2Wall: [0.30, 0.26], r2Floor: [0.45, 0.75], r2Closet: [0.12, 0.62], r2Light: [0.55, 0.06] },
+    room3:   { r3Wall: [0.30, 0.26], r3Floor: [0.45, 0.75], r3Closet: [0.12, 0.62], r3Light: [0.55, 0.06] }
   };
+  /* ── 컷(패밀리)별 자리 — 실제 시안 사진에서 잰 좌표 ─────────────────────
+     같은 카메라로 그린 톤·마감 변형(living-30-stone/wood/flat, living-20p-stone/cove …)은
+     한 벌로 쓰고, 평형·구조가 달라 구도가 바뀌는 컷은 따로 잰다. */
+  var LOUPE_CUT = {
+    /* 거실 — 34평 판상형 기본 컷(living-white/gray-*, living-30-stone/wood/flat) */
+    living30:  { wall: [0.155, 0.340], floor: [0.780, 0.750], light: [0.470, 0.110], art: [0.800, 0.240], switchPlate: [0.440, 0.452] },
+    /* 34평 타워형 — 왼쪽 TV 벽, 코너창 */
+    living30t: { wall: [0.028, 0.210], floor: [0.180, 0.740], light: [0.550, 0.060], art: [0.075, 0.150], switchPlate: [0.105, 0.350] },
+    /* 25평 판상형 — 왼쪽 벽 + 가운데 창, 오른쪽 붙박이 */
+    living20p: { wall: [0.200, 0.280], floor: [0.160, 0.740], light: [0.550, 0.070], art: [0.280, 0.300], switchPlate: [0.205, 0.470] },
+    living20t: { wall: [0.250, 0.300], floor: [0.100, 0.750], light: [0.620, 0.060], art: [0.930, 0.250], switchPlate: [0.150, 0.300] },
+    living40p: { wall: [0.350, 0.420], floor: [0.800, 0.750], light: [0.450, 0.130], art: [0.940, 0.220], switchPlate: [0.300, 0.500] },
+    living40t: { wall: [0.320, 0.330], floor: [0.880, 0.750], light: [0.520, 0.070], art: [0.240, 0.420], switchPlate: [0.120, 0.300] },
+    living50p: { wall: [0.345, 0.300], floor: [0.350, 0.750], light: [0.550, 0.170], art: [0.330, 0.450], switchPlate: [0.295, 0.420] },
+    living50t: { wall: [0.610, 0.350], floor: [0.620, 0.750], light: [0.450, 0.170], art: [0.670, 0.440], switchPlate: [0.600, 0.300] },
+    living10p: { wall: [0.215, 0.300], floor: [0.500, 0.720], light: [0.550, 0.060], art: [0.870, 0.300], switchPlate: [0.230, 0.450] },
+    living10t: { wall: [0.220, 0.300], floor: [0.460, 0.680], light: [0.520, 0.060], art: [0.870, 0.330], switchPlate: [0.185, 0.500] },
+    /* 컨셉 거실 */
+    cLivingWarm:    { wall: [0.220, 0.300], floor: [0.620, 0.720], light: [0.500, 0.050], art: [0.750, 0.300], switchPlate: [0.245, 0.450] },
+    cLivingModern:  { wall: [0.250, 0.300], floor: [0.550, 0.750], light: [0.450, 0.100], art: [0.600, 0.350], switchPlate: [0.250, 0.450],
+                      film: [0.840, 0.500], filmSpec: [0.840, 0.500], doorHandle: [0.840, 0.500] },
+    cLivingJapandi: { wall: [0.320, 0.300], floor: [0.120, 0.720], light: [0.550, 0.200], art: [0.880, 0.350], switchPlate: [0.280, 0.450] },
+    /* 컨셉 주방 — ㄱ자 기본 컷과 다른 구도(일자 런)라 따로 잰다 */
+    cKitchen: { brand: [0.450, 0.220], kwall: [0.450, 0.380], counter: [0.440, 0.435], door: [0.875, 0.450], filmSpec: [0.875, 0.450] },
+    /* 현관 — 평형별 컷(18·25·45·54평은 평형 폭에 맞춰 그린 전용 사진) */
+    entry:    { midDoor: [0.480, 0.400], shoeCab: [0.840, 0.470], entryTile: [0.450, 0.750], fireDoor: [0.190, 0.450] },
+    entryP10: { midDoor: [0.450, 0.240], shoeCab: [0.820, 0.620], entryTile: [0.490, 0.750], fireDoor: [0.100, 0.450] },
+    entryP20: { midDoor: [0.490, 0.400], shoeCab: [0.800, 0.550], entryTile: [0.450, 0.750], fireDoor: [0.220, 0.400] },
+    entryP40: { midDoor: [0.460, 0.450], shoeCab: [0.810, 0.520], entryTile: [0.420, 0.750], fireDoor: [0.155, 0.450] },
+    entryP50: { midDoor: [0.550, 0.450], shoeCab: [0.830, 0.550], entryTile: [0.400, 0.740], fireDoor: [0.150, 0.500] },
+    /* 욕실 — 1칸(욕조) / 2칸(샤워부스) / 18평 샤워부스 */
+    bathTub:       { bathTile: [0.335, 0.280], bathFix: [0.615, 0.510], bathJoint: [0.400, 0.300], bathRoom: [0.220, 0.660] },
+    bathShower:    { bathTile: [0.360, 0.300], bathFix: [0.520, 0.620], bathJoint: [0.465, 0.420], bathRoom: [0.720, 0.450] },
+    bathShowerP10: { bathTile: [0.360, 0.300], bathFix: [0.550, 0.550], bathJoint: [0.445, 0.330], bathRoom: [0.300, 0.620] },
+    /* 안방·방1·방2·드레스룸 */
+    master:    { mWall: [0.380, 0.300], mFloor: [0.640, 0.750], mCloset: [0.780, 0.350], mLight: [0.450, 0.140] },
+    masterP10: { mWall: [0.300, 0.300], mFloor: [0.460, 0.680], mCloset: [0.700, 0.450], mLight: [0.450, 0.040] },
+    room1:     { r1Wall: [0.515, 0.150], r1Floor: [0.450, 0.750], r1Closet: [0.250, 0.450], r1Light: [0.560, 0.050] },
+    room2:     { r2Wall: [0.250, 0.300], r2Floor: [0.450, 0.750], r2Closet: [0.120, 0.500], r2Light: [0.550, 0.100] },
+    dressroom: { r2Wall: [0.730, 0.300], r2Floor: [0.600, 0.720], r2Closet: [0.400, 0.420], r2Light: [0.500, 0.080] }
+  };
+  /* 방3은 방2 컷을 그대로 쓰므로 같은 자리를 r3 키로도 열어 둔다 */
+  ['room2', 'dressroom'].forEach(function (fam) {
+    var t = LOUPE_CUT[fam];
+    ['Wall', 'Floor', 'Closet', 'Light'].forEach(function (sfx) {
+      if (t['r2' + sfx]) t['r3' + sfx] = t['r2' + sfx];
+    });
+  });
+
+  /* 다각형의 면적 중심 — 마스크·현관 구역의 중심점을 그대로 핀 자리로 쓴다 */
+  function polyCentroid(q) {
+    var n = q.length, a = 0, cx = 0, cy = 0, i, j;
+    for (i = 0; i < n; i++) {
+      j = (i + 1) % n;
+      var cr = q[i][0] * q[j][1] - q[j][0] * q[i][1];
+      a += cr; cx += (q[i][0] + q[j][0]) * cr; cy += (q[i][1] + q[j][1]) * cr;
+    }
+    if (Math.abs(a) < 1e-9) {
+      var sx = 0, sy = 0;
+      for (i = 0; i < n; i++) { sx += q[i][0]; sy += q[i][1]; }
+      return [sx / n, sy / n];
+    }
+    a *= 0.5;
+    return [cx / (6 * a), cy / (6 * a)];
+  }
+  /* 여러 폴리곤 중 가장 넓은 면(주방 상하부장은 윗장 띠)의 중심 */
+  function bigPolyCentroid(polys) {
+    var best = null, bestA = -1;
+    (polys || []).forEach(function (p) {
+      var q = (p && p.q) || p;
+      if (!q || !q.length || !q[0] || q[0].length !== 2) return;
+      var a = 0;
+      for (var i = 0; i < q.length; i++) { var j = (i + 1) % q.length; a += q[i][0] * q[j][1] - q[j][0] * q[i][1]; }
+      a = Math.abs(a / 2);
+      if (a > bestA) { bestA = a; best = q; }
+    });
+    return best ? polyCentroid(best) : null;
+  }
+  /* 주방 — 상하부장·상판·주방 벽·주방 문은 컷마다 잡아 둔 마스크 자리가 가장 정확하다 */
+  function kitchenCatSpot(cat) {
+    var m = KITCHEN_MASK[kitchenMaskKey()];
+    if (!m) return null;
+    return bigPolyCentroid(m[cat === 'filmSpec' ? 'kdoor' : cat]);
+  }
+  /* 현관 — 신발장·현관 바닥 타일 자리도 컷별 좌표가 있다 */
+  function entryCatSpot(cat, path) {
+    var z = ENTRY_ZONE[path];
+    if (!z) return null;
+    if (cat === 'shoeCab' && z.cab && z.cab.length) return polyCentroid(z.cab[0]);
+    if (cat === 'entryTile' && z.floor) return polyCentroid(z.floor);
+    return null;
+  }
+  /* 소품 — 캔버스에 그리는 자리 그대로(1280×720 픽셀 → 0~1) */
+  function propSpot(cat) {
+    var id = String(cat || '').replace(/^prop_/, '');
+    var shot = (state.space === 'bath') ? bathShot() : state.space;
+    var wide = (state.type === 'p40' || state.type === 'p50');
+    var P = {
+      'fan-radar3': [592, 176], 'fan-rawsler2': [592, 176], 'fan-airblow-c2': [592, 176],
+      'pend-ph5': [513, 318], 'pend-snowman25': [513, 300], 'pend-snowman40': [513, 300],
+      'lock-dr700': [298, 371], 'lock-l50': [298, 371],
+      'sensor-entry': [900, 470], 'sensor-kitchen': [559, 208], 'switch-aqara': [371, 323]
+    };
+    var px = null;
+    if (/^(curtain|blind)/.test(id)) px = wide ? [640, 378] : [1135, 425];
+    else if (/^mirror-/.test(id)) px = (shot === 'shower') ? [224, 154] : [914, 157];
+    else if (id === 'bath-set4') px = (shot === 'shower') ? [448, 220] : [1208, 392];
+    else if (id === 'bidet-novita') px = (shot === 'shower') ? [755, 493] : [1172, 667];
+    else px = P[id] || null;
+    return px ? [px[0] / 1280, px[1] / 720] : null;
+  }
+  /* 지금 시안 사진 경로 → 컷 패밀리 */
+  function loupeCutKey(path) {
+    var f = String(path || '').replace(/^images\//, '').replace(/\.(webp|png|jpe?g)$/i, '');
+    if (/^living-(white|gray)-/.test(f) || /^living-wall-/.test(f) || /^living-30-(stone|wood|flat)$/.test(f)) return 'living30';
+    if (/^living-30t-/.test(f)) return 'living30t';
+    if (/^living-20p-/.test(f)) return 'living20p';
+    if (/^living-20t-/.test(f)) return 'living20t';
+    if (/^living-40p-/.test(f)) return 'living40p';
+    if (/^living-40t-/.test(f)) return 'living40t';
+    if (/^living-50p-/.test(f)) return 'living50p';
+    if (/^living-50t-/.test(f)) return 'living50t';
+    if (/^living-10p-/.test(f)) return 'living10p';
+    if (/^living-10t-/.test(f)) return 'living10t';
+    if (/^concept-warm-living/.test(f)) return 'cLivingWarm';
+    if (/^concept-modern-living/.test(f)) return 'cLivingModern';
+    if (/^concept-japandi-living/.test(f)) return 'cLivingJapandi';
+    if (/^concept-(white|japandi|value)-kitchen/.test(f)) return 'cKitchen';
+    if (/^kitchen-/.test(f)) return 'kitchen';
+    if (/^bath-shower-/.test(f)) return /-p10$/.test(f) ? 'bathShowerP10' : 'bathShower';
+    if (/^concept-.*-bath/.test(f) || /^lbath-/.test(f)) return 'bathTub';
+    if (/^bath-/.test(f)) return 'bathShower';
+    if (/-p10$/.test(f) || /^entry-p10-/.test(f)) return 'entryP10';
+    if (/^entry-25-/.test(f)) return 'entryP20';
+    if (/^entry-45-/.test(f)) return 'entryP40';
+    if (/^entry-54-/.test(f)) return 'entryP50';
+    if (/^entry-/.test(f) || /^concept-.*-entry/.test(f)) return 'entry';
+    if (/^master-p10-/.test(f)) return 'masterP10';
+    if (/^master-/.test(f)) return 'master';
+    if (/^room1-/.test(f)) return 'room1';
+    if (/^room2-dressroom/.test(f)) return 'dressroom';
+    if (/^room2-/.test(f)) return 'room2';
+    return null;
+  }
   /* 필름·문손잡이는 컷마다 문 자리가 달라 필름 시공 좌표의 중심을 그대로 쓴다 */
   function filmSpot() {
     var e = doorFilmEntry(imgPath());
@@ -9491,45 +9678,124 @@
     return [sx / q.length, sy / q.length];
   }
   function loupeSpotFor(cat, sp) {
-    if (/^prop_/.test(cat)) return [0.55, 0.68];
-    if (cat === 'film' || cat === 'filmSpec' || cat === 'doorHandle') {
+    /* 소품은 캔버스에 그린 자리로 */
+    if (/^prop_/.test(cat)) return propSpot(cat) || [0.55, 0.68];
+    var path = imgPath();
+    var key = loupeCutKey(path);
+    var t = LOUPE_CUT[key] || null;
+    /* 필름·문손잡이 — 필름 시공 마스크(컷마다 잡아 둔 문 자리)의 중심 */
+    if ((cat === 'film' || cat === 'filmSpec' || cat === 'doorHandle') &&
+        sp !== 'kitchen' && sp !== 'entry' && sp !== 'bath') {
       var fs = filmSpot();
       if (fs) return fs;
+      if (t && (t[cat] || t.film)) return t[cat] || t.film;
     }
-    if (cat === 'art') return (sp === 'living' && state.type === 'p10') ? LOUPE_SPOT.living.art10 : LOUPE_SPOT.living.art;
+    /* 주방은 마스크가 가장 정확하다 */
+    if (key === 'kitchen' && (cat === 'brand' || cat === 'counter' || cat === 'kwall' || cat === 'door' || cat === 'filmSpec')) {
+      var ks = kitchenCatSpot(cat);
+      if (ks) return ks;
+    }
+    /* 현관 신발장은 구역 좌표(컷마다 다르다) */
+    if (cat === 'shoeCab') {
+      var es = entryCatSpot(cat, path);
+      if (es) return es;
+    }
+    if (t && t[cat]) return t[cat];
     var set = LOUPE_SPOT[sp] || LOUPE_SPOT.living;
     return set[cat] || null;
   }
   var loupeLeadDir = 'up';
+
+  /* 사진 좌표(0~1) → 프레임 픽셀. 시안은 object-fit:cover 로 그려지고,
+     지금 걸린 object-position(가로·세로 %)만큼 잘려 보이므로 그만큼 보정한다 */
+  function loupeFramePoint(a, fr) {
+    var fw = fr.clientWidth, fh = fr.clientHeight;
+    var layer = null;
+    for (var i = 0; i < layers.length; i++) { if (layers[i].classList.contains('on')) layer = layers[i]; }
+    var op = (layer && layer.style.objectPosition) || $('renderA').style.objectPosition || 'center 52%';
+    var ps = String(op).trim().split(/\s+/);
+    function frac(v, dflt) {
+      if (!v) return dflt;
+      v = String(v).replace('center', '50%').replace('left', '0%').replace('right', '100%')
+                      .replace('top', '0%').replace('bottom', '100%');
+      return /%$/.test(v) ? parseFloat(v) / 100 : dflt;
+    }
+    var ox = frac(ps[0], 0.5), oy = frac(ps[1], 0.52);
+    var sc = Math.max(fw / 1280, fh / 720);
+    var dw = 1280 * sc, dh = 720 * sc;
+    return [(fw - dw) * ox + a[0] * dw, (fh - dh) * oy + a[1] * dh, fw, fh];
+  }
+
+  function loupeMarks(on) {
+    var pin = $('loupePin'), link = $('loupeLink');
+    if (pin) pin.classList.toggle('on', !!on);
+    if (link) link.classList.toggle('on', !!on);
+  }
+
   function placeLoupe(cat) {
-    var el = $('loupe'), fr = $('frame');
+    var el = $('loupe'), fr = $('frame'), pin = $('loupePin'), link = $('loupeLink');
     if (!el || !fr) return;
     var a = loupeSpotFor(cat, state.space);
+    if (!a) {
+      el.style.right = ''; el.style.left = ''; el.style.top = ''; el.classList.remove('left');
+      loupeLeadDir = 'up'; loupeMarks(false);
+      return;
+    }
     var bw = el.offsetWidth || 104, bh = el.offsetHeight || 100;
-    if (!a) { el.style.right = ''; el.style.left = ''; el.style.top = ''; el.classList.remove('left'); loupeLeadDir = 'up'; return; }
-    var fw = fr.clientWidth, fh = fr.clientHeight;
-    /* 사진은 object-fit: cover 로 그려져 좌우·상하가 잘린다 — 잘린 만큼 좌표를 보정한다 */
-    var sc = Math.max(fw / 1280, fh / 720);
-    var px = a[0] * 1280 * sc - (1280 * sc - fw) / 2;
-    var py = a[1] * 720 * sc - (720 * sc - fh) * 0.52;
-    /* 부위를 가리지 않도록 오른쪽에 자리가 있으면 오른쪽, 없으면 왼쪽에 둔다 */
-    var gap = 16, left = (px + gap + bw <= fw - 6) ? px + gap : px - gap - bw;
-    left = Math.max(6, Math.min(fw - bw - 6, left));
-    if (fw - bw - 12 < 6) left = 6;
-    /* 상단 뱃지(평형 배지·초기화 버튼)와 하단 CURRENT SPEC 줄을 가리지 않게 안전 여백을 둔다 */
-    var minC = (fh < bh + 62) ? bh / 2 + 4 : 54 + bh / 2;
-    var maxC = (fh >= bh + 110) ? fh - 56 - bh / 2 : fh - bh / 2 - 8;
-    var cy = Math.max(minC, Math.min(Math.max(minC, maxC), py));
-    /* 왼쪽 위는 평형 배지·'평형 변경' 버튼 자리라 겹치면 그 아래로 내린다 */
-    var plateGuard = (left < 215) ? 82 : 0;
-    if (plateGuard && cy - bh / 2 < plateGuard) cy = Math.min(Math.max(minC, plateGuard + bh / 2), Math.max(minC, maxC));
+    var p = loupeFramePoint(a, fr);
+    var px = p[0], py = p[1], fw = p[2], fh = p[3];
+    px = Math.max(2, Math.min(fw - 2, px));
+    py = Math.max(2, Math.min(fh - 2, py));
+
+    /* 카드 자리 — 부위(핀)를 가리지 않는 쪽을 고른다: 오른쪽 → 왼쪽 → 아래 → 위 */
+    var gap = 18;
+    var bottomBar = 52;                       // 하단 CURRENT SPEC
+    var cands = [
+      [px + gap, py],
+      [px - gap - bw, py],
+      [px - bw / 2, py + gap + bh / 2],
+      [px - bw / 2, py - gap - bh / 2]
+    ];
+    var best = null, bestOverlap = true;
+    for (var i = 0; i < cands.length; i++) {
+      var cx0 = Math.max(6, Math.min(fw - bw - 6, cands[i][0]));
+      /* 왼쪽 위는 평형 배지·'평형 변경' 버튼 자리라 그 아래로 내린다 */
+      var guard = (cx0 < 215) ? 84 : 10;
+      var topMin = guard + bh / 2, topMax = fh - bottomBar - bh / 2;
+      if (topMax < topMin) { topMin = bh / 2 + 4; topMax = fh - bh / 2 - 4; }
+      var cy0 = Math.max(topMin, Math.min(topMax, cands[i][1]));
+      var over = (px > cx0 - 10 && px < cx0 + bw + 10 && py > cy0 - bh / 2 - 10 && py < cy0 + bh / 2 + 10);
+      if (!over) { best = [cx0, cy0]; bestOverlap = false; break; }
+      if (!best) best = [cx0, cy0];
+    }
+    var left = best[0], cy = best[1];
     el.style.right = 'auto';
     el.style.left = Math.round(left) + 'px';
     el.style.top = Math.round(cy) + 'px';
-    /* 안내선은 돋보기에서 부위를 향한다 — 돋보기가 부위보다 왼쪽이면 선을 오른쪽에 단다 */
-    el.classList.toggle('left', (left + bw) <= px);
-    var dy = py - cy;
-    loupeLeadDir = (dy > bh * 0.30) ? 'down' : (dy < -bh * 0.30 ? 'up' : 'mid');
+    el.classList.remove('left');
+
+    /* 노란 핀 — 부위 위에 정확히 */
+    if (pin) {
+      pin.style.left = Math.round(px) + 'px';
+      pin.style.top = Math.round(py) + 'px';
+    }
+    /* 지시선 — 핀에서 카드 테두리까지, 방향과 길이를 그때그때 계산 */
+    if (link && bestOverlap) { link.style.width = '0px'; }
+    else if (link) {
+      var ccx = left + bw / 2, ccy = cy;
+      var dx = ccx - px, dy = ccy - py;
+      var len = Math.sqrt(dx * dx + dy * dy) || 1;
+      var ux = dx / len, uy = dy / len;
+      var tx = Math.abs(ux) > 1e-6 ? (bw / 2) / Math.abs(ux) : 1e6;
+      var ty = Math.abs(uy) > 1e-6 ? (bh / 2) / Math.abs(uy) : 1e6;
+      var rest = Math.max(8, len - (Math.min(tx, ty) + 6));
+      link.style.left = Math.round(px) + 'px';
+      link.style.top = Math.round(py) + 'px';
+      link.style.width = Math.round(rest) + 'px';
+      link.style.transform = 'rotate(' + (Math.atan2(dy, dx) * 180 / Math.PI).toFixed(1) + 'deg)';
+    }
+    var dy2 = py - cy;
+    loupeLeadDir = (dy2 > bh * 0.30) ? 'down' : (dy2 < -bh * 0.30 ? 'up' : 'mid');
   }
 
   function renderLoupe(pulse) {
@@ -9539,12 +9805,14 @@
     // 견적 탭에서는 자재를 고르는 화면이 아니므로 돋보기를 걷는다
     if (state.view === 'quote') {
       el.classList.add('off');
+      loupeMarks(false);
       if (openBtn) openBtn.classList.remove('on');
       return;
     }
     var pick = loupePick();
     if (!pick) {
       el.classList.add('off');
+      loupeMarks(false);
       if (openBtn) openBtn.classList.remove('on');
       return;
     }
@@ -9569,9 +9837,8 @@
     $('loupeApp').textContent = meta.label;
     /* 고른 자재가 시공되는 부위로 돋보기를 옮긴다 (벽지·아트월=벽, 마루=바닥, 중문=문, 상판=상판 …) */
     placeLoupe(pick.cat);
-    var lead = $('loupeLead');
-    if (lead) lead.className = 'loupe-lead' + (loupeLeadDir === 'down' ? ' down' : loupeLeadDir === 'mid' ? ' mid' : '');
     el.classList.toggle('off', loupeClosed);
+    loupeMarks(!loupeClosed);
     if (openBtn) openBtn.classList.toggle('on', loupeClosed);
     if (pulse) {
       el.classList.remove('pulse');
