@@ -100,6 +100,15 @@
     transition: opacity 0.28s ease;
   }
   .surfcv.on { opacity: 1; }
+  /* 현관 재질 레이어 — 신발장·바닥 타일을 고른 재질로 다시 칠한다 */
+  .entrycv { z-index: 1; transition: opacity 0.28s ease; }
+  /* 현관에서는 오른쪽 신발장을 가리지 않도록 돋보기를 왼쪽으로 옮긴다 */
+  .loupe.left { left: 10px; right: auto; animation: loupein-l 0.28s cubic-bezier(.2,.85,.3,1.1) both; }
+  .loupe.left.off { transform: translateY(-50%) scale(0.9); }
+  @keyframes loupein-l { from { opacity: 0; transform: translateY(-50%) scale(0.86); } to { opacity: 1; transform: translateY(-50%) scale(1); } }
+  .loupe.left .loupe-lead { left: auto; right: -24px; transform-origin: 0% 50%; transform: rotate(150deg); }
+  .loupe.left .loupe-lead.mid { transform: rotate(180deg); }
+  .loupe.left .loupe-lead.down { transform: rotate(210deg); }
   /* 소품 합성 레이어 — 문·문틀 레이어 위에 얹힌다 */
   .propcv { z-index: 1; transition: opacity 0.3s ease; }
   .sweep {
@@ -467,6 +476,15 @@
     font-size: 8px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
+  /* 실물 제품 카드 — 잘리지 않게 전체를 담고, 스튜디오 배경 위에 올린다 */
+  .sw.prod .tile {
+    background-size: contain !important; background-position: center !important;
+    background-repeat: no-repeat !important; background-color: #15161a;
+    padding: 5px;
+    background-origin: content-box;
+  }
+  .swgrid.propgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .swgrid.propgrid .sw .tile { aspect-ratio: 16 / 11; }
   .swgrid.dense { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .swgrid.dense .sw .tile { aspect-ratio: 16 / 9; }
   .sw .ck {
@@ -1643,6 +1661,18 @@
     55%  { transform: translateY(-50%) scale(0.99); }
     100% { transform: translateY(-50%) scale(1); }
   }
+  /* 제품 전체 보기 — 아래쪽을 가리던 그라데이션과 스튜디오 배경 */
+  .loupe.full .loupe-tex { background-color: #101116; }
+  .loupe.full .loupe-card::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(0,0,0,0) 62%, rgba(8,9,11,0.82) 100%);
+  }
+  .loupe.full .loupe-card { border-color: rgba(255,192,0,0.5); }
+  .loupe.full { width: 120px; height: 112px; }
+  .loupe.full .loupe-txt { bottom: 4px; left: 6px; right: 6px; }
+  .loupe.full .loupe-brand { font-size: 7px; }
+  .loupe.full .loupe-name { -webkit-line-clamp: 1; font-size: 9px; }
+  .loupe.full .loupe-app { font-size: 7px; }
   .loupe-zoom {
     position: absolute; left: 6px; top: 5px; z-index: 2;
     padding: 1px 3px; border-radius: 3px; background: rgba(0,0,0,0.42);
@@ -1835,6 +1865,7 @@
       <div class="grade" id="gDoor" aria-hidden="true"></div>
       <div class="grade" id="gWash" aria-hidden="true"></div>
       <canvas class="surfcv" id="surfCv" width="1280" height="720" aria-hidden="true"></canvas>
+      <canvas class="doorcv entrycv" id="entryCv" width="1280" height="720" aria-hidden="true"></canvas>
       <canvas class="doorcv" id="doorCv" width="1280" height="720" aria-hidden="true"></canvas>
       <canvas class="doorcv propcv" id="propCv" width="1280" height="720" aria-hidden="true"></canvas>
       <div class="sweep" id="sweep" aria-hidden="true"></div>
@@ -4291,11 +4322,16 @@
 
   /* ═══════════ 4. 카드 만들기 ═══════════ */
 
+  // 문손잡이·스위치·인테리어 소품은 실물 사진이라 잘라 보이면 디자인을 알 수 없다 — 카드에서 제품 전체를 보여 준다
+  function isProdCat(cat) {
+    return cat === 'doorHandle' || cat === 'switchPlate' || /^prop_/.test(cat);
+  }
+
   function swatchHTML(cat, val) {
     var o = DATA[cat][val];
     var hasInfo = !!INFO[cat + ':' + val];
     var locked = false;   // 18평도 1칸 / 2칸을 그대로 고를 수 있다
-    return '<div class="sw' + (locked ? ' locked' : '') + '" data-set="' + cat + '" data-val="' + val + '" role="button" tabindex="0" aria-pressed="false">' +
+    return '<div class="sw' + (locked ? ' locked' : '') + (isProdCat(cat) && val !== 'keep' && val !== 'none' ? ' prod' : '') + '" data-set="' + cat + '" data-val="' + val + '" role="button" tabindex="0" aria-pressed="false">' +
       '<span class="tilewrap">' +
         '<span class="tile" style="background:' + o.sw + '"></span>' +
         (hasInfo ? '<button type="button" class="infobtn" data-info="' + cat + ':' + val + '" aria-label="' + o.n + ' 자재 설명 보기">!</button>' : '') +
@@ -4309,7 +4345,7 @@
   }
 
   function gridHTML(cat) {
-    var dense = (cat === 'filmSpec' || cat === 'bathTile') ? ' dense' : '';
+    var dense = (cat === 'filmSpec' || cat === 'bathTile') ? ' dense' : (/^prop_/.test(cat) ? ' propgrid' : '');
     return '<div class="swgrid' + dense + '">' +
       Object.keys(DATA[cat]).map(function (v) { return swatchHTML(cat, v); }).join('') + '</div>';
   }
@@ -5949,11 +5985,484 @@
       activeLayer = (activeLayer + 1) % 2;
       shownPath = path;
       paintSurfaces();
+      paintEntry();
       paintDoorFilm();
       paintProps();
     };
     if (imgPathOf(next) === path && next.complete) commit();
     else { next.onload = commit; next.onerror = null; setImgPath(next, path); }
+  }
+
+  /* ═══ 6c. 현관 재질 페인터 — 신발장·바닥 타일을 고른 재질로 실제 다시 칠한다 ═══
+     평형별 현관 컷마다 신발장 면·바닥 자리를 정규화 좌표(0~1, 1280×720 기준)로 잡아 두고,
+     고른 옵션에 따라 그 면만 재질(무몰딩 PET / 프리미엄 우드 + 간접조명 / 포세린·테라조)로
+     다시 칠한다. 사진을 갈아 끼우지 않으므로 중문·방화문 필름·소품 레이어와 겹쳐도 어긋나지 않는다.
+     밝기·그림자는 원본 사진을 흐리게 줄인 조도 맵에서 가져와 방의 조명에 그대로 묻힌다. */
+  var ENTRY_ZONE = {
+    'images/entry-none-p10.webp': {
+      cab: [[[0.697,0.505],[0.938,0.545],[0.938,0.848],[0.697,0.748]],
+            [[0.938,0.545],[1.0,0.553],[1.0,0.928],[0.938,0.905]]],
+      tall: [[0.697,0.505],[1.0,0.553],[1.0,-0.02],[0.697,-0.02]],
+      niche: [[0.700,0.748],[1.0,0.852],[1.0,1.02],[0.700,0.950]],
+      seams: [[0.800,0.518,0.800,0.780],[0.869,0.531,0.869,0.815]],
+      base: [[0.700,0.798],[1.0,0.925]],
+      floor: [[0.196,1.0],[0.742,1.0],[0.667,0.678],[0.356,0.612]],
+      tiles: [2.6,3.4]
+    },
+    'images/entry-slim-p10.webp': {
+      cab: [[[0.700,0.500],[0.940,0.540],[0.940,0.845],[0.700,0.745]],
+            [[0.940,0.540],[1.0,0.548],[1.0,0.925],[0.940,0.900]]],
+      tall: [[0.700,0.500],[1.0,0.548],[1.0,-0.02],[0.700,-0.02]],
+      niche: [[0.703,0.745],[1.0,0.850],[1.0,1.02],[0.703,0.950]],
+      seams: [[0.802,0.514,0.802,0.778],[0.871,0.527,0.871,0.812]],
+      base: [[0.703,0.797],[1.0,0.922]],
+      floor: [[0.196,1.0],[0.742,1.0],[0.668,0.676],[0.356,0.610]],
+      tiles: [2.6,3.4]
+    },
+    'images/entry-slide-p10.webp': {
+      cab: [[[0.700,0.500],[0.940,0.540],[0.940,0.845],[0.700,0.745]],
+            [[0.940,0.540],[1.0,0.548],[1.0,0.925],[0.940,0.900]]],
+      tall: [[0.700,0.500],[1.0,0.548],[1.0,-0.02],[0.700,-0.02]],
+      niche: [[0.703,0.745],[1.0,0.850],[1.0,1.02],[0.703,0.950]],
+      seams: [[0.802,0.514,0.802,0.778],[0.871,0.527,0.871,0.812]],
+      base: [[0.703,0.797],[1.0,0.922]],
+      floor: [[0.196,1.0],[0.742,1.0],[0.668,0.676],[0.356,0.610]],
+      tiles: [2.6,3.4]
+    },
+    'images/entry-slim-p20.webp': {
+      cab: [[[0.665,0.305],[0.865,0.288],[0.865,0.778],[0.665,0.792]],
+            [[0.865,0.288],[0.970,0.300],[0.970,0.800],[0.865,0.778]]],
+      tall: [[0.665,0.305],[0.970,0.300],[0.970,-0.02],[0.665,-0.02]],
+      niche: [[0.660,0.790],[0.975,0.795],[0.975,1.02],[0.660,1.00]],
+      seams: [[0.733,0.300,0.733,0.790],[0.800,0.294,0.800,0.784]],
+      base: [[0.665,0.792],[0.865,0.778]],
+      floor: [[0.200,1.0],[0.840,1.0],[0.660,0.800],[0.300,0.775]],
+      tiles: [3.0,4.0]
+    },
+    'images/entry-slim-p40.webp': {
+      cab: [[[0.620,0.135],[1.0,0.060],[1.0,0.930],[0.620,0.955]]],
+      skip: [[[0.678,0.215],[0.737,0.200],[0.737,0.600],[0.678,0.590]]],
+      tall: null,
+      seams: [[0.780,0.120,0.780,0.925],[0.860,0.095,0.860,0.905]],
+      base: [[0.620,0.955],[1.0,0.930]],
+      floor: [[0.020,1.0],[0.755,1.0],[0.735,0.790],[0.108,0.800]],
+      tiles: [3.4,4.2]
+    },
+    'images/entry-slim-p50.webp': {
+      cab: [[[0.660,0.120],[1.0,0.030],[1.0,0.930],[0.660,0.965]]],
+      skip: [[[0.700,0.170],[0.770,0.150],[0.770,0.560],[0.700,0.560]]],
+      tall: null,
+      seams: [[0.800,0.100,0.800,0.945],[0.890,0.075,0.890,0.930]],
+      base: [[0.660,0.965],[1.0,0.930]],
+      floor: [[0.000,0.960],[0.760,1.0],[0.740,0.790],[0.135,0.800]],
+      tiles: [3.6,4.4]
+    },
+    'images/entry-none.webp': {
+      cab: [[[0.660,0.020],[1.0,0.010],[1.0,0.930],[0.660,0.930]]],
+      skip: [[[0.845,0.720],[0.958,0.720],[0.958,0.930],[0.845,0.930]]],
+      tall: null,
+      seams: [[0.706,0.018,0.706,0.928],[0.760,0.015,0.760,0.928],[0.830,0.010,0.830,0.928],[0.918,0.006,0.918,0.928]],
+      base: [[0.660,0.930],[0.845,0.930]],
+      floor: [[0.185,1.0],[0.710,0.995],[0.668,0.755],[0.305,0.745]],
+      tiles: [3.0,4.0]
+    },
+    'images/entry-slim.webp': {
+      cab: [[[0.650,0.010],[1.0,0.004],[1.0,0.930],[0.650,0.945]]],
+      skip: [[[0.655,0.680],[0.752,0.690],[0.752,0.930],[0.655,0.930]]],
+      tall: null,
+      seams: [[0.700,0.008,0.700,0.943],[0.790,0.006,0.790,0.938],[0.870,0.005,0.870,0.934],[0.940,0.004,0.940,0.932]],
+      base: [[0.650,0.945],[1.0,0.930]],
+      floor: [[0.060,1.0],[0.660,0.985],[0.640,0.742],[0.300,0.740]],
+      tiles: [3.0,4.0]
+    },
+    'images/entry-slide.webp': {
+      cab: [[[0.650,0.010],[1.0,0.004],[1.0,0.930],[0.650,0.945]]],
+      skip: [[[0.655,0.680],[0.752,0.690],[0.752,0.930],[0.655,0.930]]],
+      tall: null,
+      seams: [[0.700,0.008,0.700,0.943],[0.790,0.006,0.790,0.938],[0.870,0.005,0.870,0.934],[0.940,0.004,0.940,0.932]],
+      base: [[0.650,0.945],[1.0,0.930]],
+      floor: [[0.060,1.0],[0.660,0.985],[0.640,0.742],[0.300,0.740]],
+      tiles: [3.0,4.0]
+    }
+  };
+
+  var ENTRY_MAT = {
+    pet:     { c: [224, 223, 218], grain: 0.010, cap: 0.97 },
+    premium: { c: [173, 129, 84],  grain: 0.085, cap: 1.10 }
+  };
+  var ENTRY_TILE = {
+    porcelain: { c: [208, 200, 186], grout: [186, 180, 170], chip: 0 },
+    terrazzo:  { c: [214, 204, 188], grout: [196, 188, 174], chip: 1 }
+  };
+
+  var eCache = { path: '', w: 0, h: 0, pix: null, blur: null };
+  var eInvCache = {};
+
+  function eHomography(q) {
+    var A = [], b = [], i;
+    var src = [[0,0],[1,0],[1,1],[0,1]];
+    for (i = 0; i < 4; i++) {
+      var x = src[i][0], y = src[i][1], X = q[i][0], Y = q[i][1];
+      A.push([x,y,1,0,0,0,-X*x,-X*y]); b.push(X);
+      A.push([0,0,0,x,y,1,-Y*x,-Y*y]); b.push(Y);
+    }
+    var M = [], n = 8;
+    for (i = 0; i < n; i++) { M.push(A[i].concat([b[i]])); }
+    for (var col = 0; col < n; col++) {
+      var piv = col;
+      for (var r = col + 1; r < n; r++) if (Math.abs(M[r][col]) > Math.abs(M[piv][col])) piv = r;
+      var t = M[col]; M[col] = M[piv]; M[piv] = t;
+      var pv = M[col][col];
+      if (Math.abs(pv) < 1e-12) return null;
+      for (var j = col; j <= n; j++) M[col][j] /= pv;
+      for (r = 0; r < n; r++) {
+        if (r === col) continue;
+        var f = M[r][col];
+        if (Math.abs(f) < 1e-12) continue;
+        for (j = col; j <= n; j++) M[r][j] -= f * M[col][j];
+      }
+    }
+    var h = [];
+    for (i = 0; i < n; i++) h.push(M[i][n]);
+    return h;
+  }
+
+  function eInvert(h) {
+    var a = h[0], b = h[1], c = h[2], d = h[3], e = h[4], f = h[5], g = h[6], k = h[7];
+    var det = a * (e - f * k) - b * (d - f * g) + c * (d * k - e * g);
+    if (Math.abs(det) < 1e-12) return null;
+    var A = (e - f * k) / det, B = (c * k - b) / det, C = (b * f - c * e) / det;
+    var D = (f * g - d) / det, E = (a - c * g) / det, F = (c * d - a * f) / det;
+    var G = (d * k - e * g) / det, Hh = (b * g - a * k) / det, I = (a * e - b * d) / det;
+    return [A, B, C, D, E, F, G, Hh, I];
+  }
+
+  function eQuadInv(quad, w, h) {
+    var key = quad.join('|') + '@' + w + 'x' + h;
+    if (eInvCache[key] !== undefined) return eInvCache[key];
+    var q = quad.map(function (p) { return [p[0] * w, p[1] * h]; });
+    var Hm = eHomography(q);
+    var inv = Hm ? eInvert(Hm) : null;
+    var out = inv ? { m: inv, q: q } : null;
+    eInvCache[key] = out;
+    return out;
+  }
+
+  function eInPoly(x, y, poly) {
+    var inside = false;
+    for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      var xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1];
+      if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi + 1e-12) + xi)) inside = !inside;
+    }
+    return inside;
+  }
+
+  // 원본 사진의 조도(밝기) 맵 — 1/16로 줄여 부드러운 빛의 흐름만 가져온다
+  function ePrepare(img) {
+    var path = imgPathOf(img) || img.getAttribute('src') || '';
+    if (eCache.path === path && eCache.pix) return eCache;
+    var nw = img.naturalWidth, nh = img.naturalHeight;
+    if (!nw || !nh) return null;
+    // 화면 표시는 390px 폭 — 절반 해상도로 칠해도 같아 보이고 4배 빠르다
+    var sc = (nw > 800 ? 0.5 : 1);
+    var w = Math.round(nw * sc), h = Math.round(nh * sc);
+    var c = document.createElement('canvas'); c.width = w; c.height = h;
+    var cx = c.getContext('2d');
+    cx.drawImage(img, 0, 0, w, h);
+    var pix = null;
+    try { pix = cx.getImageData(0, 0, w, h); } catch (e) { pix = null; }
+    var bw = Math.max(8, Math.round(w / 16)), bh = Math.max(6, Math.round(h / 16));
+    var bc = document.createElement('canvas'); bc.width = bw; bc.height = bh;
+    var bx = bc.getContext('2d');
+    bx.drawImage(img, 0, 0, bw, bh);
+    var blur = null;
+    try {
+      var bd = bx.getImageData(0, 0, bw, bh).data, map = new Float32Array(bw * bh);
+      for (var i = 0; i < bw * bh; i++) map[i] = 0.299 * bd[i * 4] + 0.587 * bd[i * 4 + 1] + 0.114 * bd[i * 4 + 2];
+      blur = { w: bw, h: bh, d: map };
+    } catch (e2) { blur = null; }
+    eCache = { path: path, w: w, h: h, pix: pix, blur: blur };
+    return eCache;
+  }
+
+  function eBlurAt(rec, x, y) {
+    var b = rec.blur; if (!b) return 140;
+    var fx = Math.min(b.w - 1.001, Math.max(0, x / rec.w * b.w - 0.5));
+    var fy = Math.min(b.h - 1.001, Math.max(0, y / rec.h * b.h - 0.5));
+    var x0 = fx | 0, y0 = fy | 0, tx = fx - x0, ty = fy - y0;
+    var i0 = y0 * b.w + x0, i1 = i0 + b.w;
+    return (b.d[i0] * (1 - tx) + b.d[i0 + 1] * tx) * (1 - ty) + (b.d[i1] * (1 - tx) + b.d[i1 + 1] * tx) * ty;
+  }
+
+  function eHash(a, b) {
+    var x = (a * 374761393 + b * 668265263) & 0x7fffffff;
+    x = (x ^ (x >> 13)) * 1274126177 & 0x7fffffff;
+    return ((x ^ (x >> 16)) & 0x7fffffff) / 2147483647;
+  }
+
+  function eClamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+
+  /* 한 면을 재질로 다시 칠한다. out = RGBA 버퍼(투명), skip = 칠하지 않을 폴리곤 */
+  function ePaintFace(rec, out, quad, mat, meanRef, skip, flat) {
+    var w = rec.w, h = rec.h, px = rec.pix.data;
+    var geo = eQuadInv(quad, w, h);
+    if (!geo) return;
+    var m = geo.m, q = geo.q;
+    var xs = [q[0][0], q[1][0], q[2][0], q[3][0]], ys = [q[0][1], q[1][1], q[2][1], q[3][1]];
+    var x0 = Math.max(0, Math.floor(Math.min.apply(null, xs))), x1 = Math.min(w - 1, Math.ceil(Math.max.apply(null, xs)));
+    var y0 = Math.max(0, Math.floor(Math.min.apply(null, ys))), y1 = Math.min(h - 1, Math.ceil(Math.max.apply(null, ys)));
+    var skipp = skip && skip.length ? skip : null;
+    // 면의 평균 밝기
+    var tot = 0, cnt = 0, sx = 0, sy = 0;
+    for (var yy = y0; yy <= y1; yy += 2) {
+      for (var xx = x0; xx <= x1; xx += 2) {
+        var den = m[6] * xx + m[7] * yy + m[8];
+        if (Math.abs(den) < 1e-9) continue;
+        var u = (m[0] * xx + m[1] * yy + m[2]) / den, v = (m[3] * xx + m[4] * yy + m[5]) / den;
+        if (u < 0 || u > 1 || v < 0 || v > 1) continue;
+        tot += eBlurAt(rec, xx, yy); cnt++; sx += xx; sy += yy;
+      }
+    }
+    if (!cnt) return;
+    var own = tot / cnt;
+    var mean = meanRef ? Math.sqrt(own * meanRef) : own;
+    var col = mat.c;
+    for (yy = y0; yy <= y1; yy++) {
+      for (xx = x0; xx <= x1; xx++) {
+        den = m[6] * xx + m[7] * yy + m[8];
+        if (Math.abs(den) < 1e-9) continue;
+        u = (m[0] * xx + m[1] * yy + m[2]) / den;
+        v = (m[3] * xx + m[4] * yy + m[5]) / den;
+        if (u < 0 || u > 1 || v < 0 || v > 1) continue;
+        // 경계 안티에일리어싱 — 화면 픽셀 기준
+        var ux = (m[0] * (xx + 1) + m[1] * yy + m[2]) / (m[6] * (xx + 1) + m[7] * yy + m[8]);
+        var vy = (m[3] * xx + m[4] * (yy + 1) + m[5]) / (m[6] * xx + m[7] * (yy + 1) + m[8]);
+        var dux = Math.abs(ux - u) + 1e-6, dvy = Math.abs(vy - v) + 1e-6;
+        var cov = Math.min(1, Math.min(Math.min(u, 1 - u) / dux, Math.min(v, 1 - v) / dvy) / 1.1);
+        if (cov <= 0) continue;
+        var inside = true;
+        if (skipp) {
+          for (var si = 0; si < skipp.length; si++) { if (eInPoly(xx / w, yy / h, skipp[si])) { inside = false; break; } }
+          if (!inside) continue;
+        }
+        var L = eBlurAt(rec, xx, yy);
+        var s = 1 + (flat ? 0.18 : 0.45) * (eClamp(L / Math.max(1, mean), 0.70, 1.30) - 1);
+        var g = 1;
+        if (mat.grain) {
+          g += mat.grain * Math.sin(2 * Math.PI * (u * 4.2 + 0.35 * v + 0.55 * Math.sin(v * 1.7)));
+          g += mat.grain * 0.5 * Math.sin(2 * Math.PI * u * 11.3 + 2.1);
+          g += mat.grain * 0.26 * Math.sin(2 * Math.PI * (u * 27 - v * 0.55));
+        }
+        var f = Math.min(mat.cap, s * g * (0.955 + 0.075 * (1 - v)) * (1 - 0.05 * Math.abs(u - 0.5)));
+        var idx = (yy * w + xx) * 4;
+        var a = cov;
+        out[idx]     = Math.round(col[0] * f * a + px[idx] * (1 - a));
+        out[idx + 1] = Math.round(col[1] * f * a + px[idx + 1] * (1 - a));
+        out[idx + 2] = Math.round(col[2] * f * a + px[idx + 2] * (1 - a));
+        out[idx + 3] = 255;
+      }
+    }
+  }
+
+  /* 바닥 — 바닥 폴리곤에 타일 격자를 원근에 맞춰 다시 칠한다 */
+  function ePaintFloor(rec, out, zone, tileSpec) {
+    var w = rec.w, h = rec.h, px = rec.pix.data;
+    var geo = eQuadInv(zone.floor, w, h);
+    if (!geo) return;
+    var m = geo.m, q = geo.q;
+    var nx = zone.tiles[0], ny = zone.tiles[1];
+    var xs = [q[0][0], q[1][0], q[2][0], q[3][0]], ys = [q[0][1], q[1][1], q[2][1], q[3][1]];
+    var x0 = Math.max(0, Math.floor(Math.min.apply(null, xs))), x1 = Math.min(w - 1, Math.ceil(Math.max.apply(null, xs)));
+    var y0 = Math.max(0, Math.floor(Math.min.apply(null, ys))), y1 = Math.min(h - 1, Math.ceil(Math.max.apply(null, ys)));
+    var tot = 0, cnt = 0, tr = 0, tg = 0, tb = 0;
+    for (var yy = y0; yy <= y1; yy += 2) {
+      for (var xx = x0; xx <= x1; xx += 2) {
+        var den = m[6] * xx + m[7] * yy + m[8];
+        if (Math.abs(den) < 1e-9) continue;
+        var u = (m[0] * xx + m[1] * yy + m[2]) / den, v = (m[3] * xx + m[4] * yy + m[5]) / den;
+        if (u < 0 || u > 1 || v < 0 || v > 1) continue;
+        tot += eBlurAt(rec, xx, yy); cnt++;
+        var oi = (yy * w + xx) * 4; tr += px[oi]; tg += px[oi + 1]; tb += px[oi + 2];
+      }
+    }
+    if (!cnt) return;
+    var mean = tot / cnt;
+    var ml = Math.max(1, (0.299 * tr + 0.587 * tg + 0.114 * tb) / cnt);
+    var WB = [
+      1 + 0.40 * (eClamp((tr / cnt) / ml, 0.82, 1.20) - 1),
+      1 + 0.40 * (eClamp((tg / cnt) / ml, 0.82, 1.20) - 1),
+      1 + 0.40 * (eClamp((tb / cnt) / ml, 0.82, 1.20) - 1)
+    ];
+    var base = tileSpec.c, grout = tileSpec.grout, chip = tileSpec.chip;
+    for (yy = y0; yy <= y1; yy++) {
+      for (xx = x0; xx <= x1; xx++) {
+        den = m[6] * xx + m[7] * yy + m[8];
+        if (Math.abs(den) < 1e-9) continue;
+        u = (m[0] * xx + m[1] * yy + m[2]) / den;
+        v = (m[3] * xx + m[4] * yy + m[5]) / den;
+        if (u < 0.0015 || u > 0.9985 || v < 0.0015 || v > 0.9985) continue;
+        var uxp = ((m[0] * (xx + 1) + m[1] * yy + m[2]) / (m[6] * (xx + 1) + m[7] * yy + m[8]) - u) * nx;
+        var vyp = ((m[3] * xx + m[4] * (yy + 1) + m[5]) / (m[6] * xx + m[7] * (yy + 1) + m[8]) - v) * ny;
+        uxp = Math.max(1e-5, Math.abs(uxp)); vyp = Math.max(1e-5, Math.abs(vyp));
+        var tu = u * nx, tv = v * ny;
+        var iu = Math.floor(tu), iv = Math.floor(tv), fu = tu - iu, fv = tv - iv;
+        var dpx = Math.min(Math.min(fu, 1 - fu) / uxp, Math.min(fv, 1 - fv) / vyp);
+        var groutMix = 0;
+        if (dpx < 2.2) {
+          var k = eClamp(dpx / 2.2, 0, 1);
+          groutMix = (1 - (k * k * (3 - 2 * k))) * 0.9;
+        }
+        var jit = 1 + (eHash(iu, iv) - 0.5) * (chip ? 0.04 : 0.022);
+        var grain = 1 + (chip ? 0.014 : 0.008) * Math.sin(2 * Math.PI * (tu * 0.9 + fv * 1.2));
+        var L = eBlurAt(rec, xx, yy);
+        var s = 1 + 0.75 * (eClamp(L / Math.max(1, mean), 0.62, 1.30) - 1);
+        var edgepx = Math.min(u, 1 - u, v, 1 - v) * Math.min(w, h) * 0.5;
+        var contact = 1 - 0.16 * Math.exp(-edgepx / 7);
+        var f = s * jit * grain * contact;
+        var r = base[0] * f, g2 = base[1] * f, b = base[2] * f;
+        if (chip) {
+          var cw = 26, cu = Math.floor(tu * cw), cv = Math.floor(tv * cw);
+          var fu2 = tu * cw - cu, fv2 = tv * cw - cv, hv = eHash(cu + 91, cv + 17);
+          if (hv < 0.24) {
+            var rad = 0.16 + 0.20 * eHash(cu + 7, cv + 3);
+            var dx = fu2 - 0.5, dy = fv2 - 0.5;
+            if (dx * dx + dy * dy < rad * rad) {
+              if (hv < 0.10) { r *= 0.84; g2 *= 0.82; b *= 0.80; }
+              else if (hv < 0.16) { r *= 1.07; g2 *= 1.05; b *= 1.01; }
+              else { r *= 0.92; g2 *= 0.90; b *= 0.87; }
+            }
+          }
+        }
+        if (groutMix > 0) {
+          r = r * (1 - groutMix) + grout[0] * f * groutMix;
+          g2 = g2 * (1 - groutMix) + grout[1] * f * groutMix;
+          b = b * (1 - groutMix) + grout[2] * f * groutMix;
+        }
+        var oi2 = (yy * w + xx) * 4;
+        var a2 = Math.min(1, Math.min(Math.min(u, 1 - u) / 0.004, Math.min(v, 1 - v) / 0.004));
+        out[oi2]     = Math.round(eClamp(r * WB[0], 0, 255) * a2 + px[oi2] * (1 - a2));
+        out[oi2 + 1] = Math.round(eClamp(g2 * WB[1], 0, 255) * a2 + px[oi2 + 1] * (1 - a2));
+        out[oi2 + 2] = Math.round(eClamp(b * WB[2], 0, 255) * a2 + px[oi2 + 2] * (1 - a2));
+        out[oi2 + 3] = 255;
+      }
+    }
+  }
+
+  var entryPaintKey = '';
+  function paintEntry() {
+    var cv = $('entryCv');
+    if (!cv) return;
+    var sp = state.space;
+    if (sp !== 'entry' || state.view === 'quote') { cv.classList.remove('on'); entryPaintKey = ''; return; }
+    var path = imgPath();
+    var zone = ENTRY_ZONE[path];
+    var img = currentLayerImg();
+    if (!zone || !img || !img.naturalWidth || imgPathOf(img) !== path || conceptCut(sp)) {
+      cv.classList.remove('on');
+      entryPaintKey = '';
+      return;
+    }
+    var key = path + '|' + state.shoeCab + '|' + state.entryTile;
+    if (key === entryPaintKey && cv.classList.contains('on')) return;
+    var rec = ePrepare(img);
+    if (!rec || !rec.pix || !rec.blur) { cv.classList.remove('on'); return; }
+
+    var w = rec.w, h = rec.h;
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    var out = new Uint8ClampedArray(w * h * 4);
+    var matSpec = ENTRY_MAT[state.shoeCab];
+
+    // 신발장은 '기존 유지'면 손대지 않는다
+    if (matSpec) {
+      var mean0 = null;
+      // 도어 면 평균으로 전체 톤을 맞춘다 (키큰장까지 같은 재질로 보이도록)
+      var probe = eQuadInv(zone.cab[0], w, h);
+      if (probe) {
+        var mm = probe.m, t0 = 0, c0 = 0;
+        var pq = probe.q;
+        var pxs = [pq[0][0], pq[1][0], pq[2][0], pq[3][0]], pys = [pq[0][1], pq[1][1], pq[2][1], pq[3][1]];
+        for (var yy0 = Math.max(0, Math.floor(Math.min.apply(null, pys))); yy0 <= Math.min(h - 1, Math.ceil(Math.max.apply(null, pys))); yy0 += 2) {
+          for (var xx0 = Math.max(0, Math.floor(Math.min.apply(null, pxs))); xx0 <= Math.min(w - 1, Math.ceil(Math.max.apply(null, pxs))); xx0 += 2) {
+            var dn = mm[6] * xx0 + mm[7] * yy0 + mm[8];
+            if (Math.abs(dn) < 1e-9) continue;
+            var uu = (mm[0] * xx0 + mm[1] * yy0 + mm[2]) / dn, vv = (mm[3] * xx0 + mm[4] * yy0 + mm[5]) / dn;
+            if (uu < 0 || uu > 1 || vv < 0 || vv > 1) continue;
+            t0 += eBlurAt(rec, xx0, yy0); c0++;
+          }
+        }
+        if (c0) mean0 = t0 / c0;
+      }
+      var sk = zone.skip || [];
+      for (var i = 0; i < zone.cab.length; i++) ePaintFace(rec, out, zone.cab[i], matSpec, mean0, sk, false);
+      if (zone.tall) ePaintFace(rec, out, zone.tall, matSpec, mean0, sk, false);
+      // 무몰딩 PET = 하부 오픈장까지 문짝으로 막은 '풀장'
+      if (state.shoeCab === 'pet') {
+        var holes = zone.niche ? [zone.niche] : sk;
+        for (var j = 0; j < holes.length; j++) ePaintFace(rec, out, holes[j], matSpec, mean0, null, true);
+      }
+    }
+    ePaintFloor(rec, out, zone, ENTRY_TILE[state.entryTile] || ENTRY_TILE.porcelain);
+
+    var ctx = cv.getContext('2d');
+    var id = ctx.createImageData(w, h);
+    id.data.set(out);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    ctx.putImageData(id, 0, 0);
+
+    // 도어 이음새 · 바닥 문턱 · 하부 간접조명
+    if (matSpec) {
+      var seamCol = state.shoeCab === 'pet' ? 'rgba(92,92,90,0.42)' : 'rgba(74,50,26,0.55)';
+      var hiCol = state.shoeCab === 'pet' ? 'rgba(255,255,255,0.36)' : 'rgba(255,240,210,0.30)';
+      ctx.save();
+      ctx.lineWidth = Math.max(1.2, w / 900);
+      (zone.seams || []).forEach(function (s) {
+        // 이음새 주변을 넓게 어둡게 — 문짝이 겹쳐 보이는 깊이감
+        ctx.strokeStyle = state.shoeCab === 'pet' ? 'rgba(64,64,62,0.10)' : 'rgba(52,34,16,0.16)';
+        ctx.lineWidth = Math.max(6, w / 160);
+        ctx.beginPath(); ctx.moveTo(s[0] * w, s[1] * h); ctx.lineTo(s[2] * w, s[3] * h); ctx.stroke();
+        ctx.strokeStyle = seamCol;
+        ctx.lineWidth = Math.max(1.4, w / 900);
+        ctx.beginPath(); ctx.moveTo(s[0] * w, s[1] * h); ctx.lineTo(s[2] * w, s[3] * h); ctx.stroke();
+        ctx.strokeStyle = hiCol;
+        ctx.beginPath(); ctx.moveTo(s[0] * w + 2.5, s[1] * h); ctx.lineTo(s[2] * w + 2.5, s[3] * h); ctx.stroke();
+      });
+      if (zone.tall) {
+        ctx.strokeStyle = 'rgba(60,50,40,0.34)';
+        ctx.lineWidth = Math.max(1.6, w / 700);
+        ctx.beginPath();
+        ctx.moveTo(zone.tall[0][0] * w, zone.tall[0][1] * h);
+        ctx.lineTo(zone.tall[1][0] * w, zone.tall[1][1] * h);
+        ctx.stroke();
+      }
+      // 왼쪽 벽과의 접지 그림자
+      var tx0 = zone.tall ? zone.tall[0][0] : zone.cab[0][0][0];
+      var tyA = zone.tall ? 0 : zone.cab[0][0][1] * h;
+      var tyB = zone.tall ? zone.tall[0][1] * h : zone.cab[0][2][1] * h;
+      var gr = ctx.createLinearGradient(tx0 * w, 0, tx0 * w + 9, 0);
+      gr.addColorStop(0, 'rgba(30,22,14,0.34)');
+      gr.addColorStop(1, 'rgba(30,22,14,0)');
+      ctx.fillStyle = gr;
+      ctx.fillRect(tx0 * w, tyA, 9, tyB - tyA);
+      // 프리미엄 — 하부 띄움 + 따뜻한 간접조명
+      if (state.shoeCab === 'premium' && zone.base) {
+        var b0 = zone.base[0], b1 = zone.base[1];
+        ctx.lineWidth = Math.max(2.4, w / 420);
+        ctx.strokeStyle = 'rgba(255,231,180,0.92)';
+        ctx.beginPath(); ctx.moveTo(b0[0] * w, b0[1] * h - 4); ctx.lineTo(b1[0] * w, b1[1] * h - 4); ctx.stroke();
+        var gg = ctx.createLinearGradient(0, b0[1] * h - 34, 0, b0[1] * h);
+        gg.addColorStop(0, 'rgba(255,214,150,0)');
+        gg.addColorStop(1, 'rgba(255,214,150,0.28)');
+        ctx.fillStyle = gg;
+        ctx.beginPath();
+        ctx.moveTo(b0[0] * w, b0[1] * h); ctx.lineTo(b1[0] * w, b1[1] * h);
+        ctx.lineTo(b1[0] * w, b1[1] * h - 34); ctx.lineTo(b0[0] * w, b0[1] * h - 34);
+        ctx.closePath(); ctx.fill();
+      }
+      ctx.restore();
+    }
+    cv.classList.add('on');
+    entryPaintKey = key;
   }
 
   /* ═══ 시안 그레이드 — 품번을 누른 순간 틴트·필터가 다시 그려진다 ═══ */
@@ -6022,7 +6531,7 @@
     var wfade = surfOn ? 0.20 : 1;
     setGradeLayer('gWall', bath ? null : tintGrad(wCat, 'top'),
       gv(wCat, state[wCat]).a * (kitchen ? 0.47 : 1.0) * (isRoom(sp) || entry ? 0.55 : 1.0) * cDim * wfade);
-    if (entry) setGradeLayer('gFloor', tintGrad('entryTile', 'floor'), gv('entryTile', state.entryTile).a);
+    if (entry) setGradeLayer('gFloor', null, 0);   // 현관 바닥은 entryCv 가 타일로 칠한다
     else setGradeLayer('gFloor', bath ? null : tintGrad(fCat, 'floor'), gv(fCat, state[fCat]).a * 0.95 * cDim * (kitchen ? 0.72 : 1) * wfade);
     /* 필름 품번은 문·창호에만 시공된다 — 방 전체를 누렇게 덮는 색막은 두지 않는다 */
     setGradeLayer('gFilm', null, 0);
@@ -6034,8 +6543,8 @@
     setGradeLayer('gDoor', kitchen ? tintGrad('door', 'floor') : (entry ? tintGrad('midDoor', 'band') : null),
       kitchen ? gv('door', state.door).a * 0.41 * cDim : (entry ? gv('midDoor', state.midDoor).a * 1.6 : 0));
     setGradeLayer('gCounter', kitchen ? tintGrad('counter', 'counter') : null, gv('counter', state.counter).a * 0.72 * cDim);
-    setGradeLayer('gKwall', kitchen ? tintGrad('kwall', 'band') : (entry ? tintGrad('shoeCab', 'right') : null),
-      kitchen ? gv('kwall', state.kwall).a * 0.48 * cDim : (entry ? gv('shoeCab', state.shoeCab).a * 1.35 : 0));
+    setGradeLayer('gKwall', kitchen ? tintGrad('kwall', 'band') : null,
+      kitchen ? gv('kwall', state.kwall).a * 0.48 * cDim : 0);
     setGradeLayer('gArt', (!bath && !kitchen && !room && !entry) ? tintGrad('art', 'mid') : null, gv('art', state.art).a);
     /* 욕실 — 타일이 면 전체, 도기·수전은 하단, 줄눈은 전체에 얇게 */
     setGradeLayer('gBath', bath ? tintGrad('bathTile', 'top') : null, gv('bathTile', state.bathTile).a);
@@ -6062,6 +6571,8 @@
     if (scv0) scv0.style.filter = f;
     var pcv0 = $('propCv');
     if (pcv0) pcv0.style.filter = f;
+    var ecv0 = $('entryCv');
+    if (ecv0) ecv0.style.filter = f;
 
     if (!first) sweepFrame();
   }
@@ -6541,6 +7052,7 @@
     syncFocus();
     swapImage(imgPath());
     paintSurfaces();
+    paintEntry();
     paintDoorFilm();
     paintProps();
     syncPropsBar(r);
@@ -6555,7 +7067,7 @@
       if (state.space === 'living') op = (state.type === 'p40' || state.type === 'p50') ? 'center 52%' : 'right 52%';
       else if (state.space === 'bath') op = (state.bathRoom === '2' ? 'right 52%' : 'left 52%');
     }
-    ['renderA', 'renderB', 'doorCv', 'surfCv', 'propCv'].forEach(function (id) {
+    ['renderA', 'renderB', 'doorCv', 'surfCv', 'propCv', 'entryCv'].forEach(function (id) {
       var el = $(id);
       if (el) el.style.objectPosition = op;
     });
@@ -8055,17 +8567,25 @@
     }
     var o = pick.o;
     var meta = LOUPE_META[pick.cat] || { label: '적용 중', dir: 'mid', code: 'MATERIAL' };
+    // 벽지·마루·필름은 질감 확대, 문손잡이·스위치·소품은 제품 전체가 보이도록 1× 전체 보기
+    var prod = isProdCat(pick.cat);
     var tex = $('loupeTex');
     if (tex) {
       tex.style.background = o.sw;
-      tex.style.backgroundSize = '260%';
-      tex.style.backgroundPosition = '50% 40%';
+      tex.style.backgroundSize = prod ? 'contain' : '260%';
+      tex.style.backgroundPosition = prod ? '50% 50%' : '50% 40%';
+      tex.style.backgroundRepeat = 'no-repeat';
       // 시안에 적용된 밝기·대비·색온도만큼 스와치도 같이 움직여 '이 질감이 그 벽'임을 맞춘다
       tex.style.filter = cssFilter(gv(pick.cat, pick.val));
     }
+    el.classList.toggle('full', prod);
+    var zoomEl = $('loupeZoom');
+    if (zoomEl) zoomEl.textContent = prod ? '전체' : '×2.6';
     $('loupeBrand').textContent = o.cd || meta.code;
     $('loupeName').textContent = o.n;
     $('loupeApp').textContent = meta.label;
+    // 현관 신발장·바닥 타일은 시안의 오른쪽·아래를 보여 주는 자재라 돋보기를 왼쪽으로 비켜 둔다
+    el.classList.toggle('left', state.space === 'entry' && (pick.cat === 'shoeCab' || pick.cat === 'entryTile'));
     var lead = $('loupeLead');
     if (lead) lead.className = 'loupe-lead' + (meta.dir === 'down' ? ' down' : meta.dir === 'mid' ? ' mid' : '');
     el.classList.toggle('off', loupeClosed);
