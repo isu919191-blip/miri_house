@@ -2482,6 +2482,17 @@
     return OPT_KEYS.filter(function (k) { return state[k] === '1'; })
       .map(function (k) { return OPT_LABEL[k].n; }).join(' · ') || '없음';
   }
+  /* 도어 세트를 고르면 문틀 필름은 시공하지 않는다 — 스펙 요약에도 같은 사실을 적는다 */
+  function filmApplied() {
+    if (state.film === 'none') return false;
+    if (on('doorSet') && state.film === 'doors') return false;
+    return true;
+  }
+  function filmScopeText(r) {
+    if (state.film === 'none') return '미시공';
+    if (on('doorSet') && state.film === 'doors') return '미시공 · 방문·문틀 전체 교체';
+    return r.film.n;
+  }
 
   /* ── 주방 구조 3종 — 시안 컷(kitchen-compact/l-shape/wide/grand)과 금액 배율을 함께 바꾼다.
      배율은 34평 ㄱ자형(1.0) 기준 싱크대·상판 미터 수 비율. ㅡ자 2.4~3.0m 0.78×,
@@ -7697,7 +7708,7 @@
       row('도어', r.door.s) +
       row('상판', r.counter.s) +
       row('주방 벽', r.kwall.s) +
-      row('필름', r.film.s + ' · ' + r.filmSpec.s) +
+      row('필름', filmScopeText(r) + (filmApplied() ? ' · ' + r.filmSpec.b + ' ' + r.filmSpec.n : ''));
       row('욕실 ' + r.room.n, r.tile.s + ' · ' + r.bathFix.s + ' · ' + r.bathJoint.s +
         (r.tile.fx ? '<br>' + r.tile.fx : '')) +
       row('안방', r.mWall.s + ' · ' + r.mFloor.s + ' · ' + r.mCloset.s + ' · ' + r.mLight.s) +
@@ -7788,8 +7799,8 @@
         '<div class="fs-r"><span class="k">조명</span><span class="v">' + r.light.s + '</span></div>' +
       '</div>' +
       '<div class="fs-grp"><h4>필름</h4>' +
-        '<div class="fs-r"><span class="k">범위</span><span class="v">' + r.film.s + '</span></div>' +
-        '<div class="fs-r"><span class="k">품번</span><span class="v">' + r.filmSpec.b + ' · ' + r.filmSpec.n + '</span></div>' +
+        '<div class="fs-r"><span class="k">범위</span><span class="v">' + filmScopeText(r) + '</span></div>' +
+        (filmApplied() ? '<div class="fs-r"><span class="k">품번</span><span class="v">' + r.filmSpec.b + ' · ' + r.filmSpec.n + '</span></div>' : '') +
       '</div>' +
       '<div class="fs-grp"><h4>현장 조건</h4>' +
         '<div class="fs-r"><span class="k">철거</span><span class="v">' + (DEMOL[state.demol] || DEMOL.full).n + '</span></div>' +
@@ -8576,7 +8587,7 @@
       '· 모델 | ' + r.type.n + ' (' + r.type.area + ') · ' + r.struct.n + ' · 평형 계수 ×' + r.type.x.toFixed(2) + (state.struct === 'tower' ? ' · 창호·복도 보정 도배 +6% / 필름 +10%' : ''),
       '· 거실 | 벽지 ' + r.wall.s + ' / 바닥 ' + r.floor.s + ' / 아트월 ' + r.art.s + ' / 조명 ' + r.light.s,
       '· 현관 | 중문 ' + r.midDoor.s + ' / 신발장 ' + r.shoeCab.s + ' / 타일 ' + r.entryTile.s + ' / 방화문 필름 ' + r.fireDoor.s,
-      '· 필름 | ' + r.film.s + ' / 품번 ' + r.filmSpec.b + ' ' + r.filmSpec.n,
+      '· 필름 | ' + filmScopeText(r) + (filmApplied() ? ' / 품번 ' + r.filmSpec.b + ' ' + r.filmSpec.n : ''),
       '· 주방 | 구조 ' + kitchenObj().n + ' (' + kitchenObj().len + ') / 라인업 ' + r.brand.s + ' / 도어 ' + r.door.s + ' / 상판 ' + r.counter.s + ' / 주방벽 ' + r.kwall.s,
       '· 욕실 (' + r.room.n + ') | 타일 ' + r.tile.s + ' / 연계 ' + (r.tile.fx || '—') + ' / 도기·수전 ' + r.bathFix.s + ' / 줄눈 ' + r.bathJoint.s + ' / 시안 ' + (state.bathRoom === '2' ? '샤워부스' : '욕조'),
       '· 안방 | 벽지 ' + r.mWall.s + ' / 마루 ' + r.mFloor.s + ' / 붙박이장 ' + r.mCloset.s + ' / 조명 ' + r.mLight.s,
@@ -9991,7 +10002,7 @@
       ['아트월·조명', r.art.n + ' · ' + r.light.n],
       ['주방', kitchenObj().n + ' ' + kitchenObj().len + ' · ' + r.brand.n + ' · ' + r.counter.n],
       ['주방 상세', r.door.n + ' · ' + r.kwall.n],
-      ['필름 마감', r.film.n + ' · ' + r.filmSpec.cd + ' ' + r.filmSpec.n],
+      ['필름 마감', filmScopeText(r) + (filmApplied() ? ' · ' + r.filmSpec.cd + ' ' + r.filmSpec.n : '')],
       ['욕실 (' + r.room.n + ')', r.tile.cd + ' ' + r.tile.n + ' · ' + r.bathFix.n + ' · ' + r.bathJoint.n],
       ['안방', r.mWall.n + ' · ' + r.mFloor.n + ' · ' + r.mCloset.n + ' · ' + r.mLight.n],
       ['방 1', r.r1.wall.n + ' · ' + r.r1.floor.n + ' · ' + r.r1.closet.n + ' · ' + r.r1.light.n]
