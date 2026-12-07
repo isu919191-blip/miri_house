@@ -8904,7 +8904,16 @@
     });
 
     var rowsCount = Math.ceil(r.groups.length / 2);
-    var ty = y + rowsCount * 40 + 26;
+    var ty = y + rowsCount * 40 + 44;
+
+    /* 공정 금액은 VAT 별도 → 부가세 → 총액 순으로 한 줄에 적어
+       아래 총액 박스·화면 하단 총액과 같은 숫자로 이어지게 한다 */
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#9aa0aa';
+    ctx.font = '500 15px Pretendard, sans-serif';
+    ctx.fillText('공정 합계 ' + shortMan(r.subtotal) + '  +  부가세 ' + (on('vat') ? shortMan(r.vat) : '별도') +
+      '  =  총액 ' + shortMan(r.grand) + '원 (' + (on('vat') ? 'VAT 포함' : 'VAT 별도') + ')', W - PAD, ty - 18);
+    ctx.textAlign = 'left';
 
     /* 3. 총액 3단 비교 박스 */
     ctx.fillStyle = 'rgba(255,192,0,0.10)';
