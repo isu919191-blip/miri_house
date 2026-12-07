@@ -11885,7 +11885,7 @@
     cv.width = CARD_W; cv.height = CARD_H;
     var ctx = cv.getContext('2d');
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.fillStyle = '#0b0c0e';
+    ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(0, 0, cv.width, cv.height);
     var spaces = spaceSheet();
     var paths = ['living'].concat(spaces.map(function (sp) { return sp.sc; })).map(spaceImgPath);
