@@ -9635,6 +9635,8 @@
     if (TYPES[p.type] && state.type !== p.type) setType(p.type);
     if (STRUCTS[p.struct] && state.struct !== p.struct) setStruct(p.struct);
     syncIntroType();
+    // 배지(평형 변경)로 열었더라도 '우리집'을 새로 골랐으니 보던 탭이 아니라 현관·중문에서 시작한다
+    pickReturnView = null;
     enterFromPick('type');
     showToast(p.n + ' ' + p.code + ' \u00b7 ' + TYPES[p.type].n + ' ' + STRUCTS[p.struct].n + ' \uae30\uc900\uc73c\ub85c \uc5f4\uc5c8\uc5b4\uc694');
   }
