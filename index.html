@@ -1066,7 +1066,8 @@
     display: inline-flex; align-items: center; gap: 11px;
     margin-top: 20px; padding: 15px 22px;
     background: var(--y); color: #0b0c0e;
-    font-size: 13px; font-weight: 800; letter-spacing: -0.01em;
+    font-size: 13px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap;
+    max-width: 100%;
     transition: background 0.16s, transform 0.16s;
   }
   .intro-cta span { font-size: 15px; line-height: 1; }
@@ -1443,6 +1444,157 @@
   .pickheel .ph-s { position: relative; z-index: 1; font-size: 8.5px; line-height: 1.45; color: #b99a52; letter-spacing: -0.01em; }
   .pickheel:active { transform: scale(0.985); }
   .pick-foot { margin: auto 0 0; padding-top: 14px; font-size: 8.5px; line-height: 1.6; color: #5f656d; text-align: center; }
+
+  /* ══════════════ 우리집 검색하기 — 평형 카드 바로 위 프라이머리 버튼 ══════════════ */
+  .addrbtn {
+    position: relative; display: flex; align-items: center; gap: 11px;
+    width: 100%; margin-top: 16px; padding: 12px 13px; overflow: hidden;
+    text-align: left; color: #fff;
+    border: 1px solid rgba(255,192,0,0.72);
+    background:
+      radial-gradient(120% 150% at 0% 0%, rgba(255,214,120,0.20), rgba(0,0,0,0) 64%),
+      linear-gradient(112deg, rgba(255,192,0,0.20) 0%, rgba(255,192,0,0.075) 46%, rgba(255,255,255,0.02) 100%);
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.45), 0 10px 24px -18px rgba(255,192,0,0.75);
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .addrbtn::after {
+    content: ""; position: absolute; left: -55%; top: 0; width: 40%; height: 100%; pointer-events: none;
+    background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,246,214,0.30), rgba(255,255,255,0));
+    transform: skewX(-18deg); animation: heelsheen 5.4s ease-in-out infinite;
+  }
+  .addrbtn:active { border-color: var(--y); transform: scale(0.99); }
+  .addrbtn .ab-ic {
+    position: relative; z-index: 1; flex: none; width: 30px; height: 30px;
+    display: flex; align-items: center; justify-content: center; border-radius: 50%;
+    border: 1px solid rgba(255,192,0,0.56); background: rgba(10,9,6,0.66); color: var(--y);
+  }
+  .addrbtn .ab-ic svg { width: 14px; height: 14px; }
+  .addrbtn .ab-tx { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .addrbtn .ab-tx b { font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; white-space: nowrap; }
+  .addrbtn .ab-tx i {
+    font-style: normal; font-size: 9px; letter-spacing: -0.01em; color: #c9ab6a;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .addrbtn .ab-go { position: relative; z-index: 1; flex: none; margin-left: auto; font-size: 13px; color: var(--y); }
+  @media (max-width: 359px) {
+    .addrbtn .ab-tx i { display: none; }
+  }
+
+  /* ── 우리집 주소 · 단지 검색 시트 ── */
+  #addrSheet { z-index: 360; }
+  .addr-sheet {
+    max-width: 470px; border-color: rgba(255,192,0,0.26);
+    background: radial-gradient(130% 60% at 50% 0%, #1d1a12 0%, #0b0c0e 60%, #07080a 100%);
+  }
+  .addr-kick {
+    display: block; font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+    font-size: 8.5px; font-weight: 600; letter-spacing: 0.22em; color: var(--y);
+  }
+  .addr-h {
+    margin: 5px 0 0; font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+    font-size: 22px; font-weight: 600; letter-spacing: 0.01em; line-height: 1.2; color: #fff;
+  }
+  .addr-h b { color: var(--y); }
+  .addr-sub { margin: 6px 26px 0 0; font-size: 9.5px; line-height: 1.65; color: #8d939d; letter-spacing: -0.01em; }
+  .addr-sub b { color: #cfd4da; font-weight: 600; }
+  .addr-field {
+    display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 0 10px; height: 42px;
+    border: 1px solid rgba(255,192,0,0.32); background: rgba(255,255,255,0.05);
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .addr-field:focus-within { border-color: var(--y); background: rgba(255,192,0,0.07); }
+  .addr-field svg { flex: none; width: 14px; height: 14px; color: var(--y); }
+  .addr-field input {
+    flex: 1 1 auto; min-width: 0; height: 100%; padding: 0; border: 0; background: none;
+    color: #fff; font-family: 'Pretendard', sans-serif; font-size: 12px; letter-spacing: -0.01em; outline: none;
+    -webkit-appearance: none; appearance: none;
+  }
+  .addr-field input::placeholder { color: #6f757e; }
+  .addr-field input::-webkit-search-cancel-button,
+  .addr-field input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
+  .addr-clear {
+    flex: none; display: none; width: 20px; height: 20px; border-radius: 50%;
+    align-items: center; justify-content: center;
+    background: rgba(255,255,255,0.12); color: #cfd4da; font-size: 9.5px; line-height: 1;
+  }
+  .addr-field.on .addr-clear { display: flex; }
+  .addr-cap {
+    display: flex; align-items: baseline; justify-content: space-between; margin-top: 14px;
+    font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+    font-size: 8.5px; font-weight: 600; letter-spacing: 0.2em; color: #7b818a; text-transform: uppercase;
+  }
+  .addr-cap em { font-style: normal; font-size: 8.5px; letter-spacing: 0; color: #5f656d; }
+  .addr-list { display: flex; flex-direction: column; gap: 5px; margin-top: 7px; }
+  .addr-card {
+    display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 11px; text-align: left;
+    border: 1px solid rgba(255,255,255,0.13);
+    background: linear-gradient(165deg, rgba(255,255,255,0.055) 0%, rgba(255,255,255,0.012) 72%);
+    color: #fff; transition: border-color 0.15s, background 0.15s;
+  }
+  .addr-card:active { border-color: var(--y); background: rgba(255,192,0,0.08); }
+  .addr-card.mine { border-color: rgba(255,192,0,0.5); }
+  .addr-card .ac-tx { display: flex; flex-direction: column; gap: 3px; flex: 1 1 auto; min-width: 0; }
+  .addr-card .ac-n {
+    display: flex; align-items: center; gap: 6px; min-width: 0;
+    font-size: 12px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .addr-card .ac-n > span.ac-tname { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .addr-card .ac-n em {
+    flex: none; font-style: normal; font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.05em; color: var(--y);
+  }
+  .addr-card .ac-tag {
+    flex: none; padding: 2px 5px; background: var(--y); color: #0b0c0e;
+    font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+    font-size: 7.5px; font-weight: 700; letter-spacing: 0.14em;
+  }
+  .addr-card .ac-m { font-size: 9px; color: #8d939d; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .addr-card .ac-r { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; text-align: right; }
+  .addr-card .ac-r b {
+    font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+    font-size: 12.5px; font-weight: 600; letter-spacing: 0.01em; color: var(--y);
+  }
+  .addr-card .ac-r span { font-size: 8px; color: #8d939d; }
+  .addr-card .ac-r i { font-style: normal; font-size: 11px; line-height: 1; color: #5f656d; }
+  .addr-empty {
+    margin: 0; padding: 15px 12px; text-align: center; font-size: 10px; line-height: 1.7; color: #8d939d;
+    border: 1px dashed rgba(255,255,255,0.16); word-break: keep-all;
+  }
+  .addr-empty b { color: #cfd4da; font-weight: 700; }
+  .addr-direct {
+    margin-top: 6px; width: 100%; padding: 10px; border: 1px solid rgba(255,192,0,0.32);
+    background: none; color: var(--y); font-size: 10px; font-weight: 700; letter-spacing: -0.01em;
+  }
+  .addr-direct:active { background: rgba(255,192,0,0.08); }
+  .addr-plan {
+    display: flex; align-items: center; gap: 9px; width: 100%; margin-top: 14px; padding: 10px;
+    text-align: left; border: 1px dashed rgba(255,255,255,0.2); background: rgba(255,255,255,0.022);
+  }
+  .addr-plan:active { border-color: rgba(255,192,0,0.5); }
+  .addr-plan .ap-ic {
+    flex: none; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(255,255,255,0.18); color: #9aa0a8;
+  }
+  .addr-plan .ap-ic svg { width: 14px; height: 14px; }
+  .addr-plan .ap-tx { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .addr-plan .ap-tx b { font-size: 10.5px; font-weight: 700; letter-spacing: -0.01em; color: #dfe3e8; }
+  .addr-plan .ap-tx i { font-style: normal; font-size: 8.5px; letter-spacing: -0.01em; color: #6f757e; }
+  .addr-plan .ap-badge {
+    flex: none; padding: 3px 6px; border: 1px solid rgba(255,192,0,0.34); color: #b99a52;
+    font-size: 7.5px; font-weight: 600; letter-spacing: 0.06em; white-space: nowrap;
+  }
+  .addr-prev { display: none; margin: 8px 0 0; border: 1px solid rgba(255,192,0,0.3); background: #07080a; }
+  .addr-prev.on { display: block; }
+  .addr-prev img { display: block; width: 100%; max-height: 180px; object-fit: contain; background: #07080a; }
+  .addr-prev figcaption { padding: 7px 9px; font-size: 8.5px; line-height: 1.5; color: #8d939d; border-top: 1px solid rgba(255,255,255,0.08); }
+  .addr-note {
+    margin: 12px 0 0; padding-left: 9px; border-left: 1px solid rgba(255,192,0,0.34);
+    font-size: 8.5px; line-height: 1.65; color: #6f757e;
+  }
+  .addr-toast { margin: 9px 0 0; font-size: 9px; line-height: 1.5; color: var(--y); text-align: center; opacity: 0; transition: opacity 0.2s; }
+  .addr-toast.on { opacity: 1; }
+
   /* 인트로 하단 — 평형 없이 컨셉 3장 + 견적 비교 */
   .dock-pick { display: none; }
 
@@ -1877,7 +2029,7 @@
     <div class="intro-body">
       <h1 class="intro-title"><b>Miri</b> 보는 순간,<br><b>Miri</b> 견적까지.</h1>
       <p class="intro-sub">현관 · 거실 · 주방 · 안방 · 방1 · 방2 · 욕실 7개 공간의 자재를 회사별 인기 품번으로 고르고, 문손잡이 · 스위치 30종과 인테리어 소품 18종까지 실제 카탈로그 품번에서 고르면 시안과 견적이 동시에 바뀝니다.</p>
-      <button type="button" class="intro-cta" id="introCta">Miri 보기 <span>→</span></button>
+      <button type="button" class="intro-cta" id="introCta">우리집 Miri 보기 <span>→</span></button>
     </div>
     <div class="intro-foot">LX하우시스 · 동화자연마루 · 구정마루 · 이건마루 · 현대L&amp;C 보닥 · LX 베니프 · 영림 · KCC신한 · 다온타일 · 대명세라믹스 · 대림바스</div>
   </div>
@@ -1907,6 +2059,11 @@
   </div>
   <h2 class="pick-h">어느 <b>평수</b>부터<br>볼까요?</h2>
   <p class="pick-sub">평형을 고르면 그 평형·구조의 시안과 표준 올수리 견적이 바로 시작됩니다. 언제든 시안 <b>왼쪽 위 평형 배지</b>를 눌러 이 화면으로 다시 올 수 있어요.</p>
+  <button type="button" class="addrbtn" id="addrBtn" aria-haspopup="dialog" aria-label="우리집 주소·단지 검색 열기">
+    <span class="ab-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 21 21"/></svg></span>
+    <span class="ab-tx"><b>우리집 검색하기</b><i>단지명만 넣으면 평형·구조까지 자동으로</i></span>
+    <span class="ab-go" aria-hidden="true">→</span>
+  </button>
   <div class="pick-grid" id="pickTypes"></div>
   <p class="pick-foot">금액은 그 평형 기본 올수리 <b>진입가</b>(VAT 포함 · 입주청소·설비점검·공과잡비 5% 포함)입니다. 자재·현장 상태에 따라 달라집니다.</p>
 </div>
@@ -2321,6 +2478,40 @@
       <a class="heel-wide" id="heelSend" href="prompt:하이엔드 컨시어지 조건 저장했어. 상담 준비해줘">이 조건으로 상담 준비하기</a>
     </div>
     <p class="heel-toast" id="heelToast">복사했어요.</p>
+  </div>
+</div>
+
+<!-- ───────── 우리집 주소 · 단지 검색 (평형 선택 화면 위) ───────── -->
+<div class="sheet" id="addrSheet" hidden>
+  <div class="sheet-bg" data-addr-close></div>
+  <div class="sheet-card addr-sheet" role="dialog" aria-modal="true" aria-labelledby="addrTitle">
+    <button type="button" class="sheet-x" data-addr-close aria-label="닫기">✕</button>
+    <span class="addr-kick">MY HOME · 우리집 찾기</span>
+    <h3 class="addr-h" id="addrTitle">우리집 <b>주소 · 단지</b> 검색</h3>
+    <p class="addr-sub">아파트·오피스텔 단지명을 넣으면 그 집의 <b>평형·구조</b>로 바로 열립니다. 평면도 없이 대략적인 평수만 알아도 괜찮아요.</p>
+
+    <div class="addr-field" id="addrField">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 21 21"/></svg>
+      <input type="search" id="addrSearch" autocomplete="off" spellcheck="false" aria-label="아파트·오피스텔 단지명 또는 주소 입력" placeholder="아파트·오피스텔 단지명 또는 주소 입력">
+      <button type="button" class="addr-clear" id="addrClear" aria-label="검색어 지우기">✕</button>
+    </div>
+
+    <div class="addr-cap"><span id="addrCap">추천 예시 단지</span><em id="addrCapN"></em></div>
+    <div class="addr-list" id="addrList"></div>
+
+    <input type="file" id="addrPlanFile" accept="image/*" hidden>
+    <button type="button" class="addr-plan" id="addrPlanBtn">
+      <span class="ap-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17"/><path d="M3.5 9.5h17M9.5 9.5v11M14 14h6.5M14 17.5h6.5"/></svg></span>
+      <span class="ap-tx"><b>평면도 이미지 직접 첨부</b><i>사진으로 찍은 평면도도 괜찮아요 · 지금은 미리보기만</i></span>
+      <span class="ap-badge">상용 버전 연동 예정</span>
+    </button>
+    <figure class="addr-prev" id="addrPrev">
+      <img id="addrPlanImg" alt="첨부한 평면도 미리보기">
+      <figcaption>첨부한 평면도 · 평형 자동 인식은 상용 버전에서 연결됩니다. 지금은 위 예시 단지나 평수로 평형을 골라 주세요.</figcaption>
+    </figure>
+
+    <p class="addr-note">예시 단지입니다. 실제 평형·구조는 평면도·전용면적에 따라 달라지며, 상용 버전에서는 주소·단지 DB에서 자동으로 인식합니다.</p>
+    <p class="addr-toast" id="addrToast" aria-live="polite"></p>
   </div>
 </div>
 
@@ -9358,6 +9549,128 @@
     heelToast('내 조건을 저장했어요.');
   }
 
+  /* ═══════════ 우리집 주소 · 단지 검색 ═══════════
+     평형 선택 화면 상단의 "우리집 검색하기" → 단지명을 고르면 그 집 평형·구조로
+     바로 현관·중문(3번째 화면)에서 연다. 상용 버전에서 주소·단지 DB로 교체할 자리. */
+  var ADDR_PLACES = [
+    { n: '포레나광교', code: '84C', area: '경기 광교신도시', type: 'p30', struct: 'tower', tag: 'MY HOME' },
+    { n: '래미안 원베일리', code: '84A', area: '서울 서초구 반포동', type: 'p30', struct: 'pan' },
+    { n: '헬리오시티', code: '59A', area: '서울 송파구 가락동', type: 'p20', struct: 'pan' },
+    { n: '압구정 현대', code: '115', area: '서울 강남구 압구정동', type: 'p40', struct: 'pan' },
+    { n: '한남 더힐', code: '135', area: '서울 용산구 한남동', type: 'p50', struct: 'pan' },
+    { n: '성수 트리마제', code: '44', area: '서울 성동구 성수동', type: 'p10', struct: 'tower' }
+  ];
+
+  function addrEsc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  function addrCardHTML(p, i) {
+    var ty = TYPES[p.type], st = STRUCTS[p.struct];
+    return '<button type="button" class="addr-card' + (p.tag ? ' mine' : '') + '" data-addr-idx="' + i + '">' +
+      '<span class="ac-tx">' +
+        '<span class="ac-n"><span class="ac-tname">' + p.n + '</span><em>' + p.code + '</em>' +
+          (p.tag ? '<span class="ac-tag">' + p.tag + '</span>' : '') + '</span>' +
+        '<span class="ac-m">' + p.area + ' · ' + (ty ? ty.size : '') + ' · ' + (st ? st.n : '') + '</span>' +
+      '</span>' +
+      '<span class="ac-r"><b>' + (ty ? ty.n : '') + '</b><span>' + (st ? st.n : '') + '</span><i>→</i></span>' +
+    '</button>';
+  }
+
+  function renderAddrList(q) {
+    var box = $('addrList');
+    if (!box) return;
+    var raw = String(q || '');
+    var nq = raw.replace(/\s+/g, '').toLowerCase();
+    var hits = [];
+    ADDR_PLACES.forEach(function (p, i) {
+      var hay = (p.n + p.code + p.area).replace(/\s+/g, '').toLowerCase();
+      if (!nq || hay.indexOf(nq) >= 0) hits.push({ p: p, i: i });
+    });
+    var html = hits.map(function (h) { return addrCardHTML(h.p, h.i); }).join('');
+    if (!hits.length) {
+      html = '<p class="addr-empty"><b>' + addrEsc(raw) + '</b>에 맞는 단지를 찾지 못했어요.<br>' +
+        '평수를 아직 몰라도 되고, 평면도를 첨부해 두면 상용 버전에서 자동으로 읽어 드립니다.</p>' +
+        '<button type="button" class="addr-direct" id="addrDirect">평형·구조 직접 고르기 →</button>';
+    }
+    box.innerHTML = html;
+    var cap = $('addrCap'), capN = $('addrCapN');
+    if (cap) cap.textContent = nq ? '검색 결과' : '추천 예시 단지';
+    if (capN) capN.textContent = nq ? (hits.length ? hits.length + '곳' : '없음') : ADDR_PLACES.length + '곳';
+  }
+
+  function addrToast(msg) {
+    var el = $('addrToast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('on');
+    clearTimeout(addrToast._t);
+    addrToast._t = setTimeout(function () { el.classList.remove('on'); }, 2600);
+  }
+
+  function openAddr() {
+    var sh = $('addrSheet');
+    if (!sh) return;
+    var inp = $('addrSearch'), fld = $('addrField');
+    if (inp) inp.value = '';
+    if (fld) fld.classList.remove('on');
+    renderAddrList('');
+    sh.hidden = false;
+    document.body.classList.add('sheet-open');
+    setTimeout(function () { try { if (inp) inp.focus(); } catch (e) {} }, 80);
+  }
+  function closeAddr() {
+    var sh = $('addrSheet');
+    if (sh) sh.hidden = true;
+    document.body.classList.remove('sheet-open');
+  }
+
+  /* 단지 선택 → 그 집 평형·구조로 세트하고 현관·중문(3번째 화면)으로 바로 들어간다 */
+  function addrPick(i) {
+    var p = ADDR_PLACES[i];
+    if (!p) return;
+    closeAddr();
+    if (TYPES[p.type] && state.type !== p.type) setType(p.type);
+    if (STRUCTS[p.struct] && state.struct !== p.struct) setStruct(p.struct);
+    syncIntroType();
+    enterFromPick('type');
+    showToast(p.n + ' ' + p.code + ' \u00b7 ' + TYPES[p.type].n + ' ' + STRUCTS[p.struct].n + ' \uae30\uc900\uc73c\ub85c \uc5f4\uc5c8\uc5b4\uc694');
+  }
+
+  function addrDirect() {
+    closeAddr();
+    showToast('아래 평수 카드에서 평형을 골라 주세요. 고른 뒤 구조는 시안 위 평형 배지에서 바꿀 수 있어요.');
+  }
+
+  /* 평면도 이미지 첨부 — 상용 버전 자동 인식 전까지는 미리보기만 */
+  function addrPlanPick(e) {
+    var f = e.target;
+    var file = f && f.files && f.files[0];
+    if (!file) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      var img = $('addrPlanImg'), wrap = $('addrPrev');
+      if (img) img.src = String(rd.result);
+      if (wrap) wrap.classList.add('on');
+      addrToast('평면도를 불러왔어요. 평형\u00b7구조 자동 인식은 상용 버전에서 연결됩니다.');
+    };
+    rd.readAsDataURL(file);
+    try { f.value = ''; } catch (err) {}
+  }
+
+  (function () {
+    var inp = $('addrSearch'), fld = $('addrField'), plan = $('addrPlanFile');
+    if (inp) {
+      inp.addEventListener('input', function () {
+        if (fld) fld.classList.toggle('on', inp.value.length > 0);
+        renderAddrList(inp.value);
+      });
+    }
+    if (plan) plan.addEventListener('change', addrPlanPick);
+  })();
+
   function enterFromPick(kind) {
     // 배지에서 열었으면 보던 탭으로, 첫 화면·평형 선택에서 새로 들어왔으면 현관·중문부터
     var back = pickReturnView;
@@ -11289,6 +11602,21 @@
     /* 평형 선택 화면 · 하이엔드 컨시어지 */
     if (t.closest('#pickHeel')) { openHeel(); return; }
     if (t.closest('#pickBack')) { closePick(); return; }
+
+    /* 우리집 주소 · 단지 검색 */
+    if (t.closest('#addrBtn')) { openAddr(); return; }
+    if (t.closest('[data-addr-close]')) { closeAddr(); return; }
+    if (t.closest('#addrClear')) {
+      var ai = $('addrSearch'), af = $('addrField');
+      if (ai) { ai.value = ''; try { ai.focus(); } catch (e0) {} }
+      if (af) af.classList.remove('on');
+      renderAddrList('');
+      return;
+    }
+    if (t.closest('#addrPlanBtn')) { var pf = $('addrPlanFile'); if (pf) pf.click(); return; }
+    if (t.closest('#addrDirect')) { addrDirect(); return; }
+    var acard = t.closest('[data-addr-idx]');
+    if (acard) { addrPick(parseInt(acard.getAttribute('data-addr-idx'), 10)); return; }
     if (t.closest('.plate') || t.closest('#plateChg')) { openPick('badge'); return; }
     var hs = t.closest('[data-heel-scale]');
     if (hs) { heelSel.scale = hs.getAttribute('data-heel-scale'); renderHeel(); return; }
@@ -11344,7 +11672,11 @@
   if (tabsBox) tabsBox.addEventListener('scroll', updateTabFade, { passive: true });
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { closeSheet(); closeCompare(); closeCard(); return; }
+    if (e.key === 'Escape') {
+      var ash = $('addrSheet');
+      if (ash && !ash.hidden) { closeAddr(); return; }
+      closeSheet(); closeCompare(); closeCard(); return;
+    }
     if (e.key !== 'Enter' && e.key !== ' ') return;
     var el = e.target && e.target.closest ? e.target.closest('[data-set]') : null;
     if (el && e.target === el) {
@@ -11405,6 +11737,9 @@
   window.miriOpenIntro = open;
 
   document.addEventListener('keydown', function (e) {
+    // 우리집 검색 시트가 열려 있으면 Esc·Enter는 시트만 닫는다 (인트로까지 같이 닫히지 않게)
+    var ash0 = document.getElementById('addrSheet');
+    if (ash0 && !ash0.hidden) return;
     if ((e.key === 'Escape' || e.key === 'Enter') && !intro.hidden && !intro.classList.contains('out')) close();
   });
 })();
