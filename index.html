@@ -9615,9 +9615,11 @@
     if (cat === 'entryTile' && z.floor) return polyCentroid(z.floor);
     return null;
   }
-  /* 소품 — 캔버스에 그리는 자리 그대로(1280×720 픽셀 → 0~1) */
-  function propSpot(cat) {
-    var id = String(cat || '').replace(/^prop_/, '');
+  /* 소품 — 캔버스에 그리는 자리 그대로(1280×720 픽셀 → 0~1).
+     cat 은 소품 묶음(prop_ceiling_fan), val 은 그 안에서 고른 제품(fan-radar3)이다. */
+  function propSpot(cat, val) {
+    var id = String(val || '').replace(/^prop_/, '');
+    if (!id || id === 'none') return null;
     var shot = (state.space === 'bath') ? bathShot() : state.space;
     var wide = (state.type === 'p40' || state.type === 'p50');
     var P = {
@@ -9679,7 +9681,7 @@
   }
   function loupeSpotFor(cat, sp) {
     /* 소품은 캔버스에 그린 자리로 */
-    if (/^prop_/.test(cat)) return propSpot(cat) || [0.55, 0.68];
+    if (/^prop_/.test(cat)) return propSpot(cat, state[cat]) || [0.55, 0.68];
     var path = imgPath();
     var key = loupeCutKey(path);
     var t = LOUPE_CUT[key] || null;
@@ -9759,10 +9761,13 @@
     var best = null, bestOverlap = true;
     for (var i = 0; i < cands.length; i++) {
       var cx0 = Math.max(6, Math.min(fw - bw - 6, cands[i][0]));
-      /* 왼쪽 위는 평형 배지·'평형 변경' 버튼 자리라 그 아래로 내린다 */
-      var guard = (cx0 < 215) ? 84 : 10;
+      /* 왼쪽 위는 평형 배지·'평형 변경' 버튼, 오른쪽 위는 RESET·컨셉 칩 자리라 그 아래로 내린다 */
+      var guard = 10;
+      if (cx0 < 215) guard = 84;
+      if (cx0 + bw > fw - 88) guard = Math.max(guard, 58);
       var topMin = guard + bh / 2, topMax = fh - bottomBar - bh / 2;
-      if (topMax < topMin) { topMin = bh / 2 + 4; topMax = fh - bh / 2 - 4; }
+      /* 자리가 모자라면(짧은 화면 + 큰 카드) 두 여백 사이 중간으로 모아 상·하단 UI는 최대한 피한다 */
+      if (topMax < topMin) { var mid = (topMin + topMax) / 2; mid = Math.max(bh / 2 + 4, Math.min(fh - bh / 2 - 4, mid)); topMin = mid; topMax = mid; }
       var cy0 = Math.max(topMin, Math.min(topMax, cands[i][1]));
       var over = (px > cx0 - 10 && px < cx0 + bw + 10 && py > cy0 - bh / 2 - 10 && py < cy0 + bh / 2 + 10);
       if (!over) { best = [cx0, cy0]; bestOverlap = false; break; }
