@@ -1523,6 +1523,25 @@
   }
   .card-preview { display: block; margin: 9px 0 0; border: 1px solid #2a2d33; background: #08090b; }
   .card-preview img { display: block; width: 100%; height: auto; }
+  /* 전체 스펙 · 견적표 — JPG 아래에 붙는 텍스트 세부 견적표 (390px에서도 가로 안 깨짐) */
+  .spec-table { margin: 8px 0 0; border: 1px solid #2a2d33; background: #0b0c0f; max-height: 60vh; overflow: auto; -webkit-overflow-scrolling: touch; }
+  .spec-table table.st { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 11px; }
+  .spec-table caption { caption-side: top; text-align: left; padding: 9px 10px 7px; font-size: 10px; font-weight: 700; color: #ffc000; letter-spacing: -0.01em; border-bottom: 1px solid #23262c; }
+  .spec-table th, .spec-table td { padding: 6px 8px; vertical-align: top; text-align: left; border-bottom: 1px solid #1a1d22; }
+  .spec-table thead th { font-size: 9px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #7b808a; background: #101216; }
+  .spec-table thead th:last-child, .spec-table tbody td:last-child { text-align: right; white-space: nowrap; width: 78px; }
+  .spec-table tbody td:last-child { font-weight: 700; color: #fff; }
+  .spec-table tbody td b { display: block; font-size: 11px; font-weight: 600; color: #e6e9ee; word-break: keep-all; overflow-wrap: anywhere; }
+  .spec-table tbody td em { display: block; margin-top: 1px; font-style: normal; font-size: 9px; line-height: 1.4; color: #747a84; overflow-wrap: anywhere; }
+  .spec-table tr.st-g th { background: #14161b; border-top: 1px solid #2a2d33; }
+  .spec-table tr.st-g th b { font-size: 10.5px; font-weight: 800; color: #ffc000; letter-spacing: -0.01em; }
+  .spec-table tr.st-g th i { float: right; font-style: normal; font-size: 10px; font-weight: 700; color: #fff; }
+  .spec-table tr.off td { color: #5f646d; }
+  .spec-table tr.off td:last-child { color: #6d727b; font-weight: 600; }
+  .spec-table tr.st-s th, .spec-table tr.st-s td { background: #101216; font-size: 10.5px; font-weight: 600; color: #b7bcc4; }
+  .spec-table tr.st-s th i { display: block; font-style: normal; font-size: 8.5px; font-weight: 500; color: #6d727b; }
+  .spec-table tr.st-t th, .spec-table tr.st-t td { background: rgba(255,192,0,0.10); font-size: 12px; font-weight: 800; color: #ffc000; }
+  .spec-note { margin: 7px 2px 0; font-size: 9px; line-height: 1.5; color: #6d727b; }
   .card-note { margin: 8px 0 10px; font-size: 9px; line-height: 1.5; color: #7c818a; text-align: center; }
 
   /* ── 로딩 브릿지 — 버튼을 누르면 약 2초 먼저 뜨는 화면. 광고/스폰서 슬롯이 여기에 들어간다.
@@ -1806,7 +1825,7 @@
     </div>
     <div class="intro-body">
       <h1 class="intro-title"><b>Miri</b> 보는 순간,<br><b>Miri</b> 견적까지.</h1>
-      <p class="intro-sub">현관 · 거실 · 주방 · 안방 · 방1 · 방2 · 욕실 9개 공간의 자재를 인기 품번 15종씩(기본·중·상 각 5종) 고르고, 문손잡이 · 스위치 30종과 인테리어 소품 18종까지 실제 카탈로그 품번에서 고르면 시안과 견적이 동시에 바뀝니다.</p>
+      <p class="intro-sub">현관 · 거실 · 주방 · 안방 · 방1 · 방2 · 욕실 7개 공간의 자재를 인기 품번 15종씩 고르고, 문손잡이 · 스위치 30종과 인테리어 소품 18종까지 실제 카탈로그 품번에서 고르면 시안과 견적이 동시에 바뀝니다.</p>
       <button type="button" class="intro-cta" id="introCta">Miri 보기 <span>→</span></button>
     </div>
     <div class="intro-foot">LX하우시스 · 동화자연마루 · 구정마루 · 이건마루 · 현대L&amp;C 보닥 · LX 베니프 · 영림 · KCC신한 · 다온타일 · 대명세라믹스 · 대림바스</div>
@@ -1838,7 +1857,7 @@
   <h2 class="pick-h">어느 <b>평수</b>부터<br>볼까요?</h2>
   <p class="pick-sub">평형을 고르면 그 평형·구조의 시안과 표준 올수리 견적이 바로 시작됩니다. 언제든 시안 <b>왼쪽 위 평형 배지</b>를 눌러 이 화면으로 다시 올 수 있어요.</p>
   <div class="pick-grid" id="pickTypes"></div>
-  <p class="pick-foot">금액은 표준 올수리(VAT 포함) 시장 평균 기준입니다. 자재·현장 상태에 따라 달라집니다.</p>
+  <p class="pick-foot">금액은 그 평형 기본 올수리 <b>진입가</b>(VAT 포함 · 입주청소·설비점검·공과잡비 5% 포함)입니다. 자재·현장 상태에 따라 달라집니다.</p>
 </div>
 
 <div class="app">
@@ -2092,7 +2111,7 @@
             <strong>최대 <em id="cmpSave">0</em>만 원 절감</strong>
           </div>
           <div class="cmp-rows" id="cmpRows"></div>
-          <p class="cmp-note" id="cmpNote">브랜드 대리점은 자재 소비자가에 공과잡비·관리비·대리점 마진을 약 35% 더한 값이고, 미리하우스는 그 항목을 뺀 공정별 시세로 잡아 차이가 납니다.</p>
+          <p class="cmp-note" id="cmpNote">브랜드 대리점은 자재 소비자가에 공과잡비·관리비·대리점 마진을 약 35% 더한 값입니다. 미리하우스는 실제로 드는 입주청소·설비점검과 공과잡비 5%만 따로 얹고, 대리점 마진·로스는 빼서 차이가 납니다.</p>
           <button type="button" class="cmp-link" id="openCompare2">타사 견적서 비교하기 →</button>
         </section>
 
@@ -2169,7 +2188,7 @@
           ※ 평형별 금액은 34평(전용 84㎡) 단가를 기준으로, 2026-12-06 네이버 카페 실견적(박목수 열린견적서·셀인)에서 뽑은 공정별 '고정비 + 면적비례' 계수를 적용합니다 — 도배·마루 0.58 / 0.76 / 1.00 / 1.30 / 1.58, 주방 0.82 / 0.93 / 1.00 / 1.10 / 1.20, 욕실 0.80 / 0.93 / 1.00 / 1.16 / 1.38, 철거·목공 0.62 / 0.84 / 1.00 / 1.26 / 1.58, 현관·방 0.72~0.64 / 0.86~0.80 / 1.00 / 1.20~1.26 / 1.44~1.52 (18 · 25 · 34 · 45 · 54평). 18평은 원룸형이라 방2 없이 욕실 1칸을 기본으로 잡고, 타워형은 창호·복도 보정으로 도배 +6%, 필름 +10%를 더합니다. 철거는 집 상태(신축 부분철거 / 구축 전체 올철거 / 확장·구조변경)로, 목공은 기본 몰딩 / 우물천장·간접등 / 무몰딩·히든도어로 실단가가 바뀝니다. 욕실·세탁실 설비, 난방배관 연장, 엘리베이터 사용료·공사보증금, 실측 후 사양 변경은 별도입니다.
         </p>
         <p class="footnote">
-          ※ 표준 올수리(철거 + 목공 + 전체 마감 + 욕실·주방, 샷시·에어컨·확장 제외) 시장 평균 — 18평 3,000만 · 25평 4,150만 · 34평 4,550만 · 45평 5,900만 · 54평 7,300만 원(VAT 포함, 2026-12-06 네이버 카페 실견적 보정). 지금은 <b id="ftNow">34평 전용 84㎡</b> 기준으로 계산했습니다.
+          ※ 표준 올수리(철거 + 목공 + 전체 마감 + 욕실·주방, 샷시·에어컨·확장 제외) <b>시장 평균</b> — 18평 3,000만 · 25평 4,150만 · 34평 4,550만 · 45평 5,900만 · 54평 7,300만 원(VAT 포함, 2026-12-06 네이버 카페 실견적 보정). 미리하우스 기본 견적은 여기에 입주청소·설비점검·공과잡비 5%까지 넣은 실제 시공 기준입니다. 지금은 <b id="ftNow">34평 전용 84㎡</b> 기준으로 계산했습니다.
         </p>
       </div>
     </div>
@@ -2332,6 +2351,7 @@
     </div>
 
     <div class="card-preview" id="cardPreview"><img id="cardImg" alt="내집 구경하기 시안 카드"></div>
+    <div class="spec-table" id="specTable" hidden></div>
     <canvas id="cardCanvas" width="1080" height="1920" style="display:none" aria-hidden="true"></canvas>
 
     <!-- ── 3D 구현하기 준비 화면 ── -->
@@ -2441,11 +2461,27 @@
                 { k: '목공 인건 · 석고 · 각재', s: '인건 5인 + 자재', c: 1400000 }
               ] }
   };
+  /* ── 현장 필수 공정 실단가 (VAT 별도, 원) ─────────────────────────────
+     실제 시공 견적서에 늘 들어가는 입주청소 · 설비·배관 점검 · 공과잡비.
+     청소·설비는 평형 실단가표, 공과잡비는 직접 시공 소계의 5%로 잡는다. */
+  var CLEAN = { p10: 280000, p20: 360000, p30: 450000, p40: 580000, p50: 680000 };
+  var FACILITY = { p10: 250000, p20: 420000, p30: 700000, p40: 850000, p50: 1000000 };
+  var VERANDA = { p10: 900000, p20: 1200000, p30: 1600000, p40: 2000000, p50: 2300000 };
+  var DOOR_SET = 380000;   // 방문·문틀(ABS 도어) 1틀 — 손잡이·경첩 포함
+  var GP_RATE = 0.05;      // 공과잡비·현장관리비
+
   var OPT_LABEL = {
     sash:    { n: '샷시 전체 교체', d: '창호·유리·양중 포함' },
     aircon:  { n: '시스템에어컨', d: '3~5대 · 실내외기·설치' },
-    balcony: { n: '발코니 확장', d: '거실·침실 확장 (신고·동의서 별도)' }
+    balcony: { n: '발코니 확장', d: '거실·침실 확장 (신고·동의서 별도)' },
+    veranda: { n: '베란다 탄성코트 · 타일', d: '베란다 바닥 탄성코트 + 벽 타일' },
+    doorSet: { n: '방문·문틀 전체 교체', d: 'ABS 도어 + 문틀 · 손잡이 포함' }
   };
+  var OPT_KEYS = ['sash', 'aircon', 'balcony', 'veranda', 'doorSet'];
+  function activeOptNames() {
+    return OPT_KEYS.filter(function (k) { return state[k] === '1'; })
+      .map(function (k) { return OPT_LABEL[k].n; }).join(' · ') || '없음';
+  }
 
   /* ── 주방 구조 3종 — 시안 컷(kitchen-compact/l-shape/wide/grand)과 금액 배율을 함께 바꾼다.
      배율은 34평 ㄱ자형(1.0) 기준 싱크대·상판 미터 수 비율. ㅡ자 2.4~3.0m 0.78×,
@@ -3947,6 +3983,11 @@
       DATA.mLight[id] = { n: o.n, b: o.b + ' · 안방', s: o.s + ' · 안방 1실', c: c, p: shortMan(c), e: o.e, sw: o.sw };
     });
     DATA.r1Light = DATA.mLight; DATA.r2Light = DATA.mLight; DATA.r3Light = DATA.mLight;
+    /* 방 기본 조명 — 평탄 다운라이트 6(방당 45만)을 방마다 기본으로 잡으면 과다 합산된다.
+       기본은 LED 방등 교체(13만). 다운라이트·간접등은 고를 때만 더해진다. */
+    var rlFlat = DATA.mLight.flat;
+    DATA.mLight.flat = { n: 'LED 방등 교체', b: 'LED 직부등 · 방 1칸', s: 'LED 방등 교체 (기존 등기구 교체)',
+                         c: 130000, p: shortMan(130000), e: '방등', sw: rlFlat.sw };
     var G555 = [["door","cream",{"b":1.04,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[239,230,214],"a":0.26}],["door","ivory",{"b":1.05,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[241,233,217],"a":0.26}],["door","greige",{"b":1.03,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[217,207,194],"a":0.26}],["door","white",{"b":1.05,"c":1.0,"s":0.95,"sp":0.0,"hr":0,"tint":[246,245,241],"a":0.26}],["door","charcoal",{"b":0.94,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[62,62,65],"a":0.3}],["door","woodOak",{"b":1.01,"c":1.02,"s":0.95,"sp":0.05,"hr":3,"tint":[211,168,105],"a":0.3}],["door","woodWalnut",{"b":0.94,"c":1.02,"s":0.95,"sp":0.05,"hr":3,"tint":[91,66,50],"a":0.3}],["door","sage",{"b":1.0,"c":1.02,"s":0.95,"sp":0.05,"hr":3,"tint":[154,164,140],"a":0.3}],["door","navy",{"b":0.94,"c":1.02,"s":0.95,"sp":0.0,"hr":-3,"tint":[51,64,91],"a":0.3}],["door","glass",{"b":1.03,"c":1.0,"s":0.95,"sp":0.0,"hr":0,"tint":[201,207,210],"a":0.26}],["door","glossy",{"b":1.05,"c":1.0,"s":0.95,"sp":0.0,"hr":0,"tint":[242,241,236],"a":0.26}],["door","essWood",{"b":1.0,"c":1.02,"s":0.95,"sp":0.05,"hr":3,"tint":[201,154,99],"a":0.3}],["door","ceramic",{"b":1.04,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[231,227,220],"a":0.26}],["door","steel",{"b":1.01,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[169,173,176],"a":0.3}],["door","greybrown",{"b":0.98,"c":1.02,"s":0.95,"sp":0.05,"hr":3,"tint":[138,119,100],"a":0.3}],["counter","acrylic",{"b":1.05,"c":1.0,"s":0.95,"sp":0.0,"hr":0,"tint":[242,240,234],"a":0.26}],["counter","acrylicIvory",{"b":1.04,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[238,230,214],"a":0.26}],["counter","acrylicGray",{"b":1.03,"c":1.0,"s":0.95,"sp":0.0,"hr":0,"tint":[215,214,210],"a":0.26}],["counter","acrylicMarble",{"b":1.04,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[230,226,218],"a":0.26}],["counter","stainless",{"b":1.01,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[170,173,176],"a":0.3}],["counter","estone",{"b":1.05,"c":1.0,"s":0.95,"sp":0.0,"hr":0,"tint":[236,234,228],"a":0.26}],["counter","esCala",{"b":1.04,"c":1.0,"s":0.95,"sp":0.0,"hr":0,"tint":[233,231,225],"a":0.26}],["counter","esGray",{"b":1.03,"c":1.0,"s":0.95,"sp":0.0,"hr":0,"tint":[207,206,202],"a":0.26}],["counter","esBeige",{"b":1.04,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[227,216,198],"a":0.26}],["counter","esDark",{"b":0.95,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[75,77,79],"a":0.3}],["counter","ceramic",{"b":1.05,"c":1.0,"s":0.95,"sp":0.0,"hr":0,"tint":[240,238,232],"a":0.26}],["counter","ceramicCala",{"b":1.04,"c":1.0,"s":0.95,"sp":0.0,"hr":0,"tint":[230,228,222],"a":0.26}],["counter","ceramicBeige",{"b":1.03,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[224,213,194],"a":0.26}],["counter","ceramicDark",{"b":0.94,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[63,65,68],"a":0.3}],["counter","marble",{"b":1.05,"c":1.0,"s":0.95,"sp":0.0,"hr":0,"tint":[234,232,227],"a":0.26}],["kwall","film",{"b":1.05,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[238,231,218],"a":0.26}],["kwall","paint",{"b":1.05,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[241,237,227],"a":0.26}],["kwall","acrylic",{"b":1.04,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[232,229,221],"a":0.26}],["kwall","glass",{"b":1.04,"c":1.0,"s":0.95,"sp":0.0,"hr":0,"tint":[223,227,227],"a":0.26}],["kwall","porcelain",{"b":1.04,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[230,223,210],"a":0.26}],["kwall","panel",{"b":1.04,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[234,227,215],"a":0.26}],["kwall","tile1200",{"b":1.04,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[227,221,210],"a":0.26}],["kwall","ema",{"b":1.04,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[233,228,216],"a":0.26}],["kwall","terrazzo",{"b":1.04,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[228,222,208],"a":0.26}],["kwall","louver",{"b":1.01,"c":1.02,"s":0.95,"sp":0.05,"hr":3,"tint":[200,162,113],"a":0.3}],["kwall","porcelain800",{"b":1.05,"c":1.0,"s":0.95,"sp":0.0,"hr":0,"tint":[236,234,227],"a":0.26}],["kwall","handTile",{"b":1.04,"c":1.0,"s":0.95,"sp":0.0,"hr":0,"tint":[223,224,213],"a":0.26}],["kwall","ceramic",{"b":1.04,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[231,227,218],"a":0.26}],["kwall","metal",{"b":1.01,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[173,176,178],"a":0.3}],["kwall","marble",{"b":1.05,"c":1.0,"s":0.95,"sp":0.0,"hr":0,"tint":[234,232,227],"a":0.26}],["bathFix","basic1",{"b":1.04,"c":1.0,"s":0.95,"sp":0.0,"hr":0,"tint":[217,217,214],"a":0.26}],["bathFix","basic2",{"b":1.03,"c":1.0,"s":0.95,"sp":0.0,"hr":0,"tint":[214,215,212],"a":0.26}],["bathFix","basic3",{"b":1.03,"c":1.0,"s":0.95,"sp":0.0,"hr":0,"tint":[211,213,211],"a":0.26}],["bathFix","basic4",{"b":1.03,"c":1.0,"s":0.95,"sp":0.0,"hr":0,"tint":[207,210,211],"a":0.26}],["bathFix","basic5",{"b":1.03,"c":1.0,"s":0.95,"sp":0.0,"hr":0,"tint":[204,208,209],"a":0.26}],["bathFix","standard",{"b":1.03,"c":1.0,"s":0.95,"sp":0.0,"hr":0,"tint":[201,206,210],"a":0.26}],["bathFix","mid2",{"b":1.03,"c":1.0,"s":0.95,"sp":0.0,"hr":0,"tint":[198,202,206],"a":0.26}],["bathFix","mid3",{"b":0.96,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[90,93,96],"a":0.3}],["bathFix","mid4",{"b":1.02,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[194,199,202],"a":0.26}],["bathFix","mid5",{"b":0.96,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[101,104,107],"a":0.3}],["bathFix","premium",{"b":0.94,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[61,64,68],"a":0.3}],["bathFix","prem2",{"b":0.95,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[70,74,77],"a":0.3}],["bathFix","prem3",{"b":0.95,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[74,77,80],"a":0.3}],["bathFix","prem4",{"b":0.93,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[47,50,53],"a":0.3}],["bathFix","prem5",{"b":0.94,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[58,61,64],"a":0.3}],["midDoor","hinge",{"b":1.04,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[234,229,218],"a":0.26}],["midDoor","slim2",{"b":0.97,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[109,113,118],"a":0.3}],["midDoor","slim",{"b":0.95,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[74,77,83],"a":0.3}],["midDoor","slide2",{"b":0.96,"c":1.02,"s":0.95,"sp":0.0,"hr":-3,"tint":[92,96,103],"a":0.3}],["midDoor","folding",{"b":0.96,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[85,89,95],"a":0.3}],["midDoor","slim4",{"b":0.95,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[79,83,89],"a":0.3}],["midDoor","swing",{"b":1.04,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[230,224,213],"a":0.26}],["midDoor","slide2s",{"b":0.94,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[60,64,70],"a":0.3}],["midDoor","pocket",{"b":0.95,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[72,76,82],"a":0.3}],["midDoor","slide",{"b":0.93,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[46,49,54],"a":0.3}],["midDoor","artGlass",{"b":1.02,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[195,200,202],"a":0.26}],["midDoor","bronze",{"b":0.96,"c":1.02,"s":0.95,"sp":0.05,"hr":3,"tint":[107,91,72],"a":0.3}],["midDoor","fluted",{"b":1.02,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[185,192,194],"a":0.26}],["midDoor","hidden",{"b":0.93,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[48,52,58],"a":0.3}],["midDoor","fullGlass",{"b":1.04,"c":1.0,"s":0.95,"sp":0.0,"hr":0,"tint":[213,218,219],"a":0.26}],["entryTile","porcelain",{"b":1.04,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[230,223,210],"a":0.26}],["entryTile","porcelain2",{"b":1.04,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[233,228,218],"a":0.26}],["entryTile","porcelain3",{"b":1.03,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[224,214,197],"a":0.26}],["entryTile","tile300",{"b":1.04,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[220,216,208],"a":0.26}],["entryTile","tile600a",{"b":1.03,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[201,200,196],"a":0.26}],["entryTile","terrazzo",{"b":1.04,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[228,222,208],"a":0.26}],["entryTile","terrazzo2",{"b":1.04,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[225,218,203],"a":0.26}],["entryTile","porcelain1200",{"b":1.04,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[226,221,211],"a":0.26}],["entryTile","stone",{"b":1.01,"c":1.02,"s":0.95,"sp":0.05,"hr":3,"tint":[185,182,174],"a":0.3}],["entryTile","ema",{"b":1.04,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[230,224,210],"a":0.26}],["entryTile","large800",{"b":1.05,"c":1.0,"s":0.95,"sp":0.0,"hr":0,"tint":[234,231,224],"a":0.26}],["entryTile","marble",{"b":1.04,"c":1.0,"s":0.95,"sp":0.0,"hr":0,"tint":[232,229,223],"a":0.26}],["entryTile","terrazzoPrem",{"b":1.03,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[221,213,198],"a":0.26}],["entryTile","stoneLarge",{"b":1.01,"c":1.02,"s":0.95,"sp":0.05,"hr":3,"tint":[174,171,163],"a":0.3}],["entryTile","custom",{"b":1.03,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[216,210,198],"a":0.26}],["art","paper",{"b":1.05,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[246,241,231],"a":0.26}],["art","paint",{"b":1.05,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[240,236,226],"a":0.26}],["art","molding",{"b":1.05,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[239,233,221],"a":0.26}],["art","film",{"b":1.04,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[234,227,213],"a":0.26}],["art","tile",{"b":1.04,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[231,225,213],"a":0.26}],["art","louver",{"b":1.01,"c":1.02,"s":0.95,"sp":0.05,"hr":3,"tint":[200,162,113],"a":0.3}],["art","stone",{"b":1.03,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[222,210,189],"a":0.26}],["art","designwall",{"b":1.02,"c":1.02,"s":0.95,"sp":0.05,"hr":3,"tint":[214,196,166],"a":0.26}],["art","grande",{"b":1.04,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[222,216,207],"a":0.26}],["art","pattern",{"b":1.04,"c":1.0,"s":0.95,"sp":0.0,"hr":0,"tint":[223,224,213],"a":0.26}],["art","ceramic",{"b":1.04,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[231,227,218],"a":0.26}],["art","stoneVeneer",{"b":1.03,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[216,207,192],"a":0.26}],["art","metal",{"b":1.01,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[173,176,178],"a":0.3}],["art","marble",{"b":1.05,"c":1.0,"s":0.95,"sp":0.0,"hr":0,"tint":[234,232,227],"a":0.26}],["art","custom",{"b":1.03,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[217,210,197],"a":0.26}],["light","flat4",{"b":0.92,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[27,27,30],"a":0.3}],["light","t5",{"b":0.92,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[29,27,24],"a":0.3}],["light","mood",{"b":0.92,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[32,28,23],"a":0.3}],["light","line",{"b":0.92,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[23,24,26],"a":0.3}],["light","flat",{"b":0.92,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[27,27,30],"a":0.3}],["light","cove4",{"b":0.92,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[29,26,21],"a":0.3}],["light","curtain",{"b":0.92,"c":1.02,"s":0.95,"sp":0.05,"hr":3,"tint":[34,29,22],"a":0.3}],["light","coveT5",{"b":0.92,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[30,26,20],"a":0.3}],["light","coveMood",{"b":0.92,"c":1.02,"s":0.95,"sp":0.05,"hr":3,"tint":[31,26,19],"a":0.3}],["light","cove",{"b":0.92,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[29,26,21],"a":0.3}],["light","cove3",{"b":0.91,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[23,21,18],"a":0.3}],["light","coveline",{"b":0.91,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[20,20,22],"a":0.3}],["light","coveArch",{"b":0.91,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[24,21,16],"a":0.3}],["light","coveWall",{"b":0.91,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[21,19,15],"a":0.3}],["light","coveFull",{"b":0.91,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[20,19,17],"a":0.3}],["wall","2020-3",{"b":1.04,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[230,217,198],"a":0.26}],["wall","2019-2",{"b":1.04,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[226,215,195],"a":0.26}],["wall","82575-01",{"b":1.06,"c":1.0,"s":0.95,"sp":0.0,"hr":0,"tint":[252,251,247],"a":0.26}],["wall","82477-01",{"b":1.05,"c":1.0,"s":0.95,"sp":0.0,"hr":0,"tint":[247,246,241],"a":0.26}],["wall","PR043-01",{"b":1.06,"c":1.0,"s":0.95,"sp":0.0,"hr":0,"tint":[252,249,244],"a":0.26}],["filmSpec","S115",{"b":1.05,"c":1.0,"s":0.95,"sp":0.0,"hr":0,"tint":[246,247,242],"a":0.26}],["filmSpec","S181",{"b":1.03,"c":1.0,"s":0.95,"sp":0.0,"hr":0,"tint":[206,207,209],"a":0.26}],["filmSpec","PSM190",{"b":1.05,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[242,238,229],"a":0.26}],["bathTile","66531",{"b":1.04,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[224,215,198],"a":0.26}],["bathTile","66536",{"b":1.03,"c":1.0,"s":0.95,"sp":0.0,"hr":0,"tint":[202,202,200],"a":0.26}],["bathTile","66542",{"b":1.05,"c":1.0,"s":0.95,"sp":0.0,"hr":0,"tint":[237,236,231],"a":0.26}],["bathTile","612476",{"b":1.02,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[197,197,195],"a":0.26}],["bathTile","612551",{"b":1.03,"c":1.0,"s":0.95,"sp":0.05,"hr":3,"tint":[223,208,189],"a":0.26}],["bathTile","ETN-612513",{"b":1.01,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[176,177,179],"a":0.3}],["doorHandle","domus-905ss",{"b":0.99,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[150,150,150],"a":0.3}],["doorHandle","domus-905wt",{"b":0.99,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[150,150,150],"a":0.3}],["doorHandle","domus-950mg",{"b":0.99,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[150,150,150],"a":0.3}],["doorHandle","yelim-ydl604",{"b":0.99,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[150,150,150],"a":0.3}],["doorHandle","domus-705bn",{"b":0.99,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[150,150,150],"a":0.3}],["doorHandle","domus-511ni",{"b":0.99,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[150,150,150],"a":0.3}],["doorHandle","domus-511bk",{"b":0.99,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[150,150,150],"a":0.3}],["doorHandle","domus-711ni",{"b":0.99,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[150,150,150],"a":0.3}],["doorHandle","domus-906ss",{"b":0.99,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[150,150,150],"a":0.3}],["doorHandle","domus-711pvd",{"b":0.99,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[150,150,150],"a":0.3}],["doorHandle","domus-705pvd",{"b":0.99,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[150,150,150],"a":0.3}],["doorHandle","domus-950pvd",{"b":0.99,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[150,150,150],"a":0.3}],["doorHandle","domus-782ni",{"b":0.99,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[150,150,150],"a":0.3}],["doorHandle","domus-782bn",{"b":0.99,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[150,150,150],"a":0.3}],["doorHandle","domus-782pvd",{"b":0.99,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[150,150,150],"a":0.3}],["switchPlate","legrand-affela-white",{"b":1.02,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[188,190,192],"a":0.3}],["switchPlate","jinhung-j-white",{"b":1.02,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[188,190,192],"a":0.3}],["switchPlate","legrand-excel-white",{"b":1.02,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[188,190,192],"a":0.3}],["switchPlate","legrand-ateo-domestic-white",{"b":1.02,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[188,190,192],"a":0.3}],["switchPlate","legrand-ateo-euro-white",{"b":1.02,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[188,190,192],"a":0.3}],["switchPlate","legrand-ateo-silver",{"b":1.02,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[188,190,192],"a":0.3}],["switchPlate","legrand-ateo-black",{"b":1.02,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[188,190,192],"a":0.3}],["switchPlate","jung-ls990-duro-white",{"b":1.02,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[188,190,192],"a":0.3}],["switchPlate","jung-ls990-duro-grey",{"b":1.02,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[188,190,192],"a":0.3}],["switchPlate","jung-ls990-duro-black",{"b":1.02,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[188,190,192],"a":0.3}],["switchPlate","jung-ls990-matt-white",{"b":1.02,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[188,190,192],"a":0.3}],["switchPlate","jung-ls990-graphite",{"b":1.02,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[188,190,192],"a":0.3}],["switchPlate","jung-ls990-matt-black",{"b":1.02,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[188,190,192],"a":0.3}],["switchPlate","jung-ls990-bronze",{"b":1.02,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[188,190,192],"a":0.3}],["switchPlate","jung-ls990-aluminium",{"b":1.02,"c":1.02,"s":0.95,"sp":0.0,"hr":0,"tint":[188,190,192],"a":0.3}]];
     G555.forEach(function (r) {
       if (!GRADE[r[0]]) GRADE[r[0]] = {};
@@ -3975,6 +4016,12 @@
       INFO['mLight:' + id] = { s: b.s + ' · 안방 1실', m: b.m,
         r: b.r.replace(/거실/g, '안방'), w: b.w };
     });
+    INFO['mLight:flat'] = {
+      s: 'LED 방등 교체 (기존 등기구 교체)',
+      m: '기존 다운라이트·형광등을 LED 방등으로 바꿉니다. 방 1칸 기준 자재·시공 포함 13만 원입니다.',
+      r: '방은 기본 조도만 확보하고, 다운라이트·간접등은 필요한 방에만 더할 때.',
+      w: '다운라이트를 새로 매립하면 천장 철거·전기 배선이 따라붙어 방당 25만~45만 원이 더해집니다.'
+    };
   })();
 
   /* 방1·방2·방3은 안방과 같은 자재를 방마다 따로 시공하는 공정 —
@@ -4075,8 +4122,9 @@
   /* 기본 조합 = 표준 올수리(B 패키지)
      — 철거·도배·마루·필름·욕실(타일·도기)·주방·조명·중문까지.
      붙박이장·냉장고장·신발장 교체는 별도 옵션이라 기본값을 끄고, 고르면 바로 더해진다.
-     이렇게 두면 평형별 기본 총액이 시장 표준 올수리 평균(18평 3,000 / 25평 4,150 /
-     34평 4,550 / 45평 5,900 / 54평 7,300만 원, VAT 포함)에 맞아떨어진다. */
+     이 기본값 그대로 들어가면 그 평형의 기본 올수리 진입가가 되고(18평 2,473 / 25평 4,178 /
+     34평 4,909 / 45평 6,360 / 54평 7,718만 원, VAT 포함 · 입주청소·설비점검·공과잡비 포함),
+     STEP 1 카드 금액과 정확히 같다. */
   var DEFAULT = {
     wall: 'PR028-01', floor: 'MOROCCAN', art: 'paper', light: 'cove',
     brand: 'ml100', door: 'cream', counter: 'acrylic', kwall: 'porcelain',
@@ -4090,7 +4138,7 @@
     doorHandle: 'keep', switchPlate: 'keep',
     baseboard: '1', removal: '1', swt: '1', fridge: '0', drawer: '1', vat: '1',
     demol: 'full', carp: 'cove', kitchen: 'l', r2Use: 'bed', r3Use: 'bed',
-    sash: '0', aircon: '0', balcony: '0'
+    sash: '0', aircon: '0', balcony: '0', veranda: '0', doorSet: '0'
   };
   // 소품은 기본 '없음' — 고르면 그 금액만 더해진다
   PROP_CATS.forEach(function (pc) { DEFAULT[pc.cat] = 'none'; });
@@ -4099,11 +4147,11 @@
      모든 옵션이 다 켜진 스펙(34평 기준 4,600만 · 18평 3,100만)으로 시작하면
      "기본에서 하나씩 더한다"가 안 보인다. 18평만 가벼운 기본 올수리로 열고,
      중문·신발장·우물천장·아트월·필름·프리미엄 자재·욕실 2칸·추가 옵션을
-     누를 때마다 그 금액이 실시간으로 더해진다 (기본 약 2,400만 · VAT 포함).
+     누를 때마다 그 금액이 실시간으로 더해진다 (기본 2,400만 원대 · VAT 포함 · 입주청소·설비점검·공과잡비 포함).
      25·34·45·54평과 컨셉 카드는 지금까지의 완성 스펙 그대로다. */
   var BASE10 = {
-    demol: 'full', carp: 'base', light: 'flat',
-    wall: '2020-1', floor: 'MOROCCAN', art: 'paper',
+    demol: 'full', carp: 'base', light: 'flat4',
+    wall: '2020-1', floor: 'GJBOOK', art: 'paper',
     brand: 'ml100', counter: 'acrylic', door: 'cream', kwall: 'porcelain',
     film: 'none', fireDoor: 'none', midDoor: 'none', shoeCab: 'keep', entryTile: 'porcelain',
     bathFix: 'standard', bathJoint: 'poly', bathRoom: '1',
@@ -4119,7 +4167,7 @@
               'r2Wall', 'r2Floor', 'r2Closet', 'r2Light',
               'r3Wall', 'r3Floor', 'r3Closet', 'r3Light',
               'doorHandle', 'switchPlate'].concat(PROP_CATS.map(function (pc) { return pc.cat; })).concat([
-              'baseboard', 'removal', 'swt', 'fridge', 'drawer', 'vat']).concat(['sash', 'aircon', 'balcony']);
+              'baseboard', 'removal', 'swt', 'fridge', 'drawer', 'vat']).concat(['sash', 'aircon', 'balcony', 'veranda', 'doorSet']);
 
   var CONNECT = {
     mode: { self: '반셀프 직영 팀 연결', turnkey: '합리적 턴키 연결' },
@@ -4668,13 +4716,39 @@
         return line(ln.k, ln.s, ln.c, { proc: 'carp', fixed: !!ln.fixed });
       }) };
     }
-    /* 추가 옵션 — 샷시 전면 교체 · 시스템에어컨 · 발코니 확장 (평형 실단가) */
+    /* 추가 옵션 — 샷시 전면 교체 · 시스템에어컨 · 발코니 확장 · 베란다 마감 · 방문 교체
+       (샷시·에어컨·발코니는 평형 실단가, 베란다·도어는 평형 단가·틀 수로 계산) */
     function optGroup() {
       var O = typeObj().opt || {};
-      return { n: '추가 옵션', sub: '샷시 · 시스템에어컨 · 발코니 확장', lines: [
+      return { n: '추가 옵션', sub: '샷시 · 에어컨 · 발코니 · 베란다 · 방문', lines: [
         { k: '샷시 전체 교체', s: typeObj().n + ' 기준 · 창호·양중 포함', v: (O.sash || 0) * 10000, off: !on('sash') },
         { k: '시스템에어컨 (3~5대)', s: typeObj().n + ' 기준 · 실내외기·설치', v: (O.air || 0) * 10000, off: !on('aircon') },
-        { k: '발코니 확장', s: '거실·침실 확장 · 신고·동의서 별도', v: (O.balc || 0) * 10000, off: !on('balcony') }
+        { k: '발코니 확장', s: '거실·침실 확장 · 신고·동의서 별도', v: (O.balc || 0) * 10000, off: !on('balcony') },
+        { k: '베란다 탄성코트 · 타일', s: typeObj().n + ' 기준 · 바닥 탄성코트 + 벽 타일',
+          v: (VERANDA[state.type] || VERANDA.p30), off: !on('veranda') },
+        { k: '방문·문틀 전체 교체', s: 'ABS 도어 + 문틀 ' + doorCount() + '틀 × ' + shortMan(DOOR_SET) + ' · 손잡이·경첩 포함',
+          v: r10(DOOR_SET * doorCount()), off: !on('doorSet') }
+      ] };
+    }
+
+    /* 필름 — 방문·문틀 전체 교체를 고르면 같은 문틀에 필름을 또 바르지 않는다.
+       방문 필름만 고른 경우는 필름을 빼고, 창호·알판까지 고른 경우는 문틀 몫만 덜어 낸다. */
+    function filmGroup() {
+      var fOff = state.film === 'none';
+      var scopeC = film.c;
+      var sub = film.n + ' · ' + filmSpec.b + (S.film ? ' · 타워형 +10%' : '');
+      if (!fOff && on('doorSet')) {
+        if (state.film === 'doors') {
+          fOff = true;
+          sub = '방문·문틀 전체 교체 — 문틀 필름 미시공';
+        } else {
+          scopeC = Math.max(0, film.c - doorCount() * 120000);
+          sub += ' · 문틀 필름 ' + doorCount() + '틀 제외';
+        }
+      }
+      return { n: '필름', sub: sub, tower: S.film, lines: [
+        line('필름 — ' + film.n, film.s, scopeC, { proc: 'film', off: fOff }),
+        line('품번 — ' + filmSpec.b, filmSpec.s, filmSpec.c, { proc: 'film', off: fOff })
       ] };
     }
 
@@ -4707,10 +4781,7 @@
       { n: '아트월', sub: art.n, lines: [
         line('아트월 — ' + art.n, art.s, art.c, { proc: 'art' })
       ] },
-      { n: '필름', sub: film.n + ' · ' + filmSpec.b + (S.film ? ' · 타워형 +10%' : ''), tower: S.film, lines: [
-        line('필름 — ' + film.n, film.s, film.c, { proc: 'film', off: state.film === 'none' }),
-        line('품번 — ' + filmSpec.b, filmSpec.s, filmSpec.c, { proc: 'film', off: state.film === 'none' })
-      ] },
+      filmGroup(),
       { n: '욕실', sub: '욕실 ' + room.n + ' · ' + tile.b + ' · ' + bathFix.n, lines: [
         { k: '욕실 타일 — ' + tile.b, s: tile.s + ' · 방수·철거 포함 · ' + room.n, v: r10(tile.c * room.fix * room.mult * tf('bath')), off: false },
         { k: '도기·수전 — ' + bathFix.n, s: bathFix.s + ' · ' + room.n, v: r10(bathFix.c * room.fix * room.mult * tf('bath')), off: false },
@@ -4724,9 +4795,10 @@
         line('콘센트·스위치 교체', '기존 스위치·콘센트 표준 교체', 1500000,
           { proc: 'light', off: !on('swt') || state.switchPlate !== 'keep' })
       ] },
-      { n: '문손잡이·스위치', sub: dh.n + ' · ' + swp.n, lines: [
-        { k: '방문 손잡이 — ' + dh.n, s: dh.s + ' · ' + doorCount() + '틀 × ' + shortMan(dh.c),
-          v: r10(dh.c * doorCount()), off: state.doorHandle === 'keep' },
+      { n: '문손잡이·스위치', sub: (on('doorSet') ? '도어 교체 세트 포함 · ' + swp.n : dh.n + ' · ' + swp.n), lines: [
+        { k: '방문 손잡이 — ' + (on('doorSet') ? '도어 교체 세트 포함' : dh.n),
+          s: on('doorSet') ? 'ABS 도어 세트에 손잡이·경첩 포함' : (dh.s + ' · ' + doorCount() + '틀 × ' + shortMan(dh.c)),
+          v: on('doorSet') ? 0 : r10(dh.c * doorCount()), off: !on('doorSet') && state.doorHandle === 'keep' },
         { k: '스위치·콘센트 — ' + swp.n, s: swp.s + ' · ' + swPoints() + '포인트 × ' + shortMan(swp.c),
           v: r10(swp.c * swPoints()), off: state.switchPlate === 'keep' }
       ] },
@@ -4739,9 +4811,21 @@
     ];
 
     /* 철거(집 상태) · 목공 마감은 견적 맨 앞에, 추가 옵션은 맨 뒤에 붙인다 —
-       실제 공사 순서(철거 → 목공 → 마감)대로 읽히게. */
+       실제 공사 순서(철거 → 현장 필수 → 목공 → 마감)대로 읽히게. */
     groups.unshift(carpGroup());
     groups.unshift(demolGroup());
+    /* 현장 필수 공정 — 실제 견적서에 늘 들어가는 입주청소·설비점검.
+       공과잡비(5%)는 직접 시공 소계를 낸 뒤 이 그룹에 붙인다. */
+    var siteGroup = { n: '현장 필수', sub: '입주청소 · 설비·배관 점검 · 공과잡비 5%', lines: [
+      { k: '입주(준공) 청소', s: typeObj().n + ' 기준 · 공사 완료 후 청소·광택',
+        v: (CLEAN[state.type] || CLEAN.p30), off: false },
+      { k: '설비·배관 점검 및 보수',
+        s: state.demol === 'new' ? '신축 부분철거 — 별도 점검 없음'
+          : (DEMOL[state.demol] || DEMOL.full).n + ' · 급수·배수·가스 누설 점검',
+        v: state.demol === 'new' ? 0 : (FACILITY[state.type] || FACILITY.p30),
+        off: state.demol === 'new' }
+    ] };
+    groups.splice(2, 0, siteGroup);
     groups.push(optGroup());
 
     // 18평는 원룸·소형 투룸이라 방2를 빼고, 45·54평만 방3을 더한다
@@ -4779,6 +4863,8 @@
     groups.forEach(function (g) {
       g.sum = 0;
       g.lines.forEach(function (ln) { if (!ln.off) g.sum += ln.v; });
+      /* 0원이라도 실제로 포함된 항목이 있으면 '포함'으로 보여 준다 (예: 도어 세트에 포함된 손잡이) */
+      g.included = g.lines.some(function (ln) { return !ln.off; });
       if (g.tower) {
         var add = r10(g.sum * g.tower);
         if (add > 0) {
@@ -4788,6 +4874,16 @@
       }
       subtotal += g.sum;
     });
+
+    /* 공과잡비·현장관리비 — 직접 시공 소계의 5%.
+       실제 견적서에서 소모품·현장 감리·민원 처리 명목으로 늘 붙는 항목이라 빠지면 안 된다. */
+    var direct = subtotal;
+    var gp = r10(direct * GP_RATE);
+    siteGroup.lines.push({ k: '공과잡비 · 현장관리비',
+      s: '직접 시공 소계 ' + shortMan(direct) + '의 5% · 소모품·현장 감리·민원 처리', v: gp, off: false });
+    siteGroup.sum += gp;
+    siteGroup.included = true;
+    subtotal += gp;
 
     var vat = Math.round(subtotal * 0.1);
     // VAT 토글은 없앴다 — 실제 소비자 기준(VAT 포함)으로 고정
@@ -4801,6 +4897,9 @@
 
     return {
       groups: groups, subtotal: subtotal, vat: vat, grand: grand, cmp: cmp,
+      direct: direct, gp: gp,
+      clean: (CLEAN[state.type] || CLEAN.p30),
+      facility: state.demol === 'new' ? 0 : (FACILITY[state.type] || FACILITY.p30),
       wall: wall, floor: floor, art: art, light: light, brand: brand, door: door,
       counter: counter, kwall: kwall, film: film, filmSpec: filmSpec,
       tile: tile, bathFix: bathFix, bathJoint: bathJoint, room: room, type: T, struct: S,
@@ -7266,11 +7365,19 @@
     ].map(function (o) {
       return chip('data-opt', o[0], o[2], OPT_LABEL[o[0]].d, on(o[0]), '+' + o[1] + '만');
     }).join('');
+    /* 실제 현장에서 늘 나오는 추가금 — 베란다 탄성코트·타일, 방문·문틀 전체 교체 */
+    var extra = [
+      ['veranda', Math.round((VERANDA[state.type] || VERANDA.p30) / 10000), '베란다 탄성코트'],
+      ['doorSet', Math.round(DOOR_SET * doorCount() / 10000), '방문·문틀 교체']
+    ].map(function (o) {
+      return chip('data-opt', o[0], o[2], OPT_LABEL[o[0]].d, on(o[0]), '+' + o[1] + '만');
+    }).join('');
 
     return '' +
       '<div class="sb-row"><span class="sb-k">집 상태 <b>철거 범위</b></span><div class="sb-chips">' + demol + '</div></div>' +
       '<div class="sb-row"><span class="sb-k">목공 마감 <b>천장·문선</b></span><div class="sb-chips">' + carp + '</div></div>' +
       '<div class="sb-row"><span class="sb-k">추가 옵션 <b>누르면 바로 가산</b></span><div class="sb-chips">' + opts + '</div></div>' +
+      '<div class="sb-row"><span class="sb-k">현장 추가 <b>실제 현장 추가금</b></span><div class="sb-chips">' + extra + '</div></div>' +
       '<p class="sb-avg">대표 국민평수 <b>' + T.n + '</b> 기준 견적입니다. 실제 평수가 다르면 공급 1평당 약 <b>±110만~130만 원</b>(자재·시공 포함) 정도 차이 납니다.</p>';
   }
 
@@ -7549,7 +7656,7 @@
     var html = '';
     r.groups.forEach(function (g) {
       html += '<div class="bkr"><span class="k">' + g.n + '<small>' + g.sub + '</small></span>' +
-              '<span class="v">' + (g.sum ? shortMan(g.sum) : '—') + '</span></div>';
+              '<span class="v">' + (g.sum ? shortMan(g.sum) : (g.included ? '포함' : '—')) + '</span></div>';
     });
     $('bkRows').innerHTML = html;
 
@@ -7564,7 +7671,7 @@
 
     var lines = '';
     r.groups.forEach(function (g) {
-      lines += '<div class="lg"><h4>' + g.n + ' · ' + (g.sum ? shortMan(g.sum) : '제외') + '</h4>';
+      lines += '<div class="lg"><h4>' + g.n + ' · ' + (g.sum ? shortMan(g.sum) : (g.included ? '포함' : '제외')) + '</h4>';
       g.lines.forEach(function (ln) {
         lines += '<div class="ln' + (ln.off ? ' off' : '') + '">' +
                    '<span>' + ln.k + '<em>' + ln.s + '</em></span>' +
@@ -7607,7 +7714,10 @@
     specRows +=
       row('방문 손잡이', r.dh.s + ' · ' + r.doorCount + '틀 × ' + shortMan(r.dh.c)) +
       row('스위치·콘센트', r.swp.s + ' · ' + r.swPoints + '포인트 × ' + shortMan(r.swp.c)) +
-      row('인테리어 소품', r.propNames + (r.propSum ? ' · ' + shortMan(r.propSum) : ' · 없음'));
+      row('인테리어 소품', r.propNames + (r.propSum ? ' · ' + shortMan(r.propSum) : ' · 없음')) +
+      row('현장 필수', '입주(준공) 청소 ' + shortMan(r.clean) + ' · 설비·배관 점검 ' +
+        (r.facility ? shortMan(r.facility) : '제외') + ' · 공과잡비 ' + shortMan(r.gp) + ' (시공 소계 5%)') +
+      row('추가 옵션', activeOptNames());
     $('specList').innerHTML = specRows;
   }
 
@@ -7684,8 +7794,11 @@
       '<div class="fs-grp"><h4>현장 조건</h4>' +
         '<div class="fs-r"><span class="k">철거</span><span class="v">' + (DEMOL[state.demol] || DEMOL.full).n + '</span></div>' +
         '<div class="fs-r"><span class="k">목공</span><span class="v">' + (CARP[state.carp] || CARP.cove).n + '</span></div>' +
+        '<div class="fs-r"><span class="k">현장 필수</span><span class="v">입주(준공) 청소 ' + shortMan(r.clean) +
+          ' · 설비·배관 점검 ' + (r.facility ? shortMan(r.facility) : '제외') +
+          ' · 공과잡비 ' + shortMan(r.gp) + ' (시공 소계 5%)</span></div>' +
         '<div class="fs-r"><span class="k">추가 옵션</span><span class="v">' +
-          (['sash','aircon','balcony'].filter(function (k) { return on(k); }).map(function (k) { return OPT_LABEL[k].n; }).join(' · ') || '없음') + '</span></div>' +
+          activeOptNames() + '</span></div>' +
       '</div>' +
       '<div class="fs-grp"><h4>부엌</h4>' +
         '<div class="fs-r"><span class="k">구조</span><span class="v">' + kitchenObj().n + ' · ' + kitchenObj().len + '</span></div>' +
@@ -8456,6 +8569,8 @@
     var opts = [];
     ['baseboard', 'removal', 'swt', 'fridge', 'drawer'].forEach(function (k) { if (on(k)) opts.push(TOG[k].n); });
     ['sash', 'aircon', 'balcony'].forEach(function (k) { if (on(k)) opts.push(OPT_LABEL[k].n + ' +' + typeObj().opt[k] + '만'); });
+    if (on('veranda')) opts.push(OPT_LABEL.veranda.n + ' +' + Math.round((VERANDA[state.type] || VERANDA.p30) / 10000) + '만');
+    if (on('doorSet')) opts.push(OPT_LABEL.doorSet.n + ' +' + Math.round(DOOR_SET * doorCount() / 10000) + '만 (' + doorCount() + '틀 · 손잡이 포함)');
     return [
       '[미리하우스 확정 스펙] ' + r.type.n + ' ' + r.type.area + ' · ' + r.struct.n,
       '· 모델 | ' + r.type.n + ' (' + r.type.area + ') · ' + r.struct.n + ' · 평형 계수 ×' + r.type.x.toFixed(2) + (state.struct === 'tower' ? ' · 창호·복도 보정 도배 +6% / 필름 +10%' : ''),
@@ -8472,6 +8587,7 @@
       '· 스위치·콘센트 | ' + (state.switchPlate === 'keep' ? '기존 유지 (표준 교체 포함)' : r.swp.s + ' · ' + r.swPoints + '포인트 × ' + shortMan(r.swp.c)),
       '· 철거 | ' + (DEMOL[state.demol] || DEMOL.full).n + ' · ' + (DEMOL[state.demol] || DEMOL.full).s,
       '· 목공 | ' + (CARP[state.carp] || CARP.cove).n + ' · ' + (CARP[state.carp] || CARP.cove).s,
+      '· 현장 필수 | 입주(준공) 청소 ' + shortMan(r.clean) + ' · 설비·배관 점검 ' + (r.facility ? shortMan(r.facility) : '제외') + ' · 공과잡비 ' + shortMan(r.gp) + ' (시공 소계 5%)',
       '· 인테리어 소품 | ' + (r.propSum ? r.propNames + ' (' + shortMan(r.propSum) + ')' : '없음'),
       '· 추가 옵션 | ' + (opts.length ? opts.join(', ') : '없음'),
       '· 예상 금액 | 반셀프 ' + shortMan(r.cmp.self) + ' · 미리하우스 턴키 ' + shortMan(r.cmp.house) + ' · 브랜드 대리점 ' + shortMan(r.cmp.brand) + ' (' + (on('vat') ? 'VAT 포함' : 'VAT 별도') + ')',
@@ -8645,6 +8761,17 @@
     return calcWith(over);
   }
 
+  /* 그 평형으로 처음 들어갈 때의 초기 총액(VAT 포함) — 평형 카드 금액과 반드시 같아야 한다.
+     18평는 BASE10 기본 베이스, 나머지는 DEFAULT 완성 스펙에서 시작한다(enterFromPick 과 동일). */
+  function entryTotal(type) {
+    var over = { type: type, struct: 'pan' };
+    KEYS.forEach(function (k) { over[k] = DEFAULT[k]; });
+    ['demol', 'carp', 'r2Use', 'r3Use'].forEach(function (k) { over[k] = DEFAULT[k]; });
+    if (type === 'p10') Object.keys(BASE10).forEach(function (k) { over[k] = BASE10[k]; });
+    over.kitchen = KIT_DEFAULT[type] || 'l';
+    return calcWith(over).grand;
+  }
+
   function conceptCardsHTML(type) {
     // 추천 컨셉 3장은 마지막으로 보던 평형과 무관하게 늘 34평(84㎡) 판상형 기준으로 보여 준다
     var tt = 'p30';
@@ -8684,7 +8811,7 @@
       return '<button type="button" class="picktype" data-intro-type="' + k + '" aria-pressed="false">' +
         '<span class="pt-n">' + t.n + '</span>' +
         '<span class="pt-s">' + t.size + '</span>' +
-        '<span class="pt-a">' + won(t.avg * 10000) + '만<i>원</i><small>표준 올수리 평균 · VAT 포함</small></span>' +
+        '<span class="pt-a">' + won(entryTotal(k)) + '만<i>원</i><small>기본 올수리 진입가 · VAT 포함</small></span>' +
       '</button>';
     }).join('');
     html += '<button type="button" class="pickheel" id="pickHeel" aria-label="대형평수 + 하이엔드 인테리어 컨시어지 맞춤 프로그램">' +
@@ -9917,7 +10044,7 @@
       ctx.textAlign = 'right';
       ctx.fillStyle = g.sum ? '#ffffff' : '#646973';
       ctx.font = '700 17px "Barlow Condensed", Pretendard, sans-serif';
-      ctx.fillText(g.sum ? shortMan(g.sum) : '제외', gx + colW - 12, gy - 1);
+      ctx.fillText(g.sum ? shortMan(g.sum) : (g.included ? '포함' : '제외'), gx + colW - 12, gy - 1);
       ctx.textAlign = 'left';
     });
 
@@ -10006,6 +10133,40 @@
       var k = tabs[i].getAttribute('data-card-tab');
       tabs[i].setAttribute('aria-selected', k === cardTab ? 'true' : 'false');
     }
+    var st = $('specTable');
+    if (st && cardTab !== 'spec') { st.hidden = true; st.innerHTML = ''; }
+  }
+
+  /* 전체 스펙 · 견적표 — JPG 스펙표와 같은 탭에 붙는 텍스트 세부 견적표.
+     항목명 · 규격/수량 · 금액, 공정 소계, 공과잡비 5%, 부가세 10%, 총액까지
+     화면에서 바로 검산할 수 있게 폭 390px 기준으로 짠다. */
+  function renderSpecTable(r) {
+    var box = $('specTable');
+    if (!box) return;
+    if (cardTab !== 'spec') { box.hidden = true; box.innerHTML = ''; return; }
+    var rows = '';
+    r.groups.forEach(function (g) {
+      rows += '<tr class="st-g"><th colspan="2"><b>' + escHTML(g.n) + '</b>' +
+              '<i>' + (g.sum ? shortMan(g.sum) : (g.included ? '포함' : '제외')) + '</i></th></tr>';
+      g.lines.forEach(function (ln) {
+        rows += '<tr class="st-l' + (ln.off ? ' off' : '') + '">' +
+          '<td><b>' + escHTML(ln.k) + '</b><em>' + escHTML(ln.s) + '</em></td>' +
+          '<td>' + (ln.off ? '제외' : (ln.v === 0 ? '포함' : shortMan(ln.v))) + '</td></tr>';
+      });
+    });
+    var html = '<table class="st">' +
+      '<caption>세부 견적표 · ' + escHTML(r.type.n) + ' ' + escHTML(r.type.area) + ' ' + escHTML(r.struct.n) + ' · VAT 포함</caption>' +
+      '<colgroup><col><col style="width:78px"></colgroup>' +
+      '<thead><tr><th>항목 / 규격·수량</th><th>금액</th></tr></thead><tbody>' + rows +
+      '<tr class="st-s"><th>직접 시공 소계<i>공과잡비 제외</i></th><td>' + shortMan(r.direct) + '</td></tr>' +
+      '<tr class="st-s"><th>공과잡비 · 현장관리비<i>직접 시공 소계의 5%</i></th><td>' + shortMan(r.gp) + '</td></tr>' +
+      '<tr class="st-s"><th>시공 소계</th><td>' + shortMan(r.subtotal) + '</td></tr>' +
+      '<tr class="st-s"><th>부가세 (VAT 10%)</th><td>' + shortMan(r.vat) + '</td></tr>' +
+      '<tr class="st-t"><th>총액 (VAT 포함)</th><td>' + shortMan(r.grand) + '원</td></tr>' +
+      '</tbody></table>' +
+      '<p class="spec-note">공과잡비·현장관리비는 직접 시공 소계의 5%, 부가세는 시공 소계의 10%입니다. 금액은 평형·구조 계수와 고른 자재로 계산되며 실측 후 확정됩니다.</p>';
+    box.innerHTML = html;
+    box.hidden = false;
   }
 
   function finalizeCanvasUrl(sheet, cv) {
@@ -10058,6 +10219,7 @@
         fail();
         return;
       }
+      renderSpecTable(r);
       finish();
       return;
     }
@@ -10272,7 +10434,8 @@
     if (state.type !== 'p10') rows.push([hasRoom3() ? '방3 용도' : '방2 용도', (hasRoom3()
       ? (r3IsDress() ? '드레스룸' : '일반 침실') + (r3IsDress() ? ' · 시스템 행거 +' + (R2USE[state.type] || 0) + '만' : '')
       : (r2IsDress() ? '드레스룸' : '일반 침실') + (r2IsDress() ? ' · 시스템 행거 +' + (R2USE[state.type] || 0) + '만' : '')), '']);
-    rows.push(['추가 옵션', ['sash', 'aircon', 'balcony'].filter(function (k) { return on(k); }).map(function (k) { return OPT_LABEL[k].n; }).join(' · ') || '없음', '']);
+    rows.push(['현장 필수', '입주 청소 ' + shortMan(r.clean) + ' · 설비점검 ' + (r.facility ? shortMan(r.facility) : '제외') + ' · 공과잡비 ' + shortMan(r.gp), '']);
+    rows.push(['추가 옵션', activeOptNames(), '']);
     rows.push(['소품', propNames(' · '), '']);
     rows.push(['견적', won(r.grand) + '만원 · ' + (on('vat') ? 'VAT 포함' : 'VAT 별도') + ' · ' + T.n + ' 기준', 'is-sum']);
     return rows;
