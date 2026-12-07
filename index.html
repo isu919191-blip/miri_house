@@ -6348,6 +6348,17 @@
     }
   }
 
+  /* 캔버스로 칠할 수 없는 환경(보기 전용 샌드박스 등)에서는 예전 색막으로라도 변화를 보여 준다 */
+  function entryDomTints(on) {
+    if (on) {
+      setGradeLayer('gFloor', tintGrad('entryTile', 'floor'), gv('entryTile', state.entryTile).a);
+      setGradeLayer('gKwall', tintGrad('shoeCab', 'right'), gv('shoeCab', state.shoeCab).a * 1.35);
+    } else {
+      setGradeLayer('gFloor', null, 0);
+      setGradeLayer('gKwall', null, 0);
+    }
+  }
+
   var entryPaintKey = '';
   function paintEntry() {
     var cv = $('entryCv');
@@ -6365,7 +6376,8 @@
     var key = path + '|' + state.shoeCab + '|' + state.entryTile;
     if (key === entryPaintKey && cv.classList.contains('on')) return;
     var rec = ePrepare(img);
-    if (!rec || !rec.pix || !rec.blur) { cv.classList.remove('on'); return; }
+    if (!rec || !rec.pix || !rec.blur) { cv.classList.remove('on'); entryDomTints(true); entryPaintKey = key; return; }
+    entryDomTints(false);
 
     var w = rec.w, h = rec.h;
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
