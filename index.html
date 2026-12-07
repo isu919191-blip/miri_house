@@ -6461,6 +6461,18 @@
       }
       ctx.restore();
     }
+    // 바닥 타일과 안쪽 마루가 만나는 자리 — 얇은 문턱 마감선
+    if (zone.floor) {
+      var f0 = zone.floor[2], f1 = zone.floor[3];
+      ctx.save();
+      ctx.strokeStyle = 'rgba(60,48,34,0.16)';
+      ctx.lineWidth = Math.max(3, w / 300);
+      ctx.beginPath(); ctx.moveTo(f0[0] * w, f0[1] * h + 3); ctx.lineTo(f1[0] * w, f1[1] * h + 3); ctx.stroke();
+      ctx.strokeStyle = 'rgba(226,222,212,0.9)';
+      ctx.lineWidth = Math.max(1.6, w / 620);
+      ctx.beginPath(); ctx.moveTo(f0[0] * w, f0[1] * h); ctx.lineTo(f1[0] * w, f1[1] * h); ctx.stroke();
+      ctx.restore();
+    }
     cv.classList.add('on');
     entryPaintKey = key;
   }
@@ -9581,6 +9593,12 @@
         spaces.forEach(function (sp, i) { if (sp.sc === 'kitchen') kIdx = i + 1; });
         if (kIdx > 0 && imgs[kIdx]) imgs[kIdx] = kitchenPaintedImage(imgs[kIdx], cv.width);
       } catch (e0) {}
+      // 현관 칸도 지금 고른 신발장·타일이 칠해진 컷으로 그린다
+      try {
+        var eIdx = -1;
+        spaces.forEach(function (sp, i) { if (sp.sc === 'entry') eIdx = i + 1; });
+        if (eIdx > 0 && imgs[eIdx]) imgs[eIdx] = entryPaintedImage(imgs[eIdx], entryImgPath());
+      } catch (e1) {}
       try {
         drawCard(ctx, cv.width, cv.height, r, imgs, spaces);
       } catch (e) {
@@ -9631,7 +9649,28 @@
     return flat;
   }
 
-  /* ═══════════ 8c-2. 로딩 브릿지 — 광고/스폰서 슬롯 ═══════════ */
+  /* 내집 구경하기 카드의 현관 컷 — 화면에 칠한 신발장·타일을 그대로 얹어 저장한다 */
+  var entryPaintedCache = {};
+  function entryPaintedImage(img, path) {
+    var zone = ENTRY_ZONE[path];
+    if (!zone) return img;
+    var key = path + '|' + state.shoeCab + '|' + state.entryTile;
+    if (entryPaintedCache[key]) return entryPaintedCache[key];
+    var cv0 = $('entryCv');
+    if (!cv0 || !cv0.classList.contains('on') || imgPathOf(currentLayerImg()) !== path) return img;
+    var W = img.naturalWidth || img.width, H = img.naturalHeight || img.height;
+    if (!W || !H) return img;
+    var flat = document.createElement('canvas');
+    flat.width = W; flat.height = H;
+    var fx = flat.getContext('2d');
+    fx.drawImage(img, 0, 0, W, H);
+    fx.imageSmoothingQuality = 'high';
+    fx.drawImage(cv0, 0, 0, W, H);
+    entryPaintedCache[key] = flat;
+    return flat;
+  }
+
+  /* ═══════════ 8c-2. 로딩 브리지 — 광고/스폰서 슬롯 ═══════════ */
 
   function escHTML(s) {
     return String(s == null ? '' : s)
