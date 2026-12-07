@@ -52,7 +52,9 @@
 
   .frame {
     position: relative;
-    height: clamp(152px, 29vh, 300px);
+    /* 상단 시안 — 390×844 폰에서 화면의 35%를 차지하게 키우고(기존 29vh = 245px → 295px),
+       하단 스펙 띠는 사진 밖으로 빼서 시안이 가려지지 않게 한다 */
+    height: clamp(268px, 35vh, 400px);
     overflow: hidden;
     background:
       radial-gradient(120% 100% at 50% 38%, #F4F5F2 0%, #FFFFFF 52%, #FAFAFA 100%);
@@ -68,9 +70,15 @@
 
   .frame::after {
     content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+    /* 하단 스펙 띠가 사진 밖으로 나갔으니 아래쪽 검은 그라데이션은 옅게 — 시안이 덜 어둡게 보이도록 */
     background:
-      radial-gradient(130% 110% at 50% 45%, rgba(20,20,20,0) 46%, rgba(20,20,20,0.12) 100%),
-      linear-gradient(to bottom, rgba(7,8,10,0.62) 0%, rgba(7,8,10,0.06) 20%, rgba(7,8,10,0) 56%, rgba(7,8,10,0.9) 100%);
+      radial-gradient(130% 110% at 50% 45%, rgba(20,20,20,0) 50%, rgba(20,20,20,0.10) 100%),
+      linear-gradient(to bottom, rgba(7,8,10,0.50) 0%, rgba(7,8,10,0.05) 18%, rgba(7,8,10,0) 52%, rgba(7,8,10,0.30) 100%);
+  }
+
+  /* 가로로 눕힌 폰·낮은 창에서는 시안이 화면을 다 먹지 않게 */
+  @media (max-height: 560px) {
+    .frame { height: clamp(132px, 38vh, 220px); }
   }
 
   /* 품번별 시안 그레이드 — 같은 컷을 쓰는 품번끼리도 누를 때마다
@@ -234,10 +242,13 @@
   }
   .cchip em { color: rgba(27,67,50,0.72); font-size: 10px; }
 
-  /* viewer bottom info */
+  /* viewer bottom info — 사진 위에 겹치지 않고 시안 바로 아래 띠로 붙인다 */
   .finfo {
-    position: absolute; left: 13px; right: 13px; bottom: 11px; z-index: 3;
-    display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
+    position: static; z-index: 3;
+    display: flex; align-items: center; gap: 9px;
+    padding: 6px 12px;
+    background: var(--bg-2);
+    border-top: 1px solid rgba(20,20,20,0.09);
   }
   .finfo-l { flex: 1 1 auto; min-width: 0; }
   .finfo-l .fk {
@@ -955,22 +966,27 @@
 
   /* ══════════════ wide ══════════════ */
   @media (max-width: 420px) {
-    /* 폰 폭에서는 배지의 슬로건 줄을 접어 시안을 덜 가린다 */
-    .platewrap { max-width: calc(100% - 84px); gap: 5px; }
-    .plate { --mark-w: 19px; --mark-gap: 5px; padding: 5px 7px 5px 6px; }
+    /* 폰 폭에서는 배지의 슬로건 줄을 접고 여백까지 줄여 시안을 덜 가린다 */
+    .platewrap { max-width: calc(100% - 84px); gap: 4px; }
+    .plate { --mark-w: 17px; --mark-gap: 5px; padding: 4px 6px; }
     .plate-sig { display: none; }
-    .plate-txt b { font-size: 11.5px; }
-    .plate-mark { height: 14px; }
+    .plate-txt b { font-size: 11px; letter-spacing: 0.12em; }
+    .plate-txt span { margin-top: 1px; font-size: 7.5px; letter-spacing: 0.13em; }
+    .plate-mark { height: 13px; }
     .plate-chg { gap: 3px; padding: 3px 6px 2px; font-size: 8px; }
     .plate-chg svg { width: 6px; height: 4px; }
+    /* 스펙 띠도 한 줄로 조여 시안에 공간을 넘긴다 */
+    .finfo-l .fk { font-size: 7.5px; letter-spacing: 0.18em; }
+    .finfo-l .fv { margin-top: 2px; font-size: 10.5px; }
+    .sw-chip { width: 22px; height: 22px; }
   }
 
   @media (min-width: 940px) {
     body { height: 100dvh; overflow: hidden; }
     .app { display: grid; grid-template-columns: minmax(0, 1fr) clamp(404px, 34vw, 468px); height: 100dvh; }
 
-    .viewer { position: relative; height: 100dvh; border-bottom: 0; border-right: 1px solid var(--line); }
-    .frame { position: absolute; inset: 0; height: auto; }
+    .viewer { position: relative; height: 100dvh; border-bottom: 0; border-right: 1px solid var(--line); display: flex; flex-direction: column; }
+    .frame { position: relative; inset: auto; flex: 1 1 auto; min-height: 0; height: auto; }
     .render { object-fit: cover; object-position: center 52%; }
 
     .platewrap { top: 20px; left: 22px; gap: 6px; }
@@ -985,7 +1001,7 @@
     .util { top: 20px; right: 22px; gap: 6px; flex-direction: row; }
     .ubtn { font-size: 10px; padding: 8px 10px; }
     .ubtn em { font-size: 10px; }
-    .finfo { left: 24px; right: 24px; bottom: 20px; }
+    .finfo { padding: 8px 24px; }
     .finfo-l .fk { font-size: 9px; }
     .finfo-l .fv { font-size: 12.5px; margin-top: 4px; }
 
@@ -2678,19 +2694,20 @@
   .intro-bg { object-position: 50% 50%; }
   @media (min-width: 940px) { .intro-bg { object-position: 46% 54%; } }
 
-  /* 사진 위 하단 캡션 — 흰 유리 판 위 다크 텍스트로 대비 확보 */
+  /* 시안 바로 아래 스펙 띠 — 사진을 가리지 않는 흰 판(테두리는 위 한 줄만) */
   .finfo {
-    left: 10px; right: 10px; bottom: 10px;
-    padding: 7px 9px 6px;
-    background: rgba(255,255,255,0.88);
-    border: 1px solid rgba(20,20,20,0.08);
-    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-    box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+    left: auto; right: auto; bottom: auto;
+    padding: 6px 12px;
+    background: var(--bg-2);
+    border: 0;
+    border-top: 1px solid rgba(20,20,20,0.09);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    box-shadow: none;
   }
   .finfo-l .fk { color: #5F6660; }
   .finfo-l .fv { color: #141414; }
   @media (min-width: 940px) {
-    .finfo { left: 22px; right: 22px; bottom: 22px; padding: 9px 11px 8px; }
+    .finfo { padding: 9px 24px 10px; }
   }
   /* 넓은 화면의 견적 비교 카드 — 아이콘과 글자를 위쪽에 붙여 정돈 */
   @media (min-width: 760px) {
@@ -2853,14 +2870,13 @@
           <span id="resetLabel">RESET</span>
         </button>
       </div>
-
-      <div class="finfo">
-        <div class="finfo-l">
-          <span class="fk" id="finfoK">CURRENT SPEC</span>
-          <div class="specrow">
-            <span class="chips-sw" id="specChips" aria-hidden="true"></span>
-            <span class="fv" id="frameCombo">웜 화이트 · 600 마블스퀘어 · 도배 마감</span>
-          </div>
+    </div>
+    <div class="finfo">
+      <div class="finfo-l">
+        <span class="fk" id="finfoK">CURRENT SPEC</span>
+        <div class="specrow">
+          <span class="chips-sw" id="specChips" aria-hidden="true"></span>
+          <span class="fv" id="frameCombo">웜 화이트 · 600 마블스퀘어 · 도배 마감</span>
         </div>
       </div>
     </div>
@@ -10767,12 +10783,12 @@
     var bw = el.offsetWidth || 104, bh = el.offsetHeight || 100;
     var p = loupeFramePoint(a, fr);
     var px = p[0], py = p[1], fw = p[2], fh = p[3];
-    px = Math.max(2, Math.min(fw - 2, px));
-    py = Math.max(2, Math.min(fh - 2, py));
+    px = Math.max(15, Math.min(fw - 15, px));
+    py = Math.max(15, Math.min(fh - 15, py));
 
     /* 카드 자리 — 부위(핀)를 가리지 않는 쪽을 고른다: 오른쪽 → 왼쪽 → 아래 → 위 */
     var gap = 18;
-    var bottomBar = 52;                       // 하단 CURRENT SPEC
+    var bottomBar = 12;                       // 시안 아래 스펙 띠로 빠져 프레임 안 여백만 남긴다
     var cands = [
       [px + gap, py],
       [px - gap - bw, py],
