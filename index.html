@@ -3162,6 +3162,9 @@
     padding: 5px 7px 5px; border: 1px solid rgba(201,169,107,0.34);
     background: linear-gradient(180deg, rgba(201,169,107,0.13) 0%, rgba(201,169,107,0.035) 100%);
   }
+  /* 우리집 배지 — 칩 줄과 달리 내용과 함께 스크롤된다 (상단 칩은 붙어 있음) */
+  .housestrip { margin: 0 0 9px; }
+  .housestrip[hidden] { display: none; }
   .cb-house svg { width: 13px; height: 13px; flex: none; color: var(--y); }
   .cb-house .cbh-t { min-width: 0; flex: 1 1 auto; }
   .cb-house b {
@@ -3467,6 +3470,9 @@
     </div>
 
     <div class="panel-scroll" id="panelScroll">
+
+      <!-- 우리집 자동 배지 — 단지를 고르면 건물 유형·준공 연식·방염 대상이 여기에 붙는다 -->
+      <div class="housestrip" id="houseStrip" hidden></div>
 
       <!-- 현관·중문 -->
       <div class="view" data-view="entry">
@@ -9739,14 +9745,23 @@
     if (!el) return;
     var hm = houseMeta();
     var extra = condWon('balc') + condWon('site');
-    el.innerHTML =
-      (hm
-        ? '<button type="button" class="cb-house" id="condHouse" aria-label="우리집 다시 검색 · 지금 ' + escHTML(hm.name) + '">' +
+    /* 우리집 배지 — 칩 줄(상단 고정)과 떼어 내용과 함께 스크롤되는 줄에 붙인다 */
+    var strip = $('houseStrip');
+    if (strip) {
+      if (hm) {
+        strip.innerHTML =
+          '<button type="button" class="cb-house" id="condHouse" aria-label="우리집 다시 검색 · 지금 ' + escHTML(hm.name) + '">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 4l8.5 6.5V20a1 1 0 0 1-1 1h-4.6v-6h-5.8v6H4.5a1 1 0 0 1-1-1z"/></svg>' +
             '<span class="cbh-t"><b>' + escHTML(hm.name) + '</b><span>' + escHTML(hm.meta) + '</span></span>' +
             '<i>변경</i>' +
-          '</button>'
-        : '') +
+          '</button>';
+        strip.hidden = false;
+      } else {
+        strip.innerHTML = '';
+        strip.hidden = true;
+      }
+    }
+    el.innerHTML =
       '<div class="cb-row">' +
         '<span class="cb-k">발코니</span>' +
         '<div class="cb-chips">' +
