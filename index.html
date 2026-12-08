@@ -56,6 +56,8 @@
        하단 스펙 띠는 사진 밖으로 빼서 시안이 가려지지 않게 한다 */
     height: clamp(268px, 35vh, 400px);
     overflow: hidden;
+    /* 와이드 토글 — 판 높이가 부드럽게 늘었다 줄었다 한다 */
+    transition: height 0.46s cubic-bezier(.22,.85,.28,1);
     background:
       radial-gradient(120% 100% at 50% 38%, #F4F5F2 0%, #FFFFFF 52%, #FAFAFA 100%);
   }
@@ -692,6 +694,15 @@
   .vatline[aria-checked="true"] em { color: var(--y); }
   .vatline[aria-checked="true"] .tsw { border-color: var(--y); background: rgba(27,67,50,0.16); }
   .vatline[aria-checked="true"] .tsw::after { transform: translateX(13px); background: var(--y); }
+  /* 부가세는 늘 포함 — 끄는 스위치 없이 '포함'만 또렷하게 */
+  .vatline.static {
+    grid-template-columns: minmax(0, 1fr) auto;
+    border-color: rgba(27,67,50,0.30); background: #F5F8F5; cursor: default;
+  }
+  .vatline.static em { color: var(--y); font-weight: 700; }
+  /* 현장별 별도 비용 — 견적서 맨 아래 한 줄 */
+  .footnote.sitefee { color: #3E453F; }
+  .footnote.sitefee b { color: var(--y); }
 
   .grandrow {
     display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
@@ -2737,7 +2748,7 @@
   /* 3D 준비 화면 — 회전하는 큐브가 제목을 덮지 않게 */
   .c3d-orb { margin-bottom: 18px; }
 
-  /* ══════════════ 와이드 보기 — 시안만 전체화면 ══════════════ */
+  /* ══════════════ 와이드 — 창을 띄우지 않고 화면 안에서 시안 판만 커진다 ══════════════ */
   .ubtn.wbtn {
     font-family: 'Pretendard', sans-serif;
     font-size: 9.5px; font-weight: 700; letter-spacing: -0.02em;
@@ -2745,47 +2756,34 @@
   }
   .ubtn.wbtn svg { width: 12px; height: 12px; }
   .ubtn.wbtn:active { border-color: rgba(27,67,50,0.72); background: rgba(27,67,50,0.10); }
+  /* 켜져 있으면 버튼도 '기본'으로 바뀌어 상태가 한눈에 보인다 */
+  .ubtn.wbtn[aria-pressed="true"] {
+    border-color: rgba(27,67,50,0.55);
+    background: rgba(27,67,50,0.10);
+    color: var(--y);
+  }
 
-  .wide {
-    position: fixed; inset: 0; z-index: 260;
-    display: flex; align-items: center; justify-content: center;
-    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-    background: radial-gradient(120% 110% at 50% 44%, #16191B 0%, #0A0C0D 58%, #060708 100%);
-    animation: widein 0.2s ease;
+  /* 와이드 ON — 상단 시안 판이 35vh → 66vh 로 부드럽게 커지고,
+     CURRENT SPEC 띠와 샘플 패널은 없어지지 않고 그 아래로 밀려 내려간다.
+     샘플은 아래로 스크롤해 그대로 누를 수 있고, 누른 결과는 커진 판에 바로 반영된다. */
+  body.wide-on .frame { height: clamp(420px, 66vh, 760px); }
+  /* 커진 판에서는 배지·돋보기 핀 같은 오버레이를 걷어 사진만 시원하게 */
+  body.wide-on .platewrap,
+  body.wide-on .loupe,
+  body.wide-on .loupe-pin,
+  body.wide-on .loupe-link { display: none !important; }
+  /* 바닥에 붙은 총액 버튼도 안 보이게 — 아래 샘플을 고를 자리를 비켜 준다 */
+  body.wide-on .cta-bar { display: none; }
+  body.wide-on .frame::after {
+    background:
+      radial-gradient(130% 110% at 50% 45%, rgba(20,20,20,0) 58%, rgba(20,20,20,0.10) 100%),
+      linear-gradient(to bottom, rgba(7,8,10,0.22) 0%, rgba(7,8,10,0) 20%, rgba(7,8,10,0) 74%, rgba(7,8,10,0.20) 100%);
   }
-  @keyframes widein { from { opacity: 0; } to { opacity: 1; } }
-  /* 시안과 같은 16:9 판을 화면에 꽉 차게(자르지 않고) 키워 얹는다 */
-  .wide-bg {
-    position: absolute; inset: -12%;
-    background-size: cover; background-position: center;
-    filter: blur(40px) saturate(1.05) brightness(0.62);
-    opacity: 0.8; pointer-events: none;
-  }
-  .wide-stage {
-    position: relative; z-index: 1; flex: none; overflow: hidden;
-    background: #000; box-shadow: 0 18px 60px rgba(0,0,0,0.55);
-  }
-  .wide-stage .frame { position: absolute; inset: 0; width: 100%; height: 100% !important; background: #000; }
-  /* 판 비율을 사진 비율에 맞춰 두었으므로 contain = 화면 가득, 잘림 없음 */
-  .wide-stage .render, .wide-stage .doorcv, .wide-stage .surfcv { object-fit: contain; }
-  /* 전체화면에서는 배지·스펙 띠 가독용 그라데이션을 걷어내고 사진만 보여 준다 */
-  .wide-stage .frame::after { display: none; }
-  .wide-stage .platewrap, .wide-stage .util, .wide-stage .loupe, .wide-stage .loupe-open,
-  .wide-stage .loupe-pin, .wide-stage .loupe-link, .wide-stage .applytoast, .wide-stage .sweep { display: none !important; }
-  .wide-x {
-    position: absolute; z-index: 3;
-    top: calc(env(safe-area-inset-top) + 10px); right: calc(env(safe-area-inset-right) + 10px);
-    width: 38px; height: 38px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.42);
-    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-    color: #FFFFFF; font-size: 15px; line-height: 1;
-    box-shadow: 0 4px 18px rgba(0,0,0,0.35);
-  }
-  .wide-x:active { background: rgba(255,255,255,0.30); }
-  .wide-x:focus-visible { outline: 1px solid rgba(255,255,255,0.9); outline-offset: 2px; }
   @media (min-width: 940px) {
-    .wide-x { width: 42px; height: 42px; font-size: 16px; top: calc(env(safe-area-inset-top) + 16px); right: calc(env(safe-area-inset-right) + 16px); }
+    /* 넓은 창에서는 판이 이미 화면을 채우므로, 오른쪽 샘플 패널을 접어 시안을 전체 폭으로 */
+    body.wide-on .frame { height: auto; }
+    body.wide-on .app { grid-template-columns: minmax(0, 1fr) 0; }
+    body.wide-on .panel { display: none; }
   }
 </style>
 </head>
@@ -2812,7 +2810,7 @@
     <div class="intro-dock-inner">
       <div class="dock-head">
         <span class="dock-title"><b>PICK ONE</b> 추천 컨셉 3</span>
-        <span class="dock-note" id="dockNote">34평 · 전용 84㎡ 기준 · 누르면 그대로 들어갑니다</span>
+        <span class="dock-note" id="dockNote">34평 · 84㎡ 기준 · 금액 VAT 포함</span>
       </div>
       <div class="dock-row">
         <div class="cpt-row" id="cptRow"></div>
@@ -2920,9 +2918,10 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 3v5h5" fill="none" stroke="currentColor" stroke-width="2"></path></svg>
           <span id="resetLabel">RESET</span>
         </button>
-        <button type="button" class="ubtn wbtn" id="wideBtn" aria-label="시안을 전체 화면으로 크게 보기" title="시안만 전체 화면으로 크게">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M20 15v5h-5M4 15v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-          <span>와이드</span>
+        <button type="button" class="ubtn wbtn" id="wideBtn" aria-pressed="false" aria-label="시안을 크게 보기" title="샘플 패널을 아래로 내리고 시안을 크게">
+          <svg id="wideIcoOn" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M20 15v5h-5M4 15v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <svg id="wideIcoOff" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M4 9h5V4M20 9h-5V4M15 20v-5h5M9 20v-5H4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <span id="wideLabel">와이드</span>
         </button>
       </div>
     </div>
@@ -3060,7 +3059,7 @@
           <div class="sitebar" id="siteBarQuote"></div>
 
           <div class="totalbox">
-            <span class="kick">TOTAL · <em id="vatTag">VAT 별도</em></span>
+            <span class="kick">TOTAL · <em id="vatTag">VAT 10% 포함</em></span>
             <div class="totalnum"><b id="qTotal">3,820</b><i>만원</i></div>
             <p class="totalbasis" id="qBasis"></p>
           </div>
@@ -3068,13 +3067,12 @@
           <div class="bk-list" id="bkRows"></div>
           <div class="sumrow"><span>소계</span><b id="bkSubtotal">3,820만</b></div>
 
-          <button type="button" class="vatline" id="vatRow" aria-checked="false">
+          <div class="vatline static" id="vatRow" aria-label="부가세 10%는 금액에 포함되어 있습니다">
             <span>부가세 (VAT 10%)</span>
-            <em id="vatAmt">별도</em>
-            <span class="tsw"></span>
-          </button>
+            <em id="vatAmt">포함</em>
+          </div>
 
-          <div class="grandrow"><span id="grandLabel">총액 · 부가세 별도</span><b id="bkGrand">3,820만</b></div>
+          <div class="grandrow"><span id="grandLabel">총액 · 부가세(VAT 10%) 포함</span><b id="bkGrand">3,820만</b></div>
 
           <button type="button" class="lines-toggle" id="detailToggle" aria-expanded="false">
             <span id="detailLabel">공정별 세부 내역 8개</span><i>+</i>
@@ -3168,7 +3166,7 @@
           ※ 3단 시세는 지금 고른 평형대·구조·공정 범위 기준입니다. 반셀프 직영가는 공정별 직접 발주·감리 없는 시세(적정 턴키 대비 -18%), 일반 브랜드 대리점가는 소비자가에 공과잡비·관리비·대리점 마진 약 35%를 더한 추정치입니다. 한샘 인디테일 실견적(5,150만 원)은 이 35% 구간(34평 5,200~6,300만 원)에 들어갑니다.
         </p>
         <p class="footnote">
-          ※ 2026-10-28 포레나광교 84C 실견적(2안) 단가에 선택 사양 차이를 반영한 예상 금액입니다. 한샘 2026.07 바닥재·벽지 카탈로그와 유로 EO·밀란 ML 2026.09 카탈로그의 등급 구성을 따랐고, 등급별 금액은 카탈로그 등급 차이를 반영한 추정치입니다. 필름·욕실 단가는 2026-12-05 시세표(적정 턴키 중간값, VAT 포함)를 VAT 별도로 환산했습니다. 벽지 단가는 2026-12-06 시세 DB의 84㎡ 적정선(실크 도배 320~380만 원, VAT 포함)에 맞춰 잡았고, 마루는 인기 품번 15종의 실제 자재 단가(평당 11~25만 원)에 시공비를 더해 강마루 320~350만 · 스퀘어 타일마루 430~500만 · 천연원목 690만 원(VAT 포함)으로 나눠 잡았습니다.
+          ※ 2026-10-28 포레나광교 84C 실견적(2안) 단가에 선택 사양 차이를 반영한 예상 금액입니다. 한샘 2026.07 바닥재·벽지 카탈로그와 유로 EO·밀란 ML 2026.09 카탈로그의 등급 구성을 따랐고, 등급별 금액은 카탈로그 등급 차이를 반영한 추정치입니다. 필름·욕실 단가는 2026-12-05 시세표(적정 턴키 중간값)를 기준으로 잡았습니다. 벽지 단가는 2026-12-06 시세 DB의 84㎡ 적정선(실크 도배 320~380만 원, VAT 포함)에 맞춰 잡았고, 마루는 인기 품번 15종의 실제 자재 단가(평당 11~25만 원)에 시공비를 더해 강마루 320~350만 · 스퀘어 타일마루 430~500만 · 천연원목 690만 원(VAT 포함)으로 나눠 잡았습니다.
         </p>
         <p class="footnote">
           ※ 현관·중문 · 안방 · 방1 · 방2 · 방3(45·54평 전용) · 욕실 단가는 2026-12-06 평형별 시세 DB(18·25·34·45·54평, 적정 턴키 중간값)에서 잡았습니다. 45평은 전용 115㎡, 54평은 전용 135㎡ 기준이고, 욕실은 <b>1칸(욕조) · 2칸(샤워부스)</b>로 잡고, 2칸은 1칸 금액에 두 번째 칸(욕실 1칸의 약 92%)을 더해 계산합니다. 3칸 이상 욕실·아일랜드 주방 추가는 별도 상담입니다.
@@ -3178,6 +3176,9 @@
         </p>
         <p class="footnote">
           ※ 표준 올수리(철거 + 목공 + 전체 마감 + 욕실·주방, 샷시·에어컨·확장 제외) <b>시장 평균</b> — 18평 3,000만 · 25평 4,150만 · 34평 4,550만 · 45평 5,900만 · 54평 7,300만 원(VAT 포함, 2026-12-06 네이버 카페 실견적 보정). 미리하우스 기본 견적은 여기에 입주청소·설비점검·공과잡비 5%까지 넣은 실제 시공 기준입니다. 지금은 <b id="ftNow">34평 전용 84㎡</b> 기준으로 계산했습니다.
+        </p>
+        <p class="footnote sitefee">
+          ※ <b>관리사무소 승강기 사용료 · 동의서 대행 · 고층 오피스텔 방염 추가비</b>는 현장별 별도입니다. 견적서의 총액은 위 세 항목을 빼고 계산한 금액입니다.
         </p>
       </div>
     </div>
@@ -3396,13 +3397,6 @@
       <button type="button" class="sheet-close" data-card-close>닫기</button>
     </div>
   </div>
-</div>
-
-<!-- ───────── 와이드 보기 (시안 전용 · 전체화면) ───────── -->
-<div class="wide" id="wideView" hidden role="dialog" aria-modal="true" aria-label="시안 와이드 보기">
-  <div class="wide-bg" id="wideBg" aria-hidden="true"></div>
-  <button type="button" class="wide-x" id="wideX" aria-label="와이드 보기 닫기">✕</button>
-  <div class="wide-stage" id="wideStage" aria-hidden="true"></div>
 </div>
 
 <!-- ── 평형별 전용 컷 ──────────────────────────────────────────────
@@ -4529,7 +4523,7 @@
         s: it.full,
         m: pt[0] || '',
         r: pt[1] || '30평(전용 74~84㎡) 기준 자재+설치 시세',
-        w: (it.scaleWithPy ? '평형·창 개수에 비례해 조정 · ' : '1세트 기준 · ') + 'VAT 별도 · 실측 후 위치·수량 확정'
+        w: (it.scaleWithPy ? '평형·창 개수에 비례해 조정 · ' : '1세트 기준 · ') + 'VAT 포함 · 실측 후 위치·수량 확정'
       };
     });
   });
@@ -8530,14 +8524,14 @@
     /* cd에는 이미 회사·라인·품번이 들어 있다 — 있으면 그대로, 없으면 제조사 표기와 단가 기준 */
     $('sheetCode').textContent = o.cd ? o.cd : (o.b + ' · ' + (o.p || ''));
     var basis = cat === 'bathTile' ? '2칸 기준' : (cat === 'door' ? '문 1짝 기준' : typeObj().area + ' 기준');
-    var price = o.c ? shortMan(r10(o.c * factorOf(cat))) : (o.c === 0 ? '시공 범위 포함(무상)' : '—');
+    var price = o.c ? shortMan(r10(o.c * factorOf(cat) * 1.1)) : (o.c === 0 ? '시공 범위 포함(무상)' : '—');
     var rows = '';
     if (info.s) rows += sheetRow('규격', info.s);
     if (info.m) rows += sheetRow('재질·특징', info.m);
     if (o.fx) rows += sheetRow('연계 도기', o.fx);
     if (info.r) rows += sheetRow('추천', info.r);
     if (info.w) rows += sheetRow('주의', info.w);
-    rows += sheetRow('추정 금액', '<b>' + price + '</b>' + (o.c ? ' · ' + basis + ' · VAT 별도' : ''));
+    rows += sheetRow('추정 금액', '<b>' + price + '</b>' + (o.c ? ' · ' + basis + ' · VAT 포함' : ''));
     $('sheetRows').innerHTML = rows;
     $('sheetNote').textContent = '선택한 사양을 견적·시공 단계에 그대로 반영합니다. 실측 후 사양 변경은 별도 협의입니다.';
     var picked = state[cat] === id;
@@ -8712,6 +8706,8 @@
     var two = state.bathRoom === '2';
     var one = r10((r.tile.c * r.room.fix + r.bathFix.c * r.room.fix + r.bathJoint.c * r.room.joint) * procFactor('bath'));
     var add = r10(one * (DATA.bathRoom['2'].mult - 1));
+    /* 화면에 쓰는 금액은 부가세 10% 포함 — 견적 총액과 같은 기준으로 보여 준다 */
+    var oneV = r10(one * 1.1), addV = r10(add * 1.1);
     box.innerHTML =
       '<div class="bc-head"><span class="bc-k">욕실 구성</span><span class="bc-now">욕실 ' + (two ? '2칸' : '1칸') + ' · ' + (two ? '샤워부스 컷' : '욕조 컷') + '</span></div>' +
       '<div class="bc-chips">' +
@@ -8719,8 +8715,8 @@
         '<button type="button" class="chip" data-bath-count="2" aria-pressed="' + String(two) + '">2칸<small>샤워부스</small></button>' +
       '</div>' +
       '<p class="bc-note">' + (two
-        ? '욕실 <b>2칸</b> 기준입니다. 1칸 <b>' + shortMan(one) + '</b> + 두 번째 칸 <b>' + shortMan(add) + '</b> = <b>' + shortMan(one + add) + '</b> (VAT 별도 · ' + r.type.n + ' 표준 사양).'
-        : '욕실 <b>1칸(욕조)</b> 기준 <b>' + shortMan(one) + '</b> (VAT 별도 · ' + r.type.n + ' 표준 사양). 2칸을 누르면 샤워부스 욕실까지 <b>+' + shortMan(add) + '</b> 더합니다.') + '</p>';
+        ? '욕실 <b>2칸</b> 기준입니다. 1칸 <b>' + shortMan(oneV) + '</b> + 두 번째 칸 <b>' + shortMan(addV) + '</b> = <b>' + shortMan(oneV + addV) + '</b> (VAT 포함 · ' + r.type.n + ' 표준 사양).'
+        : '욕실 <b>1칸(욕조)</b> 기준 <b>' + shortMan(oneV) + '</b> (VAT 포함 · ' + r.type.n + ' 표준 사양). 2칸을 누르면 샤워부스 욕실까지 <b>+' + shortMan(addV) + '</b> 더합니다.') + '</p>';
   }
 
 
@@ -8991,7 +8987,7 @@
   }
 
   function miniSumHTML(r) {
-    return '<span class="ms-k">Estimate · ' + (on('vat') ? 'VAT 포함' : 'VAT 별도') + '</span>' +
+    return '<span class="ms-k">Estimate · ' + 'VAT 포함' + '</span>' +
       '<div class="ms-total"><b>' + won(r.grand) + '</b><i>만원</i></div>' +
       '<div class="ms-three"><span>반셀프 <b>' + shortMan(r.cmp.self) + '</b></span>' +
         '<span>턴키 <b>' + shortMan(r.cmp.house) + '</b></span>' +
@@ -9020,14 +9016,14 @@
 
   function renderQuote(r) {
     $('qTotal').textContent = won(r.grand);
-    $('vatTag').textContent = on('vat') ? 'VAT 포함' : 'VAT 별도';
-    // 시장 평균은 VAT 포함 기준값 — 지금 보기 기준(별도/포함)에 맞춰 같이 환산해 보여 준다
-    var avgBase = on('vat') ? r.type.avg : Math.round(r.type.avg / 1.1);
+    $('vatTag').textContent = 'VAT 10% 포함';
+    // 금액은 모두 부가세 10% 포함 — 시장 평균(TYPES.avg)도 VAT 포함 기준값 그대로 보여 준다
+    var avgBase = r.type.avg;
     $('qBasis').textContent = r.type.n + ' ' + r.type.area + ' · ' + r.struct.n + ' · ' + quoteScope() +
-      ' + 욕실 ' + (r.room ? r.room.n : '2칸') + ' · 자재 + 시공 · ' + (on('vat') ? '부가세 포함' : '부가세 별도') +
-      ' · 표준 올수리 시장 평균 ' + won(avgBase * 10000) + '만 원(' + (on('vat') ? 'VAT 포함' : 'VAT 별도') + ')';
+      ' + 욕실 ' + (r.room ? r.room.n : '2칸') + ' · 자재 + 시공 · 부가세(VAT 10%) 포함' +
+      ' · 표준 올수리 시장 평균 ' + won(avgBase * 10000) + '만 원(VAT 포함)';
     var ftNow = $('ftNow');
-    if (ftNow) ftNow.textContent = r.type.n + ' ' + r.type.area + ' · 지금 조합 ' + won(r.grand) + '만 원(' + (on('vat') ? 'VAT 포함' : 'VAT 별도') + ')';
+    if (ftNow) ftNow.textContent = r.type.n + ' ' + r.type.area + ' · 지금 조합 ' + won(r.grand) + '만 원(VAT 포함)';
 
     $('modelRecap').innerHTML =
       '<b class="y">' + r.type.code + '</b>' +
@@ -9044,11 +9040,9 @@
     $('bkRows').innerHTML = html;
 
     $('bkSubtotal').textContent = shortMan(r.subtotal);
-    $('vatAmt').textContent = on('vat') ? shortMan(r.vat) : '별도';
-    $('vatRow').setAttribute('aria-checked', on('vat') ? 'true' : 'false');
-    if ($('vatBtn')) $('vatBtn').setAttribute('aria-checked', on('vat') ? 'true' : 'false');
-    if ($('vatState')) $('vatState').textContent = on('vat') ? '포함' : '별도';
-    $('grandLabel').textContent = '총액 · ' + (on('vat') ? '부가세 포함' : '부가세 별도');
+    /* 부가세는 끄고 켜는 값이 아니라 늘 포함 — 금액 옆에 '포함'만 표시한다 */
+    $('vatAmt').textContent = shortMan(r.vat) + ' · 포함';
+    $('grandLabel').textContent = '총액 · 부가세(VAT 10%) 포함';
     $('bkGrand').textContent = shortMan(r.grand);
     $('detailLabel').textContent = '공정별 세부 내역 ' + r.groups.length + '개';
 
@@ -9063,7 +9057,7 @@
       });
       lines += '</div>';
     });
-    lines += '<div class="ln"><span>부가세 (VAT 10%)</span><span>' + (on('vat') ? shortMan(r.vat) : '별도') + '</span></div>';
+    lines += '<div class="ln"><span>부가세 (VAT 10%)</span><span>' + shortMan(r.vat) + '</span></div>';
     $('lines').innerHTML = lines;
 
     var specRows =
@@ -9150,7 +9144,7 @@
     var price = isSelf ? r.cmp.self : r.cmp.house;
     var label = isSelf ? '반셀프 직영 예상가' : '미리하우스 적정 턴키';
     var alt = isSelf ? '미리하우스 턴키 ' + shortMan(r.cmp.house) : '반셀프 직영 ' + shortMan(r.cmp.self);
-    var vatTxt = on('vat') ? 'VAT 포함' : 'VAT 별도';
+    var vatTxt = 'VAT 포함';
 
     $('finalSpec').innerHTML =
       '<div class="fs-top"><span class="fs-k">Final Spec</span><span class="fs-badge">업체 전달용</span></div>' +
@@ -9973,7 +9967,7 @@
       '· 현장 필수 | 입주(준공) 청소 ' + shortMan(r.clean) + ' · 설비·배관 점검 ' + (r.facility ? shortMan(r.facility) : '제외') + ' · 공과잡비 ' + shortMan(r.gp) + ' (시공 소계 5%)',
       '· 인테리어 소품 | ' + (r.propSum ? r.propNames + ' (' + shortMan(r.propSum) + ')' : '없음'),
       '· 추가 옵션 | ' + (opts.length ? opts.join(', ') : '없음'),
-      '· 예상 금액 | 반셀프 ' + shortMan(r.cmp.self) + ' · 미리하우스 턴키 ' + shortMan(r.cmp.house) + ' · 브랜드 대리점 ' + shortMan(r.cmp.brand) + ' (' + (on('vat') ? 'VAT 포함' : 'VAT 별도') + ')',
+      '· 예상 금액 | 반셀프 ' + shortMan(r.cmp.self) + ' · 미리하우스 턴키 ' + shortMan(r.cmp.house) + ' · 브랜드 대리점 ' + shortMan(r.cmp.brand) + ' (' + 'VAT 포함' + ')',
       '· 연결 조건 | ' + CONNECT.mode[state.mode] + ' / ' + state.area + ' / 착공 ' + state.timing
     ].filter(function (ln) { return ln; }).join('\n');
   }
@@ -10180,7 +10174,7 @@
     }
     // 컨셉 카드가 34평 기준이므로 안내 문구도 34평로 고정한다
     var note = $('dockNote');
-    if (note) note.textContent = '34평 · 전용 84㎡ 기준 · 누르면 그대로 들어갑니다';
+    if (note) note.textContent = '34평 · 84㎡ 기준 · 금액 VAT 포함';
     var row = $('cptRow');
     if (row) row.innerHTML = conceptCardsHTML(state.type);
   }
@@ -11142,7 +11136,7 @@
     var r = calc();
     var st = STRUCTS[state.struct] || STRUCTS.pan;
     box.innerHTML = '<span>내 조합 <b>' + escHtml(r.type.n) + ' ' + st.n + '</b></span>' +
-      '<span>총액 <em>' + won(r.grand) + '</em>만 원 <i>' + (on('vat') ? 'VAT 포함' : 'VAT 별도') + '</i></span>';
+      '<span>총액 <em>' + won(r.grand) + '</em>만 원 <i>' + 'VAT 포함' + '</i></span>';
   }
 
   function renderCmpFiles() {
@@ -11623,7 +11617,7 @@
     ctx.textAlign = 'right';
     ctx.fillStyle = '#7A817A';
     ctx.font = '500 15px Pretendard, sans-serif';
-    ctx.fillText('ESTIMATE · ' + (on('vat') ? 'VAT 포함' : 'VAT 별도') + ' · 만원', W - PAD, BY + 42);
+    ctx.fillText('ESTIMATE · ' + 'VAT 포함' + ' · 만원', W - PAD, BY + 42);
     ctx.textAlign = 'left';
 
     var specRows = [
@@ -11706,7 +11700,7 @@
     ctx.fillText('@miri_house', W - PAD, 68);
     ctx.fillStyle = '#7A817A';
     ctx.font = '500 17px Pretendard, sans-serif';
-    ctx.fillText(r.type.n + ' · ' + r.struct.n + ' · ' + r.type.area + ' (' + (on('vat') ? 'VAT 포함' : 'VAT 별도') + ')', W - PAD, 96);
+    ctx.fillText(r.type.n + ' · ' + r.struct.n + ' · ' + r.type.area + ' (' + 'VAT 포함' + ')', W - PAD, 96);
     ctx.textAlign = 'left';
     ctx.fillStyle = 'rgba(27,67,50,0.30)';
     ctx.fillRect(PAD, 122, W - PAD * 2, 1);
@@ -11792,8 +11786,8 @@
     ctx.textAlign = 'right';
     ctx.fillStyle = '#7A817A';
     ctx.font = '500 15px Pretendard, sans-serif';
-    ctx.fillText('공정 합계 ' + shortMan(r.subtotal) + '  +  부가세 ' + (on('vat') ? shortMan(r.vat) : '별도') +
-      '  =  총액 ' + shortMan(r.grand) + '원 (' + (on('vat') ? 'VAT 포함' : 'VAT 별도') + ')', W - PAD, ty - 18);
+    ctx.fillText('공정 합계 ' + shortMan(r.subtotal) + '  +  부가세 ' + shortMan(r.vat) +
+      '  =  총액 ' + shortMan(r.grand) + '원 (' + 'VAT 포함' + ')', W - PAD, ty - 18);
     ctx.textAlign = 'left';
 
     /* 3. 총액 3단 비교 박스 */
@@ -11830,7 +11824,7 @@
     ctx.fillText('대표 국민평수 ' + r.type.n + ' 기준 견적입니다. 실제 평수가 다르면 공급 1평당 약 ±110만~130만 원 차이 납니다.', PAD, H - 58);
     ctx.fillStyle = '#7A817A';
     ctx.font = '500 14px Pretendard, sans-serif';
-    ctx.fillText('MIRI HOUSE · 미리하우스 · ' + r.type.n + ' ' + r.type.area + ' ' + r.struct.n + ' · ' + (on('vat') ? 'VAT 포함' : 'VAT 별도') + ' · 실측 후 확정 · @miri_house', PAD, H - 32);
+    ctx.fillText('MIRI HOUSE · 미리하우스 · ' + r.type.n + ' ' + r.type.area + ' ' + r.struct.n + ' · ' + 'VAT 포함' + ' · 실측 후 확정 · @miri_house', PAD, H - 32);
   }
 
   function revokeCardUrl() {
@@ -12173,7 +12167,7 @@
     rows.push(['현장 필수', '입주 청소 ' + shortMan(r.clean) + ' · 설비점검 ' + (r.facility ? shortMan(r.facility) : '제외') + ' · 공과잡비 ' + shortMan(r.gp), '']);
     rows.push(['추가 옵션', activeOptNames(), '']);
     rows.push(['소품', propNames(' · '), '']);
-    rows.push(['견적', won(r.grand) + '만원 · ' + (on('vat') ? 'VAT 포함' : 'VAT 별도') + ' · ' + T.n + ' 기준', 'is-sum']);
+    rows.push(['견적', won(r.grand) + '만원 · ' + 'VAT 포함' + ' · ' + T.n + ' 기준', 'is-sum']);
     return rows;
   }
 
@@ -12482,6 +12476,8 @@
   setView(state.view);
   syncSticky();
   updateTabFade();
+  /* 와이드 토글이 판 높이를 바꿀 때 탭 바 자리·돋보기 좌표를 다시 잡을 수 있게 밖으로 내준다 */
+  window.miriWideResync = function () { renderLoupe(false); syncSticky(); };
   // 문·문틀 필름 레이어가 바로 그려지도록 텍스처와 평균색을 미리 읽어 둔다
   Object.keys(DATA.filmSpec || {}).forEach(function (id) { filmTexOf(id); });
 })();
@@ -12530,106 +12526,57 @@
   });
 })();
 
-/* ═══════════ 12. 와이드 보기 (시안 전용 전체화면) ═══════════ */
+/* ═══════════ 12. 와이드 — 창을 띄우지 않고 화면 안에서 시안 판만 키운다 ═══════════ */
 (function () {
-  var view = document.getElementById('wideView');
-  var stage = document.getElementById('wideStage');
-  var openBtn = document.getElementById('wideBtn');
-  var closeBtn = document.getElementById('wideX');
-  var srcFrame = document.getElementById('frame');
-  if (!view || !stage || !openBtn || !closeBtn || !srcFrame) return;
+  var btn = document.getElementById('wideBtn');
+  var frame = document.getElementById('frame');
+  if (!btn || !frame) return;
 
-  var lastFocus = null;
+  var label = document.getElementById('wideLabel');
+  var icoOn = document.getElementById('wideIcoOn');
+  var icoOff = document.getElementById('wideIcoOff');
 
-  /* 지금 실제로 보이는 시안 레이어 — 비율은 여기서 받는다 */
-  function activeRender() {
-    return srcFrame.querySelector('.render.on') || document.getElementById('renderA');
+  function wideOn() { return document.body.classList.contains('wide-on'); }
+
+  /* 판 높이가 바뀌면 탭 바가 판 바로 밑에 붙도록(--vh) + 돋보기 좌표를 새 판에 맞춘다 */
+  function resync() {
+    if (typeof window.miriWideResync === 'function') window.miriWideResync();
   }
 
-  function stripIds(el) {
-    if (el.id) el.removeAttribute('id');
-    var kids = el.querySelectorAll('[id]');
-    for (var i = 0; i < kids.length; i++) kids[i].removeAttribute('id');
-  }
-
-  /* 보이는 그대로(배지·돋보기·버튼만 뺀) 시안 판을 새 판에 옮긴다 —
-     등급 레이어는 인라인 배경·투명도까지, 캔버스 레이어는 그려진 픽셀까지 함께 */
-  function build() {
-    stage.innerHTML = '';
-    var copy = srcFrame.cloneNode(true);
-    var drop = copy.querySelectorAll('.platewrap, .util, .loupe, .loupe-open, .loupe-pin, .loupe-link, .applytoast, .sweep');
-    for (var i = 0; i < drop.length; i++) {
-      if (drop[i].parentNode) drop[i].parentNode.removeChild(drop[i]);
-    }
-    stripIds(copy);
-
-    var srcCv = srcFrame.querySelectorAll('canvas');
-    var dstCv = copy.querySelectorAll('canvas');
-    for (var j = 0; j < dstCv.length; j++) {
-      var s = srcCv[j], d = dstCv[j];
-      if (!s || !d) continue;
-      var ctx = d.getContext('2d');
-      if (!ctx) continue;
-      try {
-        ctx.clearRect(0, 0, d.width, d.height);
-        ctx.drawImage(s, 0, 0);
-      } catch (err) { /* 픽셀을 못 옮겨도 사진 위 레이어는 그대로 보인다 */ }
-    }
-    stage.appendChild(copy);
-  }
-
-  /* 시안 판을 화면 안에 '자르지 않고' 꽉 차게 — 긴 쪽에 맞춰 줄인다 */
-  function layout() {
-    if (view.hidden) return;
-    var r = activeRender();
-    var w0 = (r && r.naturalWidth) || 1280, h0 = (r && r.naturalHeight) || 720;
-    if (!w0 || !h0) { w0 = 1280; h0 = 720; }
-    var cs = window.getComputedStyle(view);
-    var padT = parseFloat(cs.paddingTop) || 0, padR = parseFloat(cs.paddingRight) || 0;
-    var padB = parseFloat(cs.paddingBottom) || 0, padL = parseFloat(cs.paddingLeft) || 0;
-    var availW = Math.max(160, view.clientWidth - padL - padR);
-    var availH = Math.max(90, view.clientHeight - padT - padB);
-    var ar = w0 / h0;
-    var w = availW, h = availW / ar;
-    if (h > availH) { h = availH; w = availH * ar; }
-    /* 소수점까지 그대로 써서 판 비율이 사진 비율과 어긋나지 않게 (1px도 잘리지 않게) */
-    stage.style.width = (Math.round(w * 100) / 100) + 'px';
-    stage.style.height = (Math.round(h * 100) / 100) + 'px';
-  }
-
-  function open() {
-    if (!view.hidden) return;
-    lastFocus = document.activeElement;
-    build();
-    var bg = document.getElementById('wideBg');
-    var r = activeRender();
-    if (bg && r) {
-      var src = r.currentSrc || r.src;
-      bg.style.backgroundImage = src ? 'url("' + src + '")' : 'none';
-    }
-    view.hidden = false;
-    layout();
-    try { closeBtn.focus({ preventScroll: true }); } catch (e) { closeBtn.focus(); }
-  }
-
-  function close(restoreFocus) {
-    if (view.hidden) return;
-    view.hidden = true;
-    stage.innerHTML = '';
-    /* 탭으로 닫았을 때는 초점 테두리가 남지 않게, 키보드(Esc)로 닫았을 때만 버튼으로 돌려준다 */
-    if (restoreFocus && lastFocus && lastFocus.focus) {
-      try { lastFocus.focus({ preventScroll: true }); } catch (e) { lastFocus.focus(); }
+  function set(state, toTop) {
+    document.body.classList.toggle('wide-on', state);
+    btn.setAttribute('aria-pressed', state ? 'true' : 'false');
+    btn.setAttribute('aria-label', state ? '시안을 기본 크기로 되돌리기' : '시안을 크게 보기');
+    btn.setAttribute('title', state ? '기본 크기로 돌아가기' : '샘플 패널을 아래로 내리고 시안을 크게');
+    if (label) label.textContent = state ? '기본' : '와이드';
+    if (icoOn) icoOn.hidden = state;
+    if (icoOff) icoOff.hidden = !state;
+    resync();
+    /* 샘플을 고르다 화면이 내려가 있었어도, 커진 시안이 먼저 보이게 위로 올린다 */
+    if (state && toTop) {
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+      catch (e) { window.scrollTo(0, 0); }
     }
   }
 
-  openBtn.addEventListener('click', open);
-  closeBtn.addEventListener('click', function () { close(false); });
-  /* 사진 바깥(어두운 배경)을 눌러도 바로 돌아온다 */
-  view.addEventListener('click', function (e) { if (e.target === view) close(false); });
-  window.addEventListener('resize', layout);
-  window.addEventListener('orientationchange', function () { setTimeout(layout, 220); });
+  btn.addEventListener('click', function () {
+    var next = !wideOn();
+    set(next, next);
+    /* 판이 늘어나는 동안과 끝난 뒤, 두 번 자리를 다시 잡는다 */
+    setTimeout(resync, 60);
+    setTimeout(resync, 500);
+  });
+
+  frame.addEventListener('transitionend', function (e) {
+    if (e.propertyName === 'height') resync();
+  });
+
+  /* 키보드(Esc)로도 원래 크기로 돌아온다 */
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !view.hidden) close(true);
+    if (e.key !== 'Escape' || !wideOn()) return;
+    var ash = document.getElementById('addrSheet');
+    if (ash && !ash.hidden) return;
+    set(false);
   });
 })();
 </script>
