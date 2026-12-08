@@ -65,11 +65,17 @@
       radial-gradient(120% 100% at 50% 38%, #F4F5F2 0%, #FFFFFF 52%, #FAFAFA 100%);
   }
 
+  /* 사진·캔버스는 늘 contain(비율 유지)으로 앉히고, 기본 상태에서는 cover가 되도록
+     transform: scale(--fit) 만 키운다 — object-fit은 전환 애니메이션이 안 되므로,
+     '와이드'를 누르면 이 배율이 1로 줄어들며 사진이 스르륵 줌아웃된다. */
   .render {
     position: absolute; inset: 0;
     width: 100%; height: 100%;
-    object-fit: cover; object-position: var(--op, center 52%);
-    opacity: 0; transition: opacity 0.42s ease, transform 0.35s ease;
+    object-fit: contain; object-position: center center;
+    transform: scale(var(--fit, 1)); transform-origin: 50% 50%;
+    will-change: transform;
+    opacity: 0;
+    transition: opacity 0.42s ease, transform 0.48s cubic-bezier(.22,1,.36,1);
   }
   .render.on { opacity: 1; }
 
@@ -92,7 +98,7 @@
     /* 사진 자리에만 칠한다 — 와이드에서 사진이 contain으로 줄면 --gx/--gy 만큼 안으로 */
     position: absolute; top: var(--gy, 0px); left: var(--gx, 0px); right: var(--gx, 0px); bottom: var(--gy, 0px);
     z-index: 1; pointer-events: none;
-    opacity: 0; transition: opacity 0.26s ease;
+    transition: opacity 0.26s ease, top 0.48s cubic-bezier(.22,1,.36,1), left 0.48s cubic-bezier(.22,1,.36,1), right 0.48s cubic-bezier(.22,1,.36,1), bottom 0.48s cubic-bezier(.22,1,.36,1);
     mix-blend-mode: multiply;
   }
   .grade.tex { mix-blend-mode: multiply; transition: opacity 0.3s ease; }
@@ -101,18 +107,20 @@
   .doorcv {
     position: absolute; inset: 0; z-index: 1;
     width: 100%; height: 100%;
-    object-fit: cover; object-position: var(--op, center 52%);
+    object-fit: contain; object-position: center center;
+    transform: scale(var(--fit, 1)); transform-origin: 50% 50%;
     opacity: 0; pointer-events: none;
-    transition: opacity 0.24s ease;
+    transition: opacity 0.24s ease, transform 0.48s cubic-bezier(.22,1,.36,1);
   }
   .doorcv.on { opacity: 1; }
   /* 벽지·바닥 톤 재조명 레이어 — 평형이 달라도 같은 컷 위에서 벽면/바닥면만 품번 색으로 다시 칠한다 */
   .surfcv {
     position: absolute; inset: 0; z-index: 1;
     width: 100%; height: 100%;
-    object-fit: cover; object-position: var(--op, center 52%);
+    object-fit: contain; object-position: center center;
+    transform: scale(var(--fit, 1)); transform-origin: 50% 50%;
     opacity: 0; pointer-events: none;
-    transition: opacity 0.28s ease;
+    transition: opacity 0.28s ease, transform 0.48s cubic-bezier(.22,1,.36,1);
   }
   .surfcv.on { opacity: 1; }
   /* 현관 재질 레이어 — 신발장·바닥 타일을 고른 재질로 다시 칠한다 */
@@ -881,6 +889,8 @@
     padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
     background: #FAFAFA;
     border-top: 1px solid var(--line-2);
+    /* 와이드로 넘어갈 때 팝업이 닫히는 속도에 맞춰 아래로 미끄러진다 */
+    transition: transform 0.48s cubic-bezier(.22,1,.36,1), opacity 0.34s ease, visibility 0s;
   }
   .cta { display: flex; align-items: center; gap: 9px; width: 100%; padding: 11px 12px; text-align: left; }
   .cta b.cta-one {
@@ -1003,7 +1013,10 @@
 
     .viewer { position: relative; height: 100dvh; border-bottom: 0; border-right: 1px solid var(--line); display: flex; flex-direction: column; }
     .frame { position: relative; inset: auto; flex: 1 1 auto; min-height: 0; height: auto; }
-    .render { object-fit: cover; object-position: center 52%; }
+    .render, .surfcv, .doorcv {
+      object-fit: contain; object-position: center center;
+      transform: scale(var(--fit, 1)); transform-origin: 50% 50%;
+    }
 
     .platewrap { top: 20px; left: 22px; gap: 6px; }
     .plate { --mark-w: 27px; padding: 9px 14px 10px 10px; }
@@ -1207,12 +1220,11 @@
     .pychip i { font-size: 8px; }
     .heelchip b { font-size: 10.5px; }
   }
+  /* 첫 화면 컨셉 카드 — 데스크톱은 4장이 한 줄, 폰은 2×2로 깔끔하게 앉힌다 */
   .cpt-row {
-    display: grid; grid-auto-flow: column; grid-auto-columns: 45%; gap: 7px;
-    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
-    margin: 0 -14px; padding: 0 14px 2px;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px;
+    margin: 0; padding: 0 0 2px;
   }
-  .cpt-row::-webkit-scrollbar { display: none; }
   .cpt {
     scroll-snap-align: start; position: relative; display: flex; flex-direction: column;
     text-align: left; border: 1px solid rgba(20,20,20,0.10); background: #FFFFFF; overflow: hidden;
@@ -1269,7 +1281,7 @@
     .intro-dock-inner { max-width: 1000px; margin: 0 auto; }
     .dock-row { display: grid; grid-template-columns: minmax(0, 1fr) 206px; gap: 10px; align-items: stretch; }
     .cpt-row {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
       grid-auto-flow: row; grid-auto-columns: auto; overflow: visible; margin: 0; padding: 0;
     }
     .cpt-n { font-size: 11.5px; min-height: 2.5em; }
@@ -2803,25 +2815,31 @@
     box-shadow: 0 0 0 1px rgba(20,20,20,0.06), 0 18px 44px rgba(20,20,20,0.13);
     transition: opacity 0.5s ease;
   }
-
   /* 와이드 ON — 상단 시안 판이 35vh → 56vh 로 부드럽게 커지고,
      CURRENT SPEC 띠와 샘플 패널은 없어지지 않고 그 아래로 밀려 내려간다.
      (사진은 contain으로 통째로 들어오므로, 판을 66vh까지 키우면 위아래 여백만 길어져
       56vh로 두어 사진이 판의 주인공으로 보이게 했다) */
   body.wide-on .frame { height: clamp(360px, 56vh, 720px); }
   body.wide-on .ambient { opacity: 1; visibility: visible; transition: opacity 0.5s ease, visibility 0s; }
-  /* 잘림 없이(contain) — 사진 비율 그대로 판 안에 들어오고 남는 자리는 앰비언트가 매운다 */
+  /* 사진은 늘 contain에 --fit 배율만 바뀌므로, 와이드에서는 배율을 1로 (줌아웃) */
   body.wide-on .render,
   body.wide-on .surfcv,
-  body.wide-on .doorcv { object-fit: contain; object-position: 50% 50% !important; }
-  body.wide-on .photoframe { opacity: 1; }
+  body.wide-on .doorcv { --fit: 1; }
+  /* 사진 테두리는 사진이 거의 제자리에 온 뒤에 나타난다 (줌아웃 중에 테두리가 먼저 앉아 보이지 않게) */
+  body.wide-on .photoframe { opacity: 1; transition: opacity 0.32s ease 0.28s; }
   /* 커진 판에서는 배지·돋보기 핀 같은 오버레이를 걷어 사진만 시원하게 */
   body.wide-on .platewrap,
   body.wide-on .loupe,
   body.wide-on .loupe-pin,
   body.wide-on .loupe-link { display: none !important; }
-  /* 바닥에 붙은 총액 버튼도 안 보이게 — 아래 샘플을 고를 자리를 비켜 준다 */
-  body.wide-on .cta-bar { display: none; }
+  /* 전환하는 동안(줌아웃·줌인 0.48s)에는 오버레이를 잠시 가려, 사진이 움직이는 중에
+     배지·핀이 어긋난 자리에 붙어 보이지 않게 한다 */
+  body.wide-anim .platewrap,
+  body.wide-anim .loupe,
+  body.wide-anim .loupe-pin,
+  body.wide-anim .loupe-link { opacity: 0 !important; visibility: hidden !important; }
+  /* 바닥에 붙은 총액 버튼 — 팝업이 닫히듯 아래로 미끄러져 내려간다 */
+  body.wide-on .cta-bar { transform: translateY(118%); opacity: 0; pointer-events: none; }
   body.wide-on .frame::after {
     background:
       linear-gradient(to bottom, rgba(250,250,250,0.30) 0%, rgba(250,250,250,0) 20%, rgba(250,250,250,0) 80%, rgba(250,250,250,0.34) 100%),
@@ -2857,7 +2875,7 @@
   <div class="intro-dock">
     <div class="intro-dock-inner">
       <div class="dock-head">
-        <span class="dock-title"><b>PICK ONE</b> 추천 컨셉 3</span>
+        <span class="dock-title"><b>PICK ONE</b> 추천 컨셉 4</span>
         <span class="dock-note" id="dockNote">34평 · 84㎡ 기준 · 금액 VAT 포함</span>
       </div>
       <div class="dock-row">
@@ -5020,7 +5038,10 @@
     function hw555(list, isSwitch) {
       var o = {};
       list.forEach(function (it) {
-        o[it.id] = { n: it.name, b: it.brand + ' ' + it.code, s: it.full,
+        /* 카탈로그에 full(품명 전체)이 비어 있는 품번도 있어 — 그때는 브랜드·품번·색상으로 채워
+           견적표에 'undefined'가 찍히지 않게 한다 */
+        var fullTxt = it.full || (it.brand + ' ' + it.code + ' ' + it.name + (it.color ? ' · ' + it.color : ''));
+        o[it.id] = { n: it.name, b: it.brand + ' ' + it.code, s: fullTxt,
                      cd: it.brand + ' · ' + it.code, c: isSwitch ? it.perPoint : it.unitPrice,
                      p: shortMan(isSwitch ? it.perPoint : it.unitPrice) + (isSwitch ? '/점' : '/틀'),
                      e: it.tag, color: it.color, raw: it.sw, sw: 'url(' + it.sw + ') center/cover no-repeat' };
@@ -5581,7 +5602,7 @@
   // 3단 시세 배율 — 브랜드 대리점은 실견적(한샘 5,150만)에 맞춰 1.35로 현실화
   var CMP_RATE = { self: 0.82, house: 1, brand: 1.35 };
 
-  /* ── 첫 화면 추천 컨셉 3 ─────────────────────────────────────────────
+  /* ── 첫 화면 추천 컨셉 4 (젠 · 호텔 · 화이트 · 실속형) ──────────────────────────────
      카드는 지금 선택된 평형(18·25·34·45평)의 판상형 기준 총액을 보여주고,
      누르면 그 평형·자재·옵션이 그대로 적용된 채로 컨피규레이터에 들어간다. */
   var CONCEPTS = [
@@ -5596,6 +5617,25 @@
         film: 'doors', filmSpec: 'PW974',
         midDoor: 'slim', shoeCab: 'pet', entryTile: 'porcelain', fireDoor: 'film',
         bathTile: '612542', bathFix: 'standard', bathJoint: 'poly',
+        demol: 'full', carp: 'cove'
+      }
+    },
+    {
+      id: 'hotel',
+      n: '호텔 디자인',
+      d: '부티크 호텔 무드 — 세로 원목 루버 아트월 · 스톤 마루 · 월워시 간접조명 · 다크 월넛 도어',
+      img: 'images/concept-hotel-living.webp',
+      set: {
+        wall: '82538-01', floor: 'MERS', art: 'louver', light: 'coveWall',
+        brand: 'eo700', door: 'woodWalnut', counter: 'esDark', kwall: 'tile1200',
+        film: 'doors', filmSpec: 'PWE1502-2',
+        midDoor: 'fluted', shoeCab: 'premium', entryTile: 'stone', fireDoor: 'film',
+        bathTile: 'ETN-612513', bathFix: 'mid3', bathJoint: 'ceraFull', bathRoom: '1',
+        doorHandle: 'domus-782bn', switchPlate: 'keep',
+        mWall: 'same', mFloor: 'same', mCloset: 'none', mLight: 'cove',
+        r1Wall: 'same', r1Floor: 'same', r1Closet: 'none', r1Light: 'cove',
+        r2Wall: 'same', r2Floor: 'same', r2Closet: 'none', r2Light: 'cove',
+        r3Wall: 'same', r3Floor: 'same', r3Closet: 'none', r3Light: 'cove',
         demol: 'full', carp: 'cove'
       }
     },
@@ -5646,6 +5686,14 @@
       lw: '2020-2', lf: 'MEWB', la: 'paper',
       mid: 'slim', kshape: 'l', bathFix: 'standard', bathRoom: '1'
     },
+    hotel: {
+      living: 'images/concept-hotel-living.webp',
+      entry: 'images/concept-hotel-entry.webp',
+      kitchen: 'images/kitchen-l-shape.webp',
+      bath: 'images/concept-hotel-bath.webp',
+      lw: '82538-01', lf: 'MERS', la: 'louver',
+      mid: 'fluted', kshape: 'l', bathFix: 'mid3', bathRoom: '1'
+    },
     white: {
       living: 'images/concept-warm-living.webp',
       entry: 'images/concept-white-entry.webp',
@@ -5666,7 +5714,7 @@
 
   function conceptObj() { return CONCEPT_CUT[state.concept] || null; }
 
-  var CONCEPT_NAME = { japandi: '젠 디자인', white: '화이트 디자인', value: '실속형 디자인' };
+  var CONCEPT_NAME = { japandi: '젠 디자인', hotel: '호텔 디자인', white: '화이트 디자인', value: '실속형 디자인' };
 
   // 뷰어 위 컨셉 칩 — 지금 시안이 어느 컨셉인지 보여 준다 (누르면 기본 시안으로)
   function syncConceptChip() {
@@ -7837,6 +7885,43 @@
   /* ═══ 와이드: 판 안에서 사진이 차지하는 자리를 잰다 ═══
      와이드 ON이면 사진은 contain — 잘리지 않고 비율 그대로 들어가므로 위아래(좌우)에
      여백이 생긴다. 등급 레이어·사진 테두리·흐린 여백이 같은 자리를 쓰도록 --gx/--gy로 넘긴다. */
+
+  /* ═══ 기본 ↔ 와이드 줌 배율 ═══
+     사진·캔버스는 늘 contain으로 앉으므로, 기본 화면에서 판을 꽉 채우는 건
+     --fit 배율 하나로 만든다. 와이드는 이 값이 1이 되는 것 — 즉 '줌아웃'이다.
+     (object-fit은 전환이 안 돌아 0초에 툭 바뀌어 보였던 것을 배율 전환으로 바꿨다) */
+  function coverFit(w, h, iw, ih) {
+    if (!w || !h || !iw || !ih) return 1;
+    var contain = Math.min(w / iw, h / ih);
+    if (!contain) return 1;
+    return Math.max(1, w / (iw * contain), h / (ih * contain));
+  }
+  /* 기본 상태(와이드 OFF)의 판 높이 — CSS의 clamp와 같은 값 */
+  function defaultFrameH() {
+    var vh = window.innerHeight || 800;
+    if (vh <= 560) return Math.min(Math.max(132, vh * 0.38), 220);
+    return Math.min(Math.max(268, vh * 0.35), 400);
+  }
+  /* targetH 를 주면 '전환이 끝난 뒤의 판 높이'로 배율을 잡는다 (전환 중에도 목표값을 먼저 넣기 위해) */
+  function syncFit(targetH) {
+    var f = $('frame'); if (!f) return;
+    var wide = document.body.classList.contains('wide-on');
+    var w = f.clientWidth, h = (typeof targetH === 'number' && targetH > 0) ? targetH : f.clientHeight;
+    var img = currentLayerImg();
+    var iw = (img && img.naturalWidth) || 1280, ih = (img && img.naturalHeight) || 720;
+    var fit = wide ? 1 : coverFit(w, h, iw, ih);
+    var val = fit.toFixed(4);
+    f.style.setProperty('--fit', val);
+    /* CSS 변수만 바꾸면 브라우저가 transform 전환을 시작하지 않는다(@property 미지원 환경).
+       사진·캔버스 레이어에 배율을 직접 넣어야 0.48초 줌아웃·줌인이 실제로 돈다. */
+    var els = [];
+    if (layers) els = els.concat(layers);
+    ['surfCv', 'entryCv', 'doorCv', 'propCv'].forEach(function (id) { var el = $(id); if (el) els.push(el); });
+    els.forEach(function (el) { el.style.transform = 'scale(' + val + ')'; });
+  }
+  window.miriFitSync = syncFit;
+  window.miriFrameDefaultH = defaultFrameH;
+
   function syncPhotoRect() {
     var f = $('frame'); if (!f) return;
     var w = f.clientWidth, h = f.clientHeight;
@@ -7850,6 +7935,8 @@
     }
     f.style.setProperty('--gx', gx.toFixed(1) + 'px');
     f.style.setProperty('--gy', gy.toFixed(1) + 'px');
+    /* 전환 중에는 배율을 건드리지 않는다 — 매 프레임 목표가 바뀌면 전환이 계속 다시 시작된다 */
+    if (!document.body.classList.contains('wide-anim')) syncFit();
     syncAmbient(img);
   }
 
@@ -10545,7 +10632,8 @@
     if (!back && state.type === 'p10') {
       applyBase10();
       showToast('18평은 기본 올수리 2,400만 원대에서 시작해요. 중문·우물천장·필름처럼 고르는 만큼 금액이 올라갑니다.');
-    } else if (lastTypeFrom === 'p10' && state.type !== 'p10') {
+    } else if (lastTypeFrom === 'p10' && state.type !== 'p10' && !state.concept) {
+      // 컨셉(젠·호텔·화이트·실속형)으로 들어와 있으면 그 컨셉의 자재를 그대로 들고 평형만 바꾼다
       applyFullSpec();
     }
     lastTypeFrom = null;
@@ -12630,6 +12718,17 @@
     if (typeof window.miriWideResync === 'function') window.miriWideResync();
   }
 
+  /* 전환 시작 — 오버레이를 잠시 가리고, 0.52초 뒤 전환이 끝나면 정확한 자리로 다시 잡는다 */
+  var animT = null;
+  function beginAnim() {
+    document.body.classList.add('wide-anim');
+    clearTimeout(animT);
+    animT = setTimeout(function () {
+      document.body.classList.remove('wide-anim');
+      resync();
+    }, 520);
+  }
+
   function set(state, toTop) {
     document.body.classList.toggle('wide-on', state);
     btn.setAttribute('aria-pressed', state ? 'true' : 'false');
@@ -12646,9 +12745,16 @@
     }
   }
 
-  btn.addEventListener('click', function () {
-    var next = !wideOn();
+  function go(next) {
+    /* 돌아올 때는 '줄어든 뒤의 판 높이'로 배율을 미리 정해 두고 클래스를 빼야
+       마지막에 툭 튀지 않고 스르륵 줌인된다 (넓은 창은 판 높이가 그대로) */
+    if (!next && typeof window.miriFitSync === 'function') {
+      var targetH = (window.innerWidth >= 940 || !window.miriFrameDefaultH) ? 0 : window.miriFrameDefaultH();
+      window.miriFitSync(targetH);
+    }
+    beginAnim();
     set(next, next);
+    if (next && typeof window.miriFitSync === 'function') window.miriFitSync();
     /* 판이 늘어나는 동안과 끝난 뒤, 두 번 자리를 다시 잡는다 */
     setTimeout(resync, 60);
     setTimeout(resync, 500);
@@ -12661,6 +12767,10 @@
         if (now - t0 < 640) requestAnimationFrame(follow);
       })();
     }
+  }
+
+  btn.addEventListener('click', function () {
+    go(!wideOn());
   });
 
   frame.addEventListener('transitionend', function (e) {
@@ -12672,7 +12782,7 @@
     if (e.key !== 'Escape' || !wideOn()) return;
     var ash = document.getElementById('addrSheet');
     if (ash && !ash.hidden) return;
-    set(false);
+    go(false);
   });
 })();
 </script>
