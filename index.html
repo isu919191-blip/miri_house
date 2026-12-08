@@ -1735,6 +1735,8 @@
   .spec-table tr.st-s th i { display: block; font-style: normal; font-size: 8.5px; font-weight: 500; color: #7A817A; }
   .spec-table tr.st-t th, .spec-table tr.st-t td { background: rgba(27,67,50,0.10); font-size: 12px; font-weight: 800; color: #1B4332; }
   .spec-note { margin: 7px 2px 0; font-size: 9px; line-height: 1.5; color: #7A817A; }
+  .spec-note.sitefee { margin-top: 4px; color: #4B534C; }
+  .spec-note.sitefee b { color: var(--y); font-weight: 700; }
   .card-note { margin: 8px 0 10px; font-size: 9px; line-height: 1.5; color: #7A817A; text-align: center; }
 
   /* ── 로딩 브릿지 — 버튼을 누르면 약 2초 먼저 뜨는 화면. 광고/스폰서 슬롯이 여기에 들어간다.
@@ -9967,7 +9969,8 @@
       '· 현장 필수 | 입주(준공) 청소 ' + shortMan(r.clean) + ' · 설비·배관 점검 ' + (r.facility ? shortMan(r.facility) : '제외') + ' · 공과잡비 ' + shortMan(r.gp) + ' (시공 소계 5%)',
       '· 인테리어 소품 | ' + (r.propSum ? r.propNames + ' (' + shortMan(r.propSum) + ')' : '없음'),
       '· 추가 옵션 | ' + (opts.length ? opts.join(', ') : '없음'),
-      '· 예상 금액 | 반셀프 ' + shortMan(r.cmp.self) + ' · 미리하우스 턴키 ' + shortMan(r.cmp.house) + ' · 브랜드 대리점 ' + shortMan(r.cmp.brand) + ' (' + 'VAT 포함' + ')',
+      '· 예상 금액 | 반셀프 ' + shortMan(r.cmp.self) + ' · 미리하우스 턴키 ' + shortMan(r.cmp.house) + ' · 브랜드 대리점 ' + shortMan(r.cmp.brand) + ' (VAT 포함)',
+      '· 현장별 별도 | 관리사무소 승강기 사용료 · 동의서 대행 · 고층 오피스텔 방염 추가비',
       '· 연결 조건 | ' + CONNECT.mode[state.mode] + ' / ' + state.area + ' / 착공 ' + state.timing
     ].filter(function (ln) { return ln; }).join('\n');
   }
@@ -11822,6 +11825,10 @@
     ctx.fillStyle = '#7A817A';
     ctx.font = '500 15px Pretendard, sans-serif';
     ctx.fillText('대표 국민평수 ' + r.type.n + ' 기준 견적입니다. 실제 평수가 다르면 공급 1평당 약 ±110만~130만 원 차이 납니다.', PAD, H - 58);
+    /* 금액에 넣지 않은 현장별 별도 비용 — 견적서 맨 아래 한 줄 */
+    ctx.fillStyle = '#4B534C';
+    ctx.font = '500 13px Pretendard, sans-serif';
+    ctx.fillText('※ 관리사무소 승강기 사용료 · 동의서 대행 · 고층 오피스텔 방염 추가비는 현장별 별도입니다.', PAD, H - 80);
     ctx.fillStyle = '#7A817A';
     ctx.font = '500 14px Pretendard, sans-serif';
     ctx.fillText('MIRI HOUSE · 미리하우스 · ' + r.type.n + ' ' + r.type.area + ' ' + r.struct.n + ' · ' + 'VAT 포함' + ' · 실측 후 확정 · @miri_house', PAD, H - 32);
@@ -11894,7 +11901,8 @@
       '<tr class="st-s"><th>부가세 (VAT 10%)</th><td>' + shortMan(r.vat) + '</td></tr>' +
       '<tr class="st-t"><th>총액 (VAT 포함)</th><td>' + shortMan(r.grand) + '원</td></tr>' +
       '</tbody></table>' +
-      '<p class="spec-note">공과잡비·현장관리비는 직접 시공 소계의 5%, 부가세는 시공 소계의 10%입니다. 금액은 평형·구조 계수와 고른 자재로 계산되며 실측 후 확정됩니다.</p>';
+      '<p class="spec-note">공과잡비·현장관리비는 직접 시공 소계의 5%, 부가세는 시공 소계의 10%입니다. 금액은 평형·구조 계수와 고른 자재로 계산되며 실측 후 확정됩니다.</p>' +
+      '<p class="spec-note sitefee">※ <b>관리사무소 승강기 사용료 · 동의서 대행 · 고층 오피스텔 방염 추가비</b>는 현장별 별도입니다.</p>';
     box.innerHTML = html;
     box.hidden = false;
   }
