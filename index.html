@@ -2736,6 +2736,57 @@
   .cmp-drop + .files, .cmp-drop + .cmp-files, .cmp-drop + .pick { margin-top: 12px; }
   /* 3D 준비 화면 — 회전하는 큐브가 제목을 덮지 않게 */
   .c3d-orb { margin-bottom: 18px; }
+
+  /* ══════════════ 와이드 보기 — 시안만 전체화면 ══════════════ */
+  .ubtn.wbtn {
+    font-family: 'Pretendard', sans-serif;
+    font-size: 9.5px; font-weight: 700; letter-spacing: -0.02em;
+    text-transform: none; color: var(--y);
+  }
+  .ubtn.wbtn svg { width: 12px; height: 12px; }
+  .ubtn.wbtn:active { border-color: rgba(27,67,50,0.72); background: rgba(27,67,50,0.10); }
+
+  .wide {
+    position: fixed; inset: 0; z-index: 260;
+    display: flex; align-items: center; justify-content: center;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    background: radial-gradient(120% 110% at 50% 44%, #16191B 0%, #0A0C0D 58%, #060708 100%);
+    animation: widein 0.2s ease;
+  }
+  @keyframes widein { from { opacity: 0; } to { opacity: 1; } }
+  /* 시안과 같은 16:9 판을 화면에 꽉 차게(자르지 않고) 키워 얹는다 */
+  .wide-bg {
+    position: absolute; inset: -12%;
+    background-size: cover; background-position: center;
+    filter: blur(40px) saturate(1.05) brightness(0.62);
+    opacity: 0.8; pointer-events: none;
+  }
+  .wide-stage {
+    position: relative; z-index: 1; flex: none; overflow: hidden;
+    background: #000; box-shadow: 0 18px 60px rgba(0,0,0,0.55);
+  }
+  .wide-stage .frame { position: absolute; inset: 0; width: 100%; height: 100% !important; background: #000; }
+  /* 판 비율을 사진 비율에 맞춰 두었으므로 contain = 화면 가득, 잘림 없음 */
+  .wide-stage .render, .wide-stage .doorcv, .wide-stage .surfcv { object-fit: contain; }
+  /* 전체화면에서는 배지·스펙 띠 가독용 그라데이션을 걷어내고 사진만 보여 준다 */
+  .wide-stage .frame::after { display: none; }
+  .wide-stage .platewrap, .wide-stage .util, .wide-stage .loupe, .wide-stage .loupe-open,
+  .wide-stage .loupe-pin, .wide-stage .loupe-link, .wide-stage .applytoast, .wide-stage .sweep { display: none !important; }
+  .wide-x {
+    position: absolute; z-index: 3;
+    top: calc(env(safe-area-inset-top) + 10px); right: calc(env(safe-area-inset-right) + 10px);
+    width: 38px; height: 38px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.42);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    color: #FFFFFF; font-size: 15px; line-height: 1;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.35);
+  }
+  .wide-x:active { background: rgba(255,255,255,0.30); }
+  .wide-x:focus-visible { outline: 1px solid rgba(255,255,255,0.9); outline-offset: 2px; }
+  @media (min-width: 940px) {
+    .wide-x { width: 42px; height: 42px; font-size: 16px; top: calc(env(safe-area-inset-top) + 16px); right: calc(env(safe-area-inset-right) + 16px); }
+  }
 </style>
 </head>
 <body>
@@ -2868,6 +2919,10 @@
         <button type="button" class="ubtn" id="resetBtn" aria-label="자재·옵션 초기화 · 현재 평형 유지" title="자재·옵션만 기본값으로 · 평형과 구조는 그대로">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 3v5h5" fill="none" stroke="currentColor" stroke-width="2"></path></svg>
           <span id="resetLabel">RESET</span>
+        </button>
+        <button type="button" class="ubtn wbtn" id="wideBtn" aria-label="시안을 전체 화면으로 크게 보기" title="시안만 전체 화면으로 크게">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M20 15v5h-5M4 15v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <span>와이드</span>
         </button>
       </div>
     </div>
@@ -3341,6 +3396,13 @@
       <button type="button" class="sheet-close" data-card-close>닫기</button>
     </div>
   </div>
+</div>
+
+<!-- ───────── 와이드 보기 (시안 전용 · 전체화면) ───────── -->
+<div class="wide" id="wideView" hidden role="dialog" aria-modal="true" aria-label="시안 와이드 보기">
+  <div class="wide-bg" id="wideBg" aria-hidden="true"></div>
+  <button type="button" class="wide-x" id="wideX" aria-label="와이드 보기 닫기">✕</button>
+  <div class="wide-stage" id="wideStage" aria-hidden="true"></div>
 </div>
 
 <!-- ── 평형별 전용 컷 ──────────────────────────────────────────────
@@ -12465,6 +12527,109 @@
     var ash0 = document.getElementById('addrSheet');
     if (ash0 && !ash0.hidden) return;
     if ((e.key === 'Escape' || e.key === 'Enter') && !intro.hidden && !intro.classList.contains('out')) close();
+  });
+})();
+
+/* ═══════════ 12. 와이드 보기 (시안 전용 전체화면) ═══════════ */
+(function () {
+  var view = document.getElementById('wideView');
+  var stage = document.getElementById('wideStage');
+  var openBtn = document.getElementById('wideBtn');
+  var closeBtn = document.getElementById('wideX');
+  var srcFrame = document.getElementById('frame');
+  if (!view || !stage || !openBtn || !closeBtn || !srcFrame) return;
+
+  var lastFocus = null;
+
+  /* 지금 실제로 보이는 시안 레이어 — 비율은 여기서 받는다 */
+  function activeRender() {
+    return srcFrame.querySelector('.render.on') || document.getElementById('renderA');
+  }
+
+  function stripIds(el) {
+    if (el.id) el.removeAttribute('id');
+    var kids = el.querySelectorAll('[id]');
+    for (var i = 0; i < kids.length; i++) kids[i].removeAttribute('id');
+  }
+
+  /* 보이는 그대로(배지·돋보기·버튼만 뺀) 시안 판을 새 판에 옮긴다 —
+     등급 레이어는 인라인 배경·투명도까지, 캔버스 레이어는 그려진 픽셀까지 함께 */
+  function build() {
+    stage.innerHTML = '';
+    var copy = srcFrame.cloneNode(true);
+    var drop = copy.querySelectorAll('.platewrap, .util, .loupe, .loupe-open, .loupe-pin, .loupe-link, .applytoast, .sweep');
+    for (var i = 0; i < drop.length; i++) {
+      if (drop[i].parentNode) drop[i].parentNode.removeChild(drop[i]);
+    }
+    stripIds(copy);
+
+    var srcCv = srcFrame.querySelectorAll('canvas');
+    var dstCv = copy.querySelectorAll('canvas');
+    for (var j = 0; j < dstCv.length; j++) {
+      var s = srcCv[j], d = dstCv[j];
+      if (!s || !d) continue;
+      var ctx = d.getContext('2d');
+      if (!ctx) continue;
+      try {
+        ctx.clearRect(0, 0, d.width, d.height);
+        ctx.drawImage(s, 0, 0);
+      } catch (err) { /* 픽셀을 못 옮겨도 사진 위 레이어는 그대로 보인다 */ }
+    }
+    stage.appendChild(copy);
+  }
+
+  /* 시안 판을 화면 안에 '자르지 않고' 꽉 차게 — 긴 쪽에 맞춰 줄인다 */
+  function layout() {
+    if (view.hidden) return;
+    var r = activeRender();
+    var w0 = (r && r.naturalWidth) || 1280, h0 = (r && r.naturalHeight) || 720;
+    if (!w0 || !h0) { w0 = 1280; h0 = 720; }
+    var cs = window.getComputedStyle(view);
+    var padT = parseFloat(cs.paddingTop) || 0, padR = parseFloat(cs.paddingRight) || 0;
+    var padB = parseFloat(cs.paddingBottom) || 0, padL = parseFloat(cs.paddingLeft) || 0;
+    var availW = Math.max(160, view.clientWidth - padL - padR);
+    var availH = Math.max(90, view.clientHeight - padT - padB);
+    var ar = w0 / h0;
+    var w = availW, h = availW / ar;
+    if (h > availH) { h = availH; w = availH * ar; }
+    /* 소수점까지 그대로 써서 판 비율이 사진 비율과 어긋나지 않게 (1px도 잘리지 않게) */
+    stage.style.width = (Math.round(w * 100) / 100) + 'px';
+    stage.style.height = (Math.round(h * 100) / 100) + 'px';
+  }
+
+  function open() {
+    if (!view.hidden) return;
+    lastFocus = document.activeElement;
+    build();
+    var bg = document.getElementById('wideBg');
+    var r = activeRender();
+    if (bg && r) {
+      var src = r.currentSrc || r.src;
+      bg.style.backgroundImage = src ? 'url("' + src + '")' : 'none';
+    }
+    view.hidden = false;
+    layout();
+    try { closeBtn.focus({ preventScroll: true }); } catch (e) { closeBtn.focus(); }
+  }
+
+  function close(restoreFocus) {
+    if (view.hidden) return;
+    view.hidden = true;
+    stage.innerHTML = '';
+    /* 탭으로 닫았을 때는 초점 테두리가 남지 않게, 키보드(Esc)로 닫았을 때만 버튼으로 돌려준다 */
+    if (restoreFocus && lastFocus && lastFocus.focus) {
+      try { lastFocus.focus({ preventScroll: true }); } catch (e) { lastFocus.focus(); }
+    }
+  }
+
+  openBtn.addEventListener('click', open);
+  closeBtn.addEventListener('click', function () { close(false); });
+  /* 사진 바깥(어두운 배경)을 눌러도 바로 돌아온다 */
+  view.addEventListener('click', function (e) { if (e.target === view) close(false); });
+  window.addEventListener('resize', layout);
+  window.addEventListener('orientationchange', function () { setTimeout(layout, 220); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !view.hidden) close(true);
   });
 })();
 </script>
