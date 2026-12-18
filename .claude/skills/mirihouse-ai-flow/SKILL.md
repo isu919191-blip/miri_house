@@ -124,7 +124,7 @@ description: >-
 - `src/lib/ai/`에 어댑터를 둔다: `generateTextureSwap(input): Promise<Result>`, `generateNightCut(input)`, `generateBareShell(input)`. 제공자 교체가 쉽게.
 - API 키는 `.env.local`(예: `GEMINI_API_KEY`). 클라이언트 번들에 노출 금지 — 서버 라우트에서만 호출.
 - 고객 사진은 처리 목적 외 보관하지 않는다. 캐시는 최소(7일) 후 삭제. 얼굴·집 주소 등 민감정보는 로그에 남기지 않는다.
-- 이미지 산출물은 WebP q64 960px 이하(4K 리포트만 예외), 파일명 `평수-컨셉-공간-낮밤.webp`.
+- 이미지 산출물은 WebP q84 1440px 이하(4K 리포트만 예외), 파일명 `평수-컨셉-공간-낮밤.webp`.
 - 비로그인 사용 제한(1~2회) 후 카카오 로그인 유도 — 남용으로 비용이 새지 않게.
 - Batch 가능한 사전 제작은 Batch API로(비용 50% 절감).
 

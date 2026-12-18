@@ -1,7 +1,7 @@
 import cv2, numpy as np, base64, re, os, json, time
 # 사용법: 원본 사진 폴더(REPO), 소스 HTML(SRC_HTML), 결과 HTML(OUT_HTML), 외부 이미지 폴더(IMG_IN/IMG_OUT)를 맞춘 뒤 실행
-# 규칙: CLAUDE.md — 이미지 960px WebP q64 이하
-REPO='originals/images'; TARGET=960; Q=64
+# 규칙: CLAUDE.md — 이미지 1440px WebP q84 이하
+REPO='originals/images'; TARGET=1440; Q=84
 import json as _j
 BAD=set(n.split('/')[-1] for d,n in _j.load(open('tools/aspect_mismatch.json')) if d>6)
 repo={}
