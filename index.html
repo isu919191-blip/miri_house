@@ -4120,6 +4120,93 @@
     .gp-h span, .gp-card small { display: none; }
     .gp-card { max-width: 100%; }
   }
+
+  /* ═══════════ STEP 01 사진 한 장 → AI 시안 (ph-) ═══════════ */
+  .intro-tracks { display: grid; gap: 8px; width: 100%; max-width: 420px; }
+  .intro-track {
+    display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+    padding: 14px 16px; border: 1px solid rgba(201,169,107,0.38); background: rgba(11,12,14,0.62);
+    color: #F2EEE6; font: inherit; cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    transition: border-color .2s ease, background .2s ease, transform .15s ease;
+  }
+  .intro-track:active { transform: translateY(1px); }
+  .intro-track.gold { background: linear-gradient(118deg, #D9BE8B 0%, #C9A96B 56%, #B08E51 100%); color: #0B0C0E; border-color: transparent; box-shadow: 0 16px 36px -18px rgba(201,169,107,0.7); }
+  .intro-track .it-n { font-size: 11px; font-weight: 800; letter-spacing: .08em; opacity: .75; min-width: 20px; }
+  .intro-track .it-b { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+  .intro-track .it-b b { font-size: 15px; font-weight: 800; letter-spacing: -0.03em; }
+  .intro-track .it-b i { font-style: normal; font-size: 11.5px; opacity: .78; }
+  .intro-track .it-go { font-style: normal; font-size: 16px; }
+  @media (hover: hover) { .intro-track:not(.gold):hover { border-color: #C9A96B; background: rgba(11,12,14,0.78); } }
+
+  .ph { position: fixed; inset: 0; z-index: 400; background: #0B0C0E; color: #F2EEE6; overflow-y: auto; -webkit-overflow-scrolling: touch;
+        opacity: 0; transform: translateY(12px); transition: opacity .32s ease, transform .32s ease; }
+  .ph.on { opacity: 1; transform: none; }
+  .ph[hidden] { display: none; }
+  .ph * { box-sizing: border-box; }
+  .ph-in { width: 100%; max-width: 560px; margin: 0 auto; padding: 14px 16px 40px; }
+  .ph-top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 10px 0; background: #0B0C0E; }
+  .ph-top button { width: 36px; height: 36px; border: 1px solid rgba(255,255,255,0.12); background: transparent; color: #F2EEE6; font-size: 16px; cursor: pointer; }
+  .ph-kick { flex: 1; font-size: 11px; font-weight: 800; letter-spacing: .1em; color: #C9A96B; }
+  .ph-h { margin: 6px 0 4px; font-size: 24px; line-height: 1.3; font-weight: 800; letter-spacing: -0.04em; }
+  .ph-h b { color: #C9A96B; }
+  .ph-sub { margin: 0 0 14px; font-size: 13px; line-height: 1.6; color: rgba(242,238,230,0.72); }
+  .ph-drop { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+             width: 100%; aspect-ratio: 4 / 3; border: 1.5px dashed rgba(201,169,107,0.55); background: #121418; color: #F2EEE6;
+             cursor: pointer; font: inherit; overflow: hidden; padding: 0; }
+  .ph-drop.drag { border-color: #C9A96B; background: #17191D; }
+  .ph-drop .pd-ic { font-size: 30px; line-height: 1; }
+  .ph-drop .pd-b { font-size: 15px; font-weight: 800; }
+  .ph-drop .pd-i { font-size: 12px; color: rgba(242,238,230,0.62); }
+  .ph-drop img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ph-drop .pd-chg { position: absolute; right: 8px; bottom: 8px; padding: 6px 10px; background: rgba(11,12,14,0.78); font-size: 12px; font-weight: 700; color: #F2EEE6; }
+  .ph-guide { margin: 8px 0 0; border: 1px solid rgba(255,255,255,0.08); background: #111316; }
+  .ph-guide summary { padding: 10px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; color: #DCC39A; list-style: none; }
+  .ph-guide summary::-webkit-details-marker { display: none; }
+  .ph-guide ul { margin: 0; padding: 0 12px 12px 28px; font-size: 12.5px; line-height: 1.75; color: rgba(242,238,230,0.78); }
+  .ph-lab { display: block; margin: 16px 0 7px; font-size: 12px; font-weight: 800; color: rgba(242,238,230,0.86); }
+  .ph-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ph-chip { padding: 9px 12px; border: 1px solid rgba(255,255,255,0.14); background: transparent; color: #F2EEE6; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; transition: border-color .18s, background .18s, color .18s; }
+  .ph-chip[aria-pressed="true"] { border-color: #C9A96B; background: rgba(201,169,107,0.14); color: #E6CFA1; }
+  .ph-chip small { display: block; font-size: 10.5px; font-weight: 600; opacity: .7; margin-top: 2px; }
+  .ph-cta { display: block; width: 100%; margin-top: 18px; padding: 17px 16px; border: 0; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer;
+            background: linear-gradient(118deg, #D9BE8B 0%, #C9A96B 56%, #B08E51 100%); color: #0B0C0E; }
+  .ph-cta[disabled] { opacity: .4; cursor: not-allowed; }
+  .ph-ghost { display: block; width: 100%; margin-top: 8px; padding: 13px 16px; border: 1px solid rgba(255,255,255,0.14); background: transparent; color: #F2EEE6; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+  .ph-ghost[disabled] { opacity: .38; cursor: not-allowed; }
+  .ph-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ph-row2 .ph-ghost { margin-top: 8px; }
+  .ph-note { margin: 12px 0 0; font-size: 11.5px; line-height: 1.6; color: rgba(242,238,230,0.55); }
+  .ph-msg { margin: 10px 0 0; padding: 10px 12px; border-left: 2px solid #C9A96B; background: #15171B; font-size: 12.5px; line-height: 1.6; color: #EDE6D8; }
+  .ph-msg.err { border-left-color: #D98A6B; }
+
+  .ph-stage { position: relative; width: 100%; overflow: hidden; background: #111316; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+  .ph-stage img { display: block; width: 100%; height: auto; }
+  .ph-stage .ps-after { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--cut, 50%)); }
+  .ph-stage .ps-after img { width: 100%; height: 100%; object-fit: cover; transition: filter .45s ease; }
+  .ph-stage.night .ps-after img { filter: brightness(.62) saturate(.92) sepia(.16); }
+  .ph-stage .ps-glow { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .45s ease;
+                       background: radial-gradient(60% 45% at 50% 12%, rgba(255,196,120,0.34), transparent 70%), linear-gradient(rgba(255,170,90,0.08), rgba(20,14,40,0.18)); mix-blend-mode: screen; }
+  .ph-stage.night .ps-glow { opacity: 1; }
+  .ph-stage .ps-line { position: absolute; top: 0; bottom: 0; left: var(--cut, 50%); width: 2px; margin-left: -1px; background: #C9A96B; pointer-events: none; }
+  .ph-stage .ps-knob { position: absolute; top: 50%; left: var(--cut, 50%); width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; background: #C9A96B; color: #0B0C0E;
+                       display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; pointer-events: none; box-shadow: 0 6px 18px rgba(0,0,0,0.45); }
+  .ph-stage .ps-tag { position: absolute; top: 8px; padding: 4px 8px; background: rgba(11,12,14,0.74); font-size: 11px; font-weight: 800; letter-spacing: .02em; pointer-events: none; }
+  .ph-stage .ps-tag.l { left: 8px; } .ph-stage .ps-tag.r { right: 8px; color: #E6CFA1; }
+  .ph-stage input[type=range] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+  .ph-stage.loading::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 20%, rgba(201,169,107,0.22) 50%, transparent 80%); background-size: 220% 100%; animation: phShim 1.6s linear infinite; }
+  @keyframes phShim { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+  .ph-prog { margin: 12px 0 0; display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; }
+  .ph-prog em { font-style: normal; color: #C9A96B; }
+  .ph-bar { height: 2px; margin-top: 8px; background: rgba(255,255,255,0.08); overflow: hidden; }
+  .ph-bar i { display: block; height: 100%; width: 0; background: #C9A96B; transition: width .5s ease; }
+  .ph-dn { display: inline-flex; margin-top: 10px; border: 1px solid rgba(255,255,255,0.14); }
+  .ph-dn button { padding: 8px 14px; border: 0; background: transparent; color: #F2EEE6; font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .ph-dn button[aria-pressed="true"] { background: rgba(201,169,107,0.16); color: #E6CFA1; }
+  .ph-dnl { margin-left: 8px; font-size: 11.5px; color: rgba(242,238,230,0.6); }
+  .ph-spec { margin: 14px 0 0; padding: 12px; border: 1px solid rgba(255,255,255,0.08); background: #111316; font-size: 12.5px; line-height: 1.65; }
+  .ph-spec b { display: block; margin-bottom: 4px; font-size: 13px; color: #E6CFA1; }
+  .ph-badge { display: inline-block; margin-left: 6px; padding: 2px 6px; border: 1px solid rgba(201,169,107,0.5); font-size: 10.5px; font-weight: 800; color: #C9A96B; vertical-align: 2px; }
+  @media (min-width: 900px) { .ph-in { max-width: 760px; padding-top: 24px; } .ph-h { font-size: 30px; } }
 </style>
 </head>
 <body>
@@ -4136,7 +4223,10 @@
     <div class="intro-body">
       <h1 class="intro-title"><b>Miri</b> 보는 순간,<br><b>Miri</b> 견적까지.</h1>
       <p class="intro-sub">우리 집 공간의 자재와 인테리어 소품까지 실제 카탈로그 인기 품번에서 고르면 시안과 견적이 동시에 바뀝니다.</p>
-      <button type="button" class="intro-cta" id="introCta">우리집 Miri 보기 <span>→</span></button>
+      <div class="intro-tracks">
+        <button type="button" class="intro-track gold" id="introPhoto"><span class="it-n">01</span><span class="it-b"><b>사진 한 장으로 인테리어 해보기</b><i>지금 집 사진을 올리면 AI가 컨셉대로 바꿔 보여 줘요</i></span><i class="it-go">→</i></button>
+        <button type="button" class="intro-track" id="introCta"><span class="it-n">02</span><span class="it-b"><b>우리집 주소로 인테리어 해보기</b><i>단지명·주소를 찾으면 그 집 평형·구조로 바로 열려요</i></span><i class="it-go">→</i></button>
+      </div>
     </div>
     <div class="intro-foot">LX하우시스 · 동화자연마루 · 구정마루 · 이건마루 · 현대L&amp;C 보닥 · LX 베니프 · 영림 · KCC신한 · 다온타일 · 대명세라믹스 · 대림바스</div>
   </div>
@@ -4164,6 +4254,100 @@
         </div>
       </div>
     </div>
+  </div>
+</div>
+<!-- ───────── STEP 01 · 사진 한 장으로 인테리어 해보기 (AI 시안) ───────── -->
+<div class="ph" id="photoAi" hidden role="dialog" aria-modal="true" aria-labelledby="phTitle">
+  <div class="ph-in">
+    <div class="ph-top">
+      <button type="button" id="phBack" aria-label="뒤로">←</button>
+      <span class="ph-kick" id="phKick">STEP 01 · 사진 한 장</span>
+      <button type="button" id="phClose" aria-label="닫기">✕</button>
+    </div>
+
+    <!-- ① 사진 고르기 -->
+    <section id="phForm">
+      <h2 class="ph-h" id="phTitle">우리 집 사진 한 장으로<br><b>인테리어 해보기</b></h2>
+      <p class="ph-sub">지금 집 사진을 올리면 구조는 그대로 두고 벽지·바닥·문·조명만 고른 컨셉으로 바꿔 보여 드려요.</p>
+      <input type="file" id="phFile" accept="image/*" hidden>
+      <button type="button" class="ph-drop" id="phDrop" aria-label="집 사진 한 장 올리기">
+        <span class="pd-ic" aria-hidden="true">📷</span>
+        <span class="pd-b">집 사진 한 장 올리기</span>
+        <span class="pd-i">카메라로 찍거나 앨범에서 고르기 · 1장</span>
+      </button>
+      <details class="ph-guide">
+        <summary>📷 잘 나오는 사진 찍는 법</summary>
+        <ul>
+          <li>낮 시간대, 실내 조명을 모두 켜고</li>
+          <li>방 모서리에서 넓은 화각으로 방 전체가 들어오게</li>
+          <li>서서 정면으로, 흔들림 없이</li>
+          <li>사람·잡동사니·빨래는 치우고</li>
+          <li>지금 벽지·바닥·문이 잘 보이게</li>
+        </ul>
+        <p class="ph-note" style="margin:0;padding:0 12px 12px">밤 사진, 너무 가까운 사진, 벽 일부만 나온 사진은 결과가 어색할 수 있어요.</p>
+      </details>
+
+      <span class="ph-lab">평형</span>
+      <div class="ph-chips" id="phTypes"></div>
+      <span class="ph-lab">사진 속 공간</span>
+      <div class="ph-chips" id="phSpaces"></div>
+      <span class="ph-lab">바꿔 볼 컨셉</span>
+      <div class="ph-chips" id="phConcepts"></div>
+
+      <button type="button" class="ph-cta" id="phGo" disabled>이 사진으로 우리 집 미리 보기</button>
+      <button type="button" class="ph-ghost" id="phStd">사진 없이 표준 실사로 바로 보기</button>
+      <p class="ph-msg err" id="phFormMsg" hidden></p>
+      <p class="ph-note">분위기 참고용 시안 · 확정 품번 기준 시공 · 모든 금액은 부가세(VAT 10%) 포함<br>사진은 시안을 만드는 데만 쓰고 저장하지 않아요.</p>
+    </section>
+
+    <!-- ② 만드는 중 / 결과 / 연결 전 -->
+    <section id="phOut" hidden>
+      <h2 class="ph-h" id="phOutH">시안을 만들고 있어요</h2>
+      <p class="ph-sub" id="phOutSub"></p>
+      <div class="ph-stage" id="phStage">
+        <img id="phBefore" alt="올린 집 사진 (전)">
+        <div class="ps-after" id="phAfterWrap" hidden><img id="phAfter" alt="AI 시안 (후)"><div class="ps-glow"></div></div>
+        <div class="ps-line" id="phLine" hidden></div>
+        <div class="ps-knob" id="phKnob" hidden aria-hidden="true">⟷</div>
+        <span class="ps-tag l" id="phTagL">지금 우리 집</span>
+        <span class="ps-tag r" id="phTagR" hidden>AI 시안</span>
+        <input type="range" id="phCut" min="0" max="100" value="50" aria-label="전후 비교 슬라이더" hidden>
+      </div>
+
+      <div id="phRun">
+        <div class="ph-prog"><span id="phRunTx">사진 구조 읽는 중</span><em id="phRunSec">0초</em></div>
+        <div class="ph-bar"><i id="phRunBar"></i></div>
+        <button type="button" class="ph-ghost" id="phRunStd" hidden>기다리는 동안 표준 실사 먼저 보기</button>
+      </div>
+
+      <div id="phRes" hidden>
+        <div>
+          <span class="ph-dn" role="group" aria-label="낮 밤 보기">
+            <button type="button" id="phDay" aria-pressed="true">☀️ 낮</button>
+            <button type="button" id="phNight" aria-pressed="false">🌙 밤</button>
+          </span>
+          <span class="ph-dnl" id="phDnLab">낮 · 실제 사진 기준</span>
+        </div>
+        <div class="ph-spec" id="phSpec"></div>
+        <p class="ph-msg" id="phResMsg" hidden></p>
+        <button type="button" class="ph-cta" id="phQuote">이 컨셉으로 견적 보기</button>
+        <div class="ph-row2">
+          <button type="button" class="ph-ghost" id="phOther">다른 컨셉으로</button>
+          <button type="button" class="ph-ghost" id="phSave">시안 저장</button>
+        </div>
+        <button type="button" class="ph-ghost" id="phNightGen" hidden>진짜 밤 조명 컷 만들기</button>
+      </div>
+
+      <div id="phErr" hidden>
+        <p class="ph-msg err" id="phErrTx"></p>
+        <div class="ph-row2">
+          <button type="button" class="ph-ghost" id="phRetry">다시 시도</button>
+          <button type="button" class="ph-ghost" id="phErrStd">표준 실사로 보기</button>
+        </div>
+        <button type="button" class="ph-ghost" id="phNewPhoto">다른 사진 고르기</button>
+      </div>
+      <p class="ph-note">분위기 참고용 시안 · 확정 품번 기준 시공 · 모든 금액은 부가세(VAT 10%) 포함</p>
+    </section>
   </div>
 </div>
 <!-- ───────── 평형 선택 (Step 2 · Miri 보기 →) ───────── -->
@@ -12810,6 +12994,8 @@
     pickMode = '';
   }
   window.miriOpenPick = openPick;
+  /* 사진 AI 시안(STEP 01)에서 고른 컨셉·평형으로 표준 실사 컨피규레이터를 연다 */
+  window.miriApplyConcept = function (id, type) { closePick(); applyConcept(id, type); };
 
   /* ═══════════ 대형평수 + 하이엔드 인테리어 컨시어지 ═══════════ */
   var HEEL_SCALE = {
@@ -17351,6 +17537,372 @@
   window.addEventListener('resize', sync);
   build();
   setTimeout(sync, 60);
+})();
+</script>
+<script>
+/* ═══════════ STEP 01 · 사진 한 장 → AI 인테리어 시안 ═══════════
+   고객 집 사진 1장 + 컨셉 레퍼런스 컷을 /api/miri-render (서버리스, Gemini 이미지 모델)로 보내
+   구조는 그대로, 마감 질감·조명만 바꾼 시안을 받아 전/후 슬라이더로 보여 준다.
+   서버가 없거나 키가 없으면(정적 호스팅·file://) 가짜 결과 없이 'AI 변환 연결 전'으로 표시하고
+   같은 컨셉의 표준 실사를 참고로 나란히 보여 준다.
+   STEP 02(우리집 주소 검색)는 첫 화면 두 번째 버튼 → 평형 선택 + 우리집 검색 시트로 이어진다. */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var root = $('photoAi');
+  if (!root) return;
+
+  var ENDPOINT = window.MIRI_AI_ENDPOINT || 'api/miri-render';
+  var FREE_PER_DAY = 2;          // 비로그인 하루 생성 횟수 (카카오 로그인 연결 전 임시)
+  var SOFT_WAIT = 10;            // 이 초가 지나면 '표준 실사 먼저 보기'를 띄운다
+  var HARD_WAIT = 60;            // 이 초가 지나면 끊고 다시 시도를 안내한다
+
+  var TYPES = [['p10', '18평'], ['p20', '25평'], ['p30', '34평'], ['p40', '45평'], ['p50', '54평']];
+  var SPACES = [['living', '거실'], ['kitchen', '주방'], ['bath', '욕실'], ['master', '안방'], ['room', '방'], ['entry', '현관']];
+  var CONCEPTS = [
+    { id: 'japandi', n: '젠', d: '아이보리 회벽 벽지 · 웜 브리즈 마루 · 허니 오크 도어 · 따뜻한 간접조명' },
+    { id: 'hotel', n: '호텔', d: '그레이지 벽지 · 스톤 마루 · 세로 원목 루버 아트월 · 다크 월넛 도어' },
+    { id: 'white', n: '화이트', d: '퓨어화이트 실크벽지 · 이모션 블랑 마루 · 화이트 도어 · 화이트 상판' },
+    { id: 'value', n: '실속형', d: '마티스 벽지 · 모로칸 타일마루 · 화이트 도어 · 평탄 다운라이트' },
+    { id: 'rental', n: '전월세 가성비', d: '화이트 실크벽지 · 바닥 장판 · 욕실 도기류 · 싱크볼만 교체' }
+  ];
+  /* 컨셉 × 공간 레퍼런스 컷 — 질감·색만 참고시키는 두 번째 이미지 (구도는 따라 하지 않게 프롬프트로 막는다) */
+  var REF = {
+    japandi: { living: 'images/concept-japandi-living.webp', kitchen: 'images/concept-japandi-kitchen.webp', bath: 'images/concept-japandi-bath.webp', entry: 'images/concept-japandi-entry.webp' },
+    hotel:   { living: 'images/concept-hotel-living.webp', kitchen: 'images/concept-hotel-living.webp', bath: 'images/concept-hotel-bath.webp', entry: 'images/concept-hotel-entry.webp' },
+    white:   { living: 'images/concept-warm-living.webp', kitchen: 'images/concept-white-kitchen.webp', bath: 'images/concept-white-bath.webp', entry: 'images/concept-white-entry.webp' },
+    value:   { living: 'images/concept-modern-living.webp', kitchen: 'images/concept-value-kitchen.webp', bath: 'images/concept-value-bath.webp', entry: 'images/concept-value-entry.webp' },
+    rental:  { living: 'images/rental-living.webp', kitchen: 'images/rental-living.webp', bath: 'images/rental-living.webp', entry: 'images/rental-living.webp' }
+  };
+  function refOf(c, s) { var r = REF[c] || REF.value; return r[s] || r.living; }
+  function srcOf(p) { var e = window.MIRI_EMBED; return (e && e[p]) || p; }
+
+  var st = { type: 'p30', space: 'living', concept: 'japandi', photo: null, photoUrl: '', after: '', night: false, busy: false, token: 0 };
+
+  /* ── 칩 ── */
+  function chips(box, list, key, label) {
+    box.innerHTML = list.map(function (x) {
+      var id = x.id || x[0], n = x.n || x[1];
+      return '<button type="button" class="ph-chip" data-v="' + id + '" aria-pressed="' + (st[key] === id) + '">' + n + '</button>';
+    }).join('');
+    box.onclick = function (e) {
+      var b = e.target.closest('.ph-chip'); if (!b) return;
+      st[key] = b.getAttribute('data-v');
+      Array.prototype.forEach.call(box.children, function (c) { c.setAttribute('aria-pressed', String(c === b)); });
+    };
+    if (label) box.setAttribute('aria-label', label);
+  }
+  function syncChips() {
+    chips($('phTypes'), TYPES, 'type', '평형');
+    chips($('phSpaces'), SPACES, 'space', '공간');
+    chips($('phConcepts'), CONCEPTS, 'concept', '컨셉');
+  }
+
+  /* ── 열기 / 닫기 ── */
+  var lastFocus = null;
+  function open() {
+    lastFocus = document.activeElement;
+    try { var tv = localStorage.getItem('cfg2_type'); if (tv && /^p[1-5]0$/.test(tv)) st.type = tv; } catch (e) {}
+    syncChips();
+    showForm();
+    root.hidden = false;
+    document.body.classList.add('ph-open');
+    requestAnimationFrame(function () { root.classList.add('on'); });
+    setTimeout(function () { $('phDrop').focus(); }, 60);
+  }
+  function close() {
+    st.token++; st.busy = false;
+    root.classList.remove('on');
+    document.body.classList.remove('ph-open');
+    setTimeout(function () { root.hidden = true; }, 320);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  window.miriOpenPhoto = open;
+
+  function showForm() {
+    st.token++; st.busy = false;
+    $('phForm').hidden = false; $('phOut').hidden = true;
+    $('phKick').textContent = 'STEP 01 · 사진 한 장';
+    $('phFormMsg').hidden = true;
+    $('phGo').disabled = !st.photo;
+    root.scrollTop = 0;
+  }
+
+  /* ── 사진 읽기: 긴 변 1600px JPEG로 줄인다 (HEIC는 브라우저가 못 읽으면 안내) ── */
+  function loadImage(src) {
+    return new Promise(function (ok, no) {
+      var im = new Image(); im.decoding = 'async';
+      im.onload = function () { ok(im); }; im.onerror = no; im.src = src;
+    });
+  }
+  function toJpeg(im, maxSide, q) {
+    var w = im.naturalWidth, h = im.naturalHeight, k = Math.min(1, maxSide / Math.max(w, h));
+    var c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
+    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    var url = c.toDataURL('image/jpeg', q);
+    return { url: url, data: url.split(',')[1], mime: 'image/jpeg', w: c.width, h: c.height };
+  }
+  function pickFile(f) {
+    if (!f) return;
+    var msg = $('phFormMsg'); msg.hidden = true;
+    if (!/^image\//.test(f.type) && !/\.(heic|heif)$/i.test(f.name)) { msg.textContent = '사진 파일만 올릴 수 있어요.'; msg.hidden = false; return; }
+    if (f.size > 25 * 1024 * 1024) { msg.textContent = '사진이 너무 커요(25MB 초과). 다른 사진을 골라 주세요.'; msg.hidden = false; return; }
+    var u = URL.createObjectURL(f);
+    loadImage(u).then(function (im) {
+      URL.revokeObjectURL(u);
+      if (im.naturalWidth < 400 || im.naturalHeight < 300) { msg.textContent = '사진이 너무 작아요. 방 전체가 나온 큰 사진을 올려 주세요.'; msg.hidden = false; return; }
+      st.photo = toJpeg(im, 1600, 0.88);
+      st.after = '';
+      var d = $('phDrop');
+      d.innerHTML = '<img alt="올린 집 사진" src="' + st.photo.url + '"><span class="pd-chg">사진 바꾸기</span>';
+      $('phGo').disabled = false;
+    }).catch(function () {
+      URL.revokeObjectURL(u);
+      msg.textContent = '이 사진 형식은 열 수 없어요(HEIC 등). 폰 설정에서 "호환성 우선"으로 찍거나 JPG로 올려 주세요.'; msg.hidden = false;
+    });
+  }
+  $('phDrop').addEventListener('click', function () { $('phFile').click(); });
+  $('phFile').addEventListener('change', function () { pickFile(this.files && this.files[0]); this.value = ''; });
+  ['dragover', 'dragenter'].forEach(function (ev) { $('phDrop').addEventListener(ev, function (e) { e.preventDefault(); this.classList.add('drag'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { $('phDrop').addEventListener(ev, function (e) { e.preventDefault(); this.classList.remove('drag'); }); });
+  $('phDrop').addEventListener('drop', function (e) { pickFile(e.dataTransfer && e.dataTransfer.files[0]); });
+
+  /* ── 전/후 슬라이더 ── */
+  function setCut(v) { $('phStage').style.setProperty('--cut', v + '%'); }
+  $('phCut').addEventListener('input', function () { setCut(this.value); });
+  function stageCompare(afterSrc, tagR) {
+    $('phAfter').src = afterSrc;
+    $('phAfterWrap').hidden = false; $('phLine').hidden = false; $('phKnob').hidden = false; $('phCut').hidden = false;
+    $('phTagR').hidden = false; $('phTagR').textContent = tagR;
+    $('phCut').value = 50; setCut(50);
+  }
+  function stageBefore() {
+    $('phBefore').src = st.photo.url;
+    ['phAfterWrap', 'phLine', 'phKnob', 'phCut', 'phTagR'].forEach(function (id) { $(id).hidden = true; });
+    setNight(false);
+  }
+
+  /* ── 낮 / 밤 — AI 밤 컷이 없으면 조명 톤으로만 보여 주고 그렇게 표시한다 ── */
+  var nightCut = '';
+  function setNight(on) {
+    st.night = on;
+    $('phDay').setAttribute('aria-pressed', String(!on));
+    $('phNight').setAttribute('aria-pressed', String(on));
+    var useCut = on && nightCut;
+    if (st.after) $('phAfter').src = useCut ? nightCut : st.after;
+    $('phStage').classList.toggle('night', on && !useCut);
+    $('phDnLab').textContent = on ? (useCut ? '밤 · AI 조명 컷' : '밤 · 조명 톤') : '낮 · 실제 사진 기준';
+  }
+  $('phDay').addEventListener('click', function () { setNight(false); });
+  $('phNight').addEventListener('click', function () { setNight(true); });
+
+  /* ── 구조 검사 — 결과의 윤곽선이 원본과 너무 다르면(벽·창이 바뀐 결과) 보여 주지 않는다 ── */
+  function edges(im, W, H) {
+    var c = document.createElement('canvas'); c.width = W; c.height = H;
+    var g = c.getContext('2d'); g.drawImage(im, 0, 0, W, H);
+    var d = g.getImageData(0, 0, W, H).data, L = new Float32Array(W * H), E = new Float32Array(W * H), i, x, y;
+    for (i = 0; i < W * H; i++) L[i] = d[i * 4] * 0.299 + d[i * 4 + 1] * 0.587 + d[i * 4 + 2] * 0.114;
+    for (y = 1; y < H - 1; y++) for (x = 1; x < W - 1; x++) {
+      i = y * W + x;
+      var gx = L[i + 1] - L[i - 1], gy = L[i + W] - L[i - W];
+      E[i] = Math.sqrt(gx * gx + gy * gy);
+    }
+    return E;
+  }
+  function structureScore(a, b) {
+    var W = 96, H = Math.max(48, Math.round(96 * a.naturalHeight / a.naturalWidth));
+    var A = edges(a, W, H), B = edges(b, W, H), n = A.length, ma = 0, mb = 0, i;
+    for (i = 0; i < n; i++) { ma += A[i]; mb += B[i]; }
+    ma /= n; mb /= n;
+    var sab = 0, saa = 0, sbb = 0;
+    for (i = 0; i < n; i++) { var p = A[i] - ma, q = B[i] - mb; sab += p * q; saa += p * p; sbb += q * q; }
+    return saa && sbb ? sab / Math.sqrt(saa * sbb) : 0;
+  }
+  window.miriStructureScore = structureScore;
+  var STRUCT_MIN = 0.3;
+
+  /* ── 비로그인 하루 횟수 ── */
+  function usedToday() {
+    try { var u = JSON.parse(localStorage.getItem('miri.photoAi') || '{}'); return u.d === new Date().toDateString() ? (u.n || 0) : 0; } catch (e) { return 0; }
+  }
+  function addUse() {
+    try { localStorage.setItem('miri.photoAi', JSON.stringify({ d: new Date().toDateString(), n: usedToday() + 1 })); } catch (e) {}
+  }
+
+  /* ── 레퍼런스 컷 → 768px JPEG (실패하면 레퍼런스 없이 보낸다) ── */
+  function refPayload() {
+    return loadImage(srcOf(refOf(st.concept, st.space))).then(function (im) {
+      try { var j = toJpeg(im, 768, 0.82); return { mime: j.mime, data: j.data }; } catch (e) { return null; }
+    }).catch(function () { return null; });
+  }
+
+  function conceptOf(id) { for (var i = 0; i < CONCEPTS.length; i++) if (CONCEPTS[i].id === id) return CONCEPTS[i]; return CONCEPTS[0]; }
+  function spaceName(id) { for (var i = 0; i < SPACES.length; i++) if (SPACES[i][0] === id) return SPACES[i][1]; return ''; }
+  function typeName(id) { for (var i = 0; i < TYPES.length; i++) if (TYPES[i][0] === id) return TYPES[i][1]; return ''; }
+
+  /* ── 진행 표시 ── */
+  var tick = null;
+  function runUI(on) {
+    clearInterval(tick);
+    $('phRun').hidden = !on; $('phStage').classList.toggle('loading', on);
+    if (!on) return;
+    var t0 = Date.now(), steps = ['사진 구조 읽는 중', '벽·바닥 면 나누는 중', '자재 질감 입히는 중', '조명 톤 맞추는 중', '마무리 보정 중'];
+    $('phRunStd').hidden = true; $('phRunBar').style.width = '4%';
+    tick = setInterval(function () {
+      var s = Math.floor((Date.now() - t0) / 1000);
+      $('phRunSec').textContent = s + '초';
+      $('phRunTx').textContent = steps[Math.min(steps.length - 1, Math.floor(s / 4))];
+      $('phRunBar').style.width = Math.min(94, 4 + s * 4) + '%';
+      if (s >= SOFT_WAIT) $('phRunStd').hidden = false;
+    }, 500);
+  }
+
+  function showOut(h, sub) {
+    $('phForm').hidden = true; $('phOut').hidden = false;
+    $('phOutH').textContent = h; $('phOutSub').textContent = sub || '';
+    $('phRes').hidden = true; $('phErr').hidden = true; $('phResMsg').hidden = true;
+    root.scrollTop = 0;
+  }
+  function showErr(text) {
+    runUI(false);
+    $('phOutH').textContent = '시안을 만들지 못했어요';
+    $('phErrTx').textContent = text;
+    $('phErr').hidden = false;
+  }
+  function specHTML(c, extra) {
+    return '<b>' + c.n + ' 컨셉' + (extra || '') + '</b>' + c.d +
+      '<br><span style="color:rgba(242,238,230,0.55)">브랜드·라인명·품번은 견적서에서 확정됩니다.</span>';
+  }
+
+  /* 서버가 없거나 키가 없을 때 — 가짜 AI 결과 없이 표준 실사를 참고로 나란히 */
+  function showOffline(why) {
+    runUI(false);
+    var c = conceptOf(st.concept);
+    $('phKick').textContent = 'STEP 01 · AI 변환 연결 전';
+    $('phOutH').textContent = 'AI 변환 연결 전이에요';
+    $('phOutSub').textContent = '지금은 내 사진을 바꾼 시안 대신, 같은 컨셉의 표준 실사를 옆에 두고 비교해 볼 수 있어요.';
+    stageCompare(srcOf(refOf(st.concept, st.space)), '표준 실사 · 참고');
+    st.after = ''; nightCut = '';
+    $('phSpec').innerHTML = specHTML(c, '<span class="ph-badge">AI 연결 전</span>');
+    $('phResMsg').textContent = why + ' 표준 실사는 같은 구도가 아니라 분위기 참고용이에요.';
+    $('phResMsg').hidden = false;
+    $('phNightGen').hidden = true; $('phSave').disabled = true;
+    $('phRes').hidden = false;
+  }
+
+  function post(payload, token) {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var t = setTimeout(function () { if (ctl) ctl.abort(); }, HARD_WAIT * 1000);
+    return fetch(ENDPOINT, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload), signal: ctl ? ctl.signal : undefined
+    }).then(function (r) {
+      clearTimeout(t);
+      return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; });
+    }, function (e) {
+      clearTimeout(t);
+      return { status: 0, j: { error: e && e.name === 'AbortError' ? 'TIMEOUT' : 'NETWORK' } };
+    }).then(function (x) { if (token !== st.token) throw new Error('stale'); return x; });
+  }
+
+  function generate() {
+    if (!st.photo || st.busy) return;
+    if (usedToday() >= FREE_PER_DAY) {
+      var m = $('phFormMsg');
+      m.textContent = '오늘 무료 시안 ' + FREE_PER_DAY + '회를 모두 썼어요. 카카오 로그인 후 더 만들 수 있어요(로그인은 상용 버전에서 연결).';
+      m.hidden = false; return;
+    }
+    var token = ++st.token; st.busy = true; nightCut = ''; st.after = '';
+    var c = conceptOf(st.concept);
+    showOut('시안을 만들고 있어요', typeName(st.type) + ' · ' + spaceName(st.space) + ' · ' + c.n + ' 컨셉 — 구조는 그대로, 마감만 바꿔요. 보통 10~30초 걸려요.');
+    $('phKick').textContent = 'STEP 01 · AI 시안';
+    stageBefore();
+    runUI(true);
+    if (location.protocol === 'file:' && !window.MIRI_AI_ENDPOINT) { st.busy = false; showOffline('이 화면은 파일로 열려 있어 AI 서버에 연결할 수 없어요.'); return; }
+    refPayload().then(function (ref) {
+      return post({ mode: 'swap', image: { mime: st.photo.mime, data: st.photo.data }, ref: ref, concept: st.concept, space: st.space, type: st.type }, token);
+    }).then(function (x) {
+      st.busy = false;
+      if (x.status === 404 || x.status === 405 || x.j.error === 'NO_KEY' || x.j.error === 'NETWORK' || (!x.j.error && !x.j.image)) {
+        return showOffline(x.j.error === 'NO_KEY' ? '서버에 AI 키가 아직 연결되지 않았어요.' : 'AI 서버에 연결할 수 없어요.');
+      }
+      if (!x.j.image) {
+        var map = { TIMEOUT: 'AI 응답이 늦어지고 있어요. 잠시 후 다시 시도해 주세요.', BUSY: '지금 요청이 많아요. 잠시 후 다시 시도해 주세요.', BLOCKED: '이 사진은 변환할 수 없어요. 사람이 나오지 않은 집 사진으로 다시 시도해 주세요.', BODY: '사진 용량이 너무 커요. 다른 사진으로 시도해 주세요.', IMAGE: '사진 형식을 읽지 못했어요. JPG로 다시 올려 주세요.' };
+        return showErr(map[x.j.error] || x.j.message || 'AI 변환에 실패했어요. 다시 시도해 주세요.');
+      }
+      return loadImage(x.j.image).then(function (im) {
+        if (token !== st.token) return;
+        var score = 1;
+        try { score = structureScore($('phBefore'), im); } catch (e) {}
+        if (score < STRUCT_MIN) return showErr('AI가 방 구조(벽·창·문 위치)까지 바꿔 버려서 결과를 버렸어요. 다시 시도하거나 방 전체가 나온 사진으로 바꿔 주세요.');
+        addUse();
+        st.after = x.j.image;
+        runUI(false);
+        $('phOutH').textContent = '우리 집, 이렇게 바뀌어요';
+        $('phOutSub').textContent = '가운데 선을 좌우로 밀어 전/후를 비교해 보세요.';
+        stageCompare(st.after, 'AI 시안 · ' + c.n);
+        $('phSpec').innerHTML = specHTML(c);
+        $('phNightGen').hidden = false; $('phNightGen').disabled = false; $('phSave').disabled = false;
+        $('phRes').hidden = false;
+      });
+    }).catch(function (e) {
+      if (e && e.message === 'stale') return;
+      st.busy = false; showErr('AI 변환 중 문제가 생겼어요. 다시 시도해 주세요.');
+    });
+  }
+
+  function genNight() {
+    if (!st.after || st.busy) return;
+    var token = ++st.token; st.busy = true;
+    var b = $('phNightGen'); b.disabled = true; b.textContent = '밤 조명 컷 만드는 중…';
+    var p = st.after.match(/^data:([^;]+);base64,(.*)$/);
+    post({ mode: 'night', image: { mime: p ? p[1] : 'image/png', data: p ? p[2] : '' } }, token).then(function (x) {
+      st.busy = false;
+      if (x.j.image) {
+        nightCut = x.j.image; setNight(true);
+        b.textContent = '밤 조명 컷 완성'; return;
+      }
+      b.disabled = false; b.textContent = '진짜 밤 조명 컷 만들기';
+      $('phResMsg').textContent = '밤 컷을 만들지 못했어요. 지금은 조명 톤으로 보여 드려요.'; $('phResMsg').hidden = false;
+      setNight(true);
+    }).catch(function () { st.busy = false; b.disabled = false; b.textContent = '진짜 밤 조명 컷 만들기'; });
+  }
+
+  /* 표준 실사 = 기존 컨피규레이터를 이 컨셉·평형으로 연다 */
+  function openStandard() {
+    var c = st.concept, t = st.type;
+    close();
+    if (typeof window.miriApplyConcept === 'function') window.miriApplyConcept(c, t);
+    else if (typeof window.miriOpenPick === 'function') window.miriOpenPick();
+  }
+
+  $('phGo').addEventListener('click', generate);
+  $('phRetry').addEventListener('click', generate);
+  $('phStd').addEventListener('click', function () { close(); if (window.miriOpenPick) window.miriOpenPick(); });
+  $('phRunStd').addEventListener('click', openStandard);
+  $('phErrStd').addEventListener('click', openStandard);
+  $('phQuote').addEventListener('click', openStandard);
+  $('phOther').addEventListener('click', showForm);
+  $('phNewPhoto').addEventListener('click', function () { showForm(); $('phFile').click(); });
+  $('phNightGen').addEventListener('click', genNight);
+  $('phSave').addEventListener('click', function () {
+    var src = st.night && nightCut ? nightCut : st.after; if (!src) return;
+    var a = document.createElement('a'); a.href = src;
+    a.download = typeName(st.type).replace('평', '') + '-' + st.concept + '-' + st.space + '-' + (st.night && nightCut ? 'night' : 'day') + '.png';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  $('phClose').addEventListener('click', close);
+  $('phBack').addEventListener('click', function () { if (!$('phOut').hidden) showForm(); else close(); });
+  document.addEventListener('keydown', function (e) { if (root.hidden) return; if (e.key === 'Escape') { e.stopPropagation(); close(); } else if (e.key === 'Enter') e.stopPropagation(); }, true);
+
+  /* ── 첫 화면 두 트랙 ── */
+  var b1 = $('introPhoto');
+  if (b1) b1.addEventListener('click', open);
+  /* 02 우리집 주소 — 기존 '우리집 Miri 보기'(평형 선택) 다음에 우리집 검색 시트를 바로 연다 */
+  var b2 = $('introCta');
+  if (b2) b2.addEventListener('click', function () {
+    setTimeout(function () { var ab = $('addrBtn'); if (ab && !$('pickStep').hidden) ab.click(); }, 80);
+  });
 })();
 </script>
 </body>
