@@ -1,7 +1,10 @@
 import asyncio, json, sys, io
 from playwright.async_api import async_playwright
 from PIL import Image, ImageChops
-URL='file:///home/claude/work/preview-house-configurator/index.html'
+import os, pathlib
+# 사용법: python3 tools/audit.py <단지번호 1~5>  → qa/audit_r<번호>.json
+URL=pathlib.Path('index.html').resolve().as_uri()
+CHROME=os.environ.get('CHROME_PATH')
 def diff(a,b):
     import numpy as np
     A=np.asarray(Image.open(io.BytesIO(a)).convert('RGB').resize((466,418)),dtype=np.int16); B=np.asarray(Image.open(io.BytesIO(b)).convert('RGB').resize((466,418)),dtype=np.int16)
@@ -10,7 +13,7 @@ def diff(a,b):
 async def run(idx):
     out=[]
     async with async_playwright() as p:
-        b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--allow-file-access-from-files'])
+        b=await p.chromium.launch(**({'executable_path':CHROME} if CHROME else {}),args=['--allow-file-access-from-files'])
         pg=await b.new_page(viewport={'width':1400,'height':900})
         errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)))
         await pg.goto(URL); await pg.wait_for_timeout(1200)
@@ -46,5 +49,5 @@ async def run(idx):
         await b.close()
     return out
 idx=int(sys.argv[1])
-r=asyncio.run(run(idx)); json.dump(r,open(f'/home/claude/audit/r{idx}.json','w'),ensure_ascii=False)
+r=asyncio.run(run(idx)); json.dump(r,open(f'qa/audit_r{idx}.json','w'),ensure_ascii=False)
 print(idx,len(r))
