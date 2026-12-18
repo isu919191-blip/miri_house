@@ -72,7 +72,8 @@
     width: 100%; height: 100%;
     object-fit: contain; object-position: center center;
     transform: scale(var(--fit, 1)); transform-origin: 50% 50%;
-    will-change: transform;
+    /* will-change: transform 을 두지 않는다 — 두면 브라우저가 사진을 판 크기로 한 번 그린 뒤
+       그 그림을 --fit 배율만큼 다시 늘려 사진이 흐려진다(2026-12-18 확인). 없으면 원본에서 바로 그린다. */
     opacity: 0;
     transition: opacity 0.42s ease, transform 0.48s cubic-bezier(.22,1,.36,1);
   }
@@ -3462,7 +3463,6 @@
     position: absolute; left: 0; right: 0; top: 0; bottom: 56px;
     transform-origin: 50% 50%;
     transition: transform 0.52s cubic-bezier(.22,1,.36,1);
-    will-change: transform;
   }
   .v84img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
   body.night .v84 .nightfx { opacity: 1; }
@@ -7964,9 +7964,43 @@
     var o = DATA[cat] && DATA[cat][val];
     return (o && o.bd) ? o.bd : '';
   }
+  /* ── 2026 트렌드 정리 — 카테고리마다 5개 안팎만 고객 화면에 보인다 (2026-12-18) ──
+     기준: 스톤·대형 규격 바닥, 웜화이트·그레이지 회벽, 600×1200 대형 포세린, 무광, 저채도 오크,
+     라인·월워시 조명, 플루티드·히든레일 중문, 세라믹 상판. 기본값·컨셉 5종이 쓰는 품번은 모두 남겼다.
+     데이터·사진은 지우지 않았다 — 시공팀 발주 인기 품번(docs/발주_인기품번_요청양식.md)이 오면 이 표만 바꾼다. */
+  var PICK_TREND = {
+    wall: ['2020-1', '2020-2', 'PR028-01', '82576-01', '82538-01'],
+    floor: ['MERS', 'MEWB', 'JG2012', 'JG2006', 'MOROCCAN', 'GJBOOK'],
+    filmSpec: ['S245', 'S208', 'SM001', 'PW974', 'PWE1502-2'],
+    bathTile: ['612541', '612542', '612551', 'ETN-612513', '66541'],
+    door: ['cream', 'greige', 'white', 'woodOak', 'woodWalnut'],
+    counter: ['acrylic', 'estone', 'esDark', 'ceramic', 'ceramicCala'],
+    kwall: ['porcelain', 'tile1200', 'panel', 'porcelain800', 'ceramic'],
+    art: ['paper', 'paint', 'louver', 'grande', 'ceramic'],
+    light: ['flat4', 'flat', 'line', 'cove', 'coveWall'],
+    bathFix: ['standard', 'basic1', 'mid3', 'premium', 'prem5'],
+    midDoor: ['slim', 'slide', 'fluted', 'hidden', 'fullGlass'],
+    entryTile: ['porcelain', 'porcelain1200', 'terrazzo', 'stone', 'large800'],
+    doorHandle: ['domus-511ni', 'domus-511bk', 'domus-905ss', 'domus-711ni', 'domus-782ni'],
+    switchPlate: ['legrand-ateo-domestic-white', 'legrand-ateo-euro-white', 'jung-ls990-duro-white', 'jung-ls990-matt-white', 'jung-ls990-graphite']
+  };
+  var PICK_ALWAYS = { none: 1, keep: 1, same: 1, JPVC: 1 };
+  function trendKeys(cat) {
+    var keys = Object.keys(DATA[cat]);
+    // 안방·방1~3 벽지·바닥은 거실 벽지·바닥 목록을 그대로 따른다
+    var list = PICK_TREND[cat] || (/^(m|r\d)Wall$/.test(cat) ? PICK_TREND.wall : /^(m|r\d)Floor$/.test(cat) ? PICK_TREND.floor : /^(m|r\d)Light$/.test(cat) ? PICK_TREND.light : null);
+    if (!list) return keys;
+    return keys.filter(function (v) {
+      if (PICK_ALWAYS[v] || list.indexOf(v) >= 0) return true;
+      // 지금 골라 둔 값은 목록에서 빠졌더라도 보이게 둔다 (선택이 화면에서 사라지지 않게)
+      for (var k in state) if (state[k] === v && (k === cat || DATA[k] === DATA[cat])) return true;
+      return false;
+    });
+  }
+  window.miriTrendKeys = trendKeys;
   function gridHTML(cat) {
     var dense = /^prop_/.test(cat) ? ' propgrid' : '';
-    var keys = Object.keys(DATA[cat]);
+    var keys = trendKeys(cat);
     var common = [], order = [], groups = {};
     keys.forEach(function (v) {
       var b = brandOf(cat, v);
@@ -10042,7 +10076,11 @@
     if (!w || !h || !iw || !ih) return 1;
     var contain = Math.min(w / iw, h / ih);
     if (!contain) return 1;
-    return Math.max(1, w / (iw * contain), h / (ih * contain));
+    var fit = Math.max(1, w / (iw * contain), h / (ih * contain));
+    /* PC 화면은 판이 사진(16:9)보다 훨씬 세로로 길어 1.5배 넘게 확대되며 사진이 흐려졌다.
+       원본 해상도(1440px)를 넘겨 늘리지 않도록 PC에서는 1.2배까지만 키우고, 남는 위아래는 은은한 배경으로 둔다. */
+    if ((window.innerWidth || 0) >= 900) fit = Math.min(fit, 1.2);
+    return fit;
   }
   /* 기본 상태(와이드 OFF)의 판 높이 — CSS의 clamp와 같은 값 */
   function defaultFrameH() {
