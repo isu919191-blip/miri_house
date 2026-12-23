@@ -7,9 +7,15 @@
  *   GEMINI_API_KEY      필수. Google AI Studio 키
  *   GEMINI_IMAGE_MODEL  선택. 기본 gemini-2.5-flash-image — 나노바나나 3 모델 ID가 정해지면 여기만 바꾼다
  *
+ *   (선택) SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY 가 있으면 하루 사용 횟수를 서버에서도 센다 —
+ *   비로그인 3회(IP는 해시로만), 카카오 로그인 15회. 남용으로 비용이 새지 않게.
+ *
  * 개인정보: 사진은 메모리에서만 처리하고 저장·로그하지 않는다.
  */
 'use strict';
+const C = require('./_lib/common');
+const LIMIT_ANON = 3;
+const LIMIT_USER = 15;
 
 const MODEL = process.env.GEMINI_IMAGE_MODEL || 'gemini-2.5-flash-image';
 const MAX_B64 = 6 * 1024 * 1024; // base64 글자 수 기준 (약 4.5MB 이미지)
@@ -94,6 +100,15 @@ module.exports = async function handler(req, res) {
   const mode = body.mode === 'night' ? 'night' : 'swap';
   if (!okImage(body.image)) return bad(res, 400, 'IMAGE', '사진 형식을 읽지 못했습니다.');
   const ref = mode === 'swap' && okImage(body.ref) ? body.ref : null;
+
+  /* 하루 횟수 — 저장소가 없거나 잠깐 안 되면 막지 않는다(클라이언트 횟수 제한은 그대로) */
+  const user = C.getUser(req);
+  try {
+    const n = await C.bump(user ? 'u:' + user.id : C.ipKey(req));
+    if (n !== null && n > (user ? LIMIT_USER : LIMIT_ANON)) {
+      return bad(res, 429, 'LIMIT', user ? '오늘 만들 수 있는 시안을 모두 썼어요. 내일 다시 만들어 주세요.' : '오늘 무료 시안을 모두 썼어요. 카카오 로그인 후 더 만들 수 있어요.');
+    }
+  } catch (e) { /* 저장소 오류는 통과 */ }
 
   const parts = [{ text: buildPrompt(mode, String(body.concept || ''), String(body.space || ''), !!ref) },
     { inline_data: { mime_type: body.image.mime, data: body.image.data } }];
