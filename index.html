@@ -17848,7 +17848,7 @@
     root.scrollTop = 0;
   }
 
-  /* ── 사진 읽기: 긴 변 1600px JPEG로 줄인다 (HEIC는 브라우저가 못 읽으면 안내) ── */
+  /* ── 사진 읽기: 긴 변 2048px JPEG로 줄인다 (HEIC는 브라우저가 못 읽으면 안내) ── */
   function loadImage(src) {
     return new Promise(function (ok, no) {
       var im = new Image(); im.decoding = 'async';
@@ -17871,7 +17871,7 @@
     loadImage(u).then(function (im) {
       URL.revokeObjectURL(u);
       if (im.naturalWidth < 400 || im.naturalHeight < 300) { msg.textContent = '사진이 너무 작아요. 방 전체가 나온 큰 사진을 올려 주세요.'; msg.hidden = false; return; }
-      st.photo = toJpeg(im, 1600, 0.88);
+      st.photo = toJpeg(im, 2048, 0.9);
       st.after = '';
       var d = $('phDrop');
       d.innerHTML = '<img alt="올린 집 사진" src="' + st.photo.url + '"><span class="pd-chg">사진 바꾸기</span>';
@@ -18062,7 +18062,7 @@
     runUI(true);
     if (location.protocol === 'file:' && !window.MIRI_AI_ENDPOINT) { st.busy = false; showOffline('이 화면은 파일로 열려 있어 AI 서버에 연결할 수 없어요.'); return; }
     refPayload().then(function (ref) {
-      return post({ mode: 'swap', image: { mime: st.photo.mime, data: st.photo.data }, ref: ref, concept: st.concept, space: st.space, type: st.type }, token);
+      return post({ mode: 'swap', image: { mime: st.photo.mime, data: st.photo.data }, ref: ref, concept: st.concept, space: st.space, type: st.type, w: st.photo.w, h: st.photo.h }, token);
     }).then(function (x) {
       st.busy = false;
       if (x.status === 404 || x.status === 405 || x.j.error === 'NO_KEY' || x.j.error === 'NETWORK' || (!x.j.error && !x.j.image)) {
@@ -18099,7 +18099,7 @@
     var token = ++st.token; st.busy = true;
     var b = $('phNightGen'); b.disabled = true; b.textContent = '밤 조명 컷 만드는 중…';
     var p = st.after.match(/^data:([^;]+);base64,(.*)$/);
-    post({ mode: 'night', image: { mime: p ? p[1] : 'image/png', data: p ? p[2] : '' } }, token).then(function (x) {
+    post({ mode: 'night', image: { mime: p ? p[1] : 'image/png', data: p ? p[2] : '' }, w: st.photo.w, h: st.photo.h }, token).then(function (x) {
       st.busy = false;
       if (x.j.image) {
         nightCut = x.j.image; setNight(true);

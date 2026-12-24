@@ -5,7 +5,8 @@
  *
  * 환경 변수 (Vercel 프로젝트 설정 → Environment Variables, 저장소에 커밋 금지)
  *   GEMINI_API_KEY      필수. Google AI Studio 키
- *   GEMINI_IMAGE_MODEL  선택. 기본 gemini-2.5-flash-image — 나노바나나 3 모델 ID가 정해지면 여기만 바꾼다
+ *   GEMINI_IMAGE_MODEL  선택. 기본 gemini-3-pro-image(나노바나나 프로) — 싸게 쓰려면 gemini-2.5-flash-image
+ *   GEMINI_IMAGE_SIZE   선택. 1K | 2K | 4K (gemini-3 계열만). 기본 2K
  *
  *   (선택) SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY 가 있으면 하루 사용 횟수를 서버에서도 센다 —
  *   비로그인 3회(IP는 해시로만), 카카오 로그인 15회. 남용으로 비용이 새지 않게.
@@ -17,7 +18,17 @@ const C = require('./_lib/common');
 const LIMIT_ANON = 3;
 const LIMIT_USER = 15;
 
-const MODEL = process.env.GEMINI_IMAGE_MODEL || 'gemini-2.5-flash-image';
+const MODEL = process.env.GEMINI_IMAGE_MODEL || 'gemini-3-pro-image';
+const SIZE = /^(1K|2K|4K)$/.test(process.env.GEMINI_IMAGE_SIZE || '') ? process.env.GEMINI_IMAGE_SIZE : '2K';
+const SIZED = /^gemini-3/.test(MODEL);   // 해상도·비율 지정은 gemini-3 계열만 받는다
+const RATIOS = ['1:1', '2:3', '3:2', '3:4', '4:3', '4:5', '5:4', '9:16', '16:9', '21:9'];
+function ratioOf(w, h) {
+  if (!(w > 0 && h > 0)) return null;
+  const r = w / h;
+  let best = null, d = 9;
+  RATIOS.forEach(x => { const [a, b] = x.split(':').map(Number); const e = Math.abs(Math.log(r / (a / b))); if (e < d) { d = e; best = x; } });
+  return best;
+}
 const MAX_B64 = 6 * 1024 * 1024; // base64 글자 수 기준 (약 4.5MB 이미지)
 const TIMEOUT_MS = 55000;
 
@@ -123,7 +134,8 @@ module.exports = async function handler(req, res) {
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
       body: JSON.stringify({
         contents: [{ role: 'user', parts }],
-        generationConfig: { responseModalities: ['IMAGE'], temperature: 0.4, seed: 20261218 }
+        generationConfig: Object.assign({ responseModalities: ['IMAGE'], temperature: 0.4, seed: 20261218 },
+          SIZED ? { imageConfig: Object.assign({ imageSize: SIZE }, ratioOf(+body.w, +body.h) ? { aspectRatio: ratioOf(+body.w, +body.h) } : {}) } : {})
       }),
       signal: ctl.signal
     });
