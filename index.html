@@ -17771,7 +17771,7 @@
 
   var ENDPOINT = window.MIRI_AI_ENDPOINT || 'api/miri-render';
   var FREE_PER_DAY = 2;          // 비로그인 하루 생성 횟수
-  var USER_PER_DAY = 15;         // 카카오 로그인 하루 생성 횟수 (서버 api/miri-render 도 같은 값으로 센다)
+  var USER_PER_DAY = 5;          // 카카오 로그인 하루 생성 횟수 (서버 api/miri-render 도 같은 값으로 센다)
   function acct() { return window.MiriAccount || { ready: {}, user: null }; }
   function dayLimit() { return acct().user ? USER_PER_DAY : FREE_PER_DAY; }
   var SOFT_WAIT = 10;            // 이 초가 지나면 '표준 실사 먼저 보기'를 띄운다

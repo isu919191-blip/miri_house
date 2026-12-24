@@ -9,7 +9,7 @@
  *   GEMINI_IMAGE_SIZE   선택. 1K | 2K | 4K (gemini-3 계열만). 기본 2K
  *
  *   (선택) SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY 가 있으면 하루 사용 횟수를 서버에서도 센다 —
- *   비로그인 3회(IP는 해시로만), 카카오 로그인 15회. 남용으로 비용이 새지 않게.
+ *   비로그인 3회(IP는 해시로만), 카카오 로그인 5회 (상위 모델 2K 1장 약 190원). 남용으로 비용이 새지 않게.
  *
  * 개인정보: 사진은 메모리에서만 처리하고 저장·로그하지 않는다.
  */
@@ -17,7 +17,7 @@
 const C = require('./_lib/common');
 const IMG = require('./_lib/img');
 const LIMIT_ANON = 3;
-const LIMIT_USER = 15;
+const LIMIT_USER = 5;
 
 const MODEL = process.env.GEMINI_IMAGE_MODEL || 'gemini-3-pro-image';
 const SIZE = /^(1K|2K|4K)$/.test(process.env.GEMINI_IMAGE_SIZE || '') ? process.env.GEMINI_IMAGE_SIZE : '2K';
