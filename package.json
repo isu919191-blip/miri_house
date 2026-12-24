@@ -1,0 +1,9 @@
+{
+  "name": "mirihouse-web",
+  "private": true,
+  "description": "미리하우스 — 정적 화면(index.html) + Vercel 서버 함수(api/)",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "sharp": "0.33.5"
+  }
+}

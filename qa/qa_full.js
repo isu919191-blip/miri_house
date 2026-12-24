@@ -1,8 +1,8 @@
 // 미리하우스 전수 QA — 3뷰포트 × 컨셉5 × 평형5 × 전 공간 × 낮/밤 + 34평 전 자재 카드 + 주요 버튼
 const {chromium}=require('playwright');const crypto=require('crypto');const fs=require('fs');
-const OUT='/home/user/miri_house/qa/2026-12-18-full';
+const OUT=process.env.QA_OUT||'/home/user/miri_house/qa/2026-12-18-full';
 const VPS0=[['small-320',320,700],['mobile-402',402,874],['desktop-1280',1280,860]];
-const VPS=process.env.SWONLY?VPS0.filter(v=>v[1]<900):VPS0;
+const VPS=(process.env.SWONLY?VPS0.filter(v=>v[1]<900):VPS0).filter(v=>!process.env.VP||v[0]===process.env.VP);
 const CONCEPTS=['rental','japandi','hotel','white','value'];const TYPES=['p10','p20','p30','p40','p50'];
 const BANNED=['VAT 별도','부가세 별도','싸구려','50평+','+세금'];
 const num=s=>{if(!s)return NaN;s=s.replace(/[^0-9,\-]/g,'').replace(/,/g,'');return s===''?NaN:+s;};
@@ -90,7 +90,7 @@ for(const [vn,w,h] of VPS){
  await p.close();
 }
 await b.close();
-fs.writeFileSync(OUT+(process.env.SWONLY?'/report-swatch-mobile.json':'/report.json'),JSON.stringify(R,null,1));
+fs.writeFileSync(OUT+(process.env.SWONLY?'/report-swatch-mobile.json':'/report'+(process.env.VP?'-'+process.env.VP:'')+'.json'),JSON.stringify(R,null,1));
 const S=k=>Array.isArray(R[k])?R[k].length:'';
 console.log('clicks',R.clicks,'console',S('console'),'pageerror',S('pageerror'),'reqfail',S('reqfail'),'broken',S('broken'),'overflow',S('overflow'),'unresp',S('unresponsive'),'price',S('price'),'banned',S('banned'),'missing',S('missing'),'night',S('night'),'blocked',S('blocked'),'imgNoChange',S('imgchange'),'big',S('big'));
 })();

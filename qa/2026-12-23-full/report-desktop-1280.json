@@ -1,0 +1,32 @@
+{
+ "blocked": [],
+ "clicks": 754,
+ "console": [],
+ "pageerror": [],
+ "reqfail": [],
+ "broken": [],
+ "overflow": [],
+ "unresponsive": [],
+ "price": [],
+ "banned": [],
+ "missing": [
+  "desktop-1280 추가금 0원 (페이지엔 있음·견적 화면에 안 보임)",
+  "desktop-1280 실영수증 (페이지 전체에 없음)",
+  "desktop-1280 차액 100% 환불 (페이지 전체에 없음)",
+  "desktop-1280 무이자 할부 (페이지엔 있음·견적 화면에 안 보임)",
+  "desktop-1280 VAT 10% 포함 (페이지엔 있음·견적 화면에 안 보임)",
+  "desktop-1280 분위기 참고용 (페이지엔 있음·견적 화면에 안 보임)"
+ ],
+ "night": [],
+ "imgchange": [],
+ "big": [],
+ "rentalTabs": [
+  "p10:living,kitchen,bath",
+  "p20:living,kitchen,bath",
+  "p30:living,kitchen,bath",
+  "p40:living,kitchen,bath",
+  "p50:living,kitchen,bath"
+ ],
+ "cards": {},
+ "totals": {}
+}

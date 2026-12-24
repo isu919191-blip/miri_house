@@ -1,5 +1,6 @@
 {
   "functions": {
-    "api/miri-render.js": { "maxDuration": 60 }
+    "api/miri-render.js": { "maxDuration": 120 },
+    "api/upscale.js": { "maxDuration": 300 }
   }
 }
