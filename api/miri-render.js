@@ -148,6 +148,9 @@ module.exports = async function handler(req, res) {
   clearTimeout(timer);
 
   if (!r.ok) {
+    /* 결제 미연결·무료 한도 0 → '요청이 많다'가 아니라 'AI 연결 전'으로 정직하게 (화면은 표준 실사 비교로) */
+    const em = String((j.error && j.error.message) || '');
+    if (r.status === 429 && /quota|billing|limit: 0/i.test(em)) return bad(res, 503, 'NO_KEY', 'AI 변환 연결 전입니다 (구글 결제·한도 미설정).');
     const st = r.status === 429 ? 429 : 502;
     return bad(res, st, r.status === 429 ? 'BUSY' : 'UPSTREAM', r.status === 429 ? '지금 요청이 많습니다. 잠시 후 다시 시도해 주세요.' : 'AI 변환에 실패했습니다.');
   }
