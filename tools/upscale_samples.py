@@ -6,6 +6,8 @@
   · 키는 코드에 넣지 않는다 — 세션 네트워크 비밀(또는 GEMINI_API_KEY 환경변수)로만
 
 사용
+  UPSCALE_TOKEN=... python3 tools/upscale_samples.py --embed --remote https://mirihouse.vercel.app --pilot p10 --limit 5   # ★ 화면에 보이는 사본 시범
+  UPSCALE_TOKEN=... python3 tools/upscale_samples.py --embed --remote https://mirihouse.vercel.app --apply                  # ★ 전체 적용 (index.html 갱신)
   python3 tools/upscale_samples.py --pilot p10            # 18평(p10) 이름이 든 파일만, 원본은 그대로 두고 qa/<날짜>/upscale-pilot 에 전/후 저장
   python3 tools/upscale_samples.py --apply                # 1440px 미만 전부, images/ 에 덮어쓰기 (원본은 git 기록에 남는다)
   python3 tools/upscale_samples.py --apply --only a.webp b.webp
@@ -91,9 +93,9 @@ def call(im):
 REMOTE = None
 
 
-def call_remote(name):
+def call_remote(name, data=None):
     for attempt in range(3):
-        r = requests.post(REMOTE.rstrip('/') + '/api/upscale', json={'name': name},
+        r = requests.post(REMOTE.rstrip('/') + '/api/upscale', json=dict({'name': name}, **({'data': data} if data else {})),
                           headers={'x-upscale-token': os.environ.get('UPSCALE_TOKEN', '')}, timeout=320,
                           verify=CA if os.path.exists(CA) else True)
         j = r.json() if r.headers.get('content-type', '').startswith('application/json') else {}
@@ -131,16 +133,72 @@ def process(name, out_dir, apply):
     return info
 
 
+# ── 페이지에 넣어 둔 1440px 사본(window.MIRI_EMBED) 다듬기 — 화면에 실제로 보이는 건 이 사본이다 ──
+HTML = os.path.join(ROOT, 'index.html')
+EMBED_RE = r'"(images/[A-Za-z0-9_.-]+)":"data:image/(webp|png|jpeg);base64,([A-Za-z0-9+/=]+)"'
+
+
+def embed_items(html):
+    import re
+    i = html.find('window.MIRI_EMBED=')
+    j = html.find('};</script>', i)
+    return [(m.group(1), m.group(2), m.group(3)) for m in re.finditer(EMBED_RE, html[i:j])]
+
+
+def process_embed(key, b64, out_dir):
+    src = Image.open(io.BytesIO(base64.b64decode(b64))).convert('RGB')
+    w, h = src.size
+    gen = call_remote(os.path.basename(key), b64) if REMOTE else call(src)
+    res = gen.resize((w, h), Image.LANCZOS)              # 크기는 그대로(1440), 선명도만
+    s, c = struct_score(src, res), color_diff(src, res)
+    ok = s >= STRUCT_MIN and c <= COLOR_MAX
+    info = {'file': key, 'size': [w, h], 'struct': round(s, 3), 'color': round(c, 1), 'ok': ok}
+    if out_dir:
+        base = os.path.splitext(os.path.basename(key))[0]
+        src.save(os.path.join(out_dir, base + '__before.webp'), 'WEBP', quality=Q)
+        res.save(os.path.join(out_dir, base + '__after.webp'), 'WEBP', quality=Q)
+    buf = io.BytesIO(); res.save(buf, 'WEBP', quality=Q, method=6)
+    return info, base64.b64encode(buf.getvalue()).decode()
+
+
+def run_embed(a):
+    html = open(HTML, encoding='utf-8').read()
+    items = embed_items(html)
+    if a.only: items = [x for x in items if os.path.basename(x[0]) in a.only or x[0] in a.only]
+    if a.pilot: items = [x for x in items if a.pilot in x[0]]
+    if a.limit: items = items[:a.limit]
+    out = os.path.join(ROOT, 'qa', datetime.date.today().isoformat(), 'upscale-embed' + ('-pilot' if not a.apply else ''))
+    os.makedirs(out, exist_ok=True)
+    report, changed = [], 0
+    for i, (key, kind, b64) in enumerate(items, 1):
+        try:
+            info, nb64 = process_embed(key, b64, out)
+            if a.apply and info['ok']:
+                html = html.replace('"%s":"data:image/%s;base64,%s"' % (key, kind, b64), '"%s":"data:image/webp;base64,%s"' % (key, nb64), 1)
+                changed += 1
+        except Exception as e:
+            info = {'file': key, 'error': str(e)[:200], 'ok': False}
+        report.append(info)
+        print('%d/%d %s' % (i, len(items), json.dumps(info, ensure_ascii=False)), flush=True)
+        if a.apply and changed and changed % 10 == 0:
+            open(HTML, 'w', encoding='utf-8').write(html)     # 중간 저장 — 끊겨도 한 일은 남는다
+    if a.apply and changed: open(HTML, 'w', encoding='utf-8').write(html)
+    json.dump(report, open(os.path.join(out, 'report.json'), 'w'), ensure_ascii=False, indent=1)
+    print('ok', sum(1 for r in report if r.get('ok')), '/', len(report), 'changed', changed)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--pilot', help='파일 이름에 이 글자가 든 것만 시범 (원본 유지)')
     ap.add_argument('--apply', action='store_true')
     ap.add_argument('--only', nargs='*')
     ap.add_argument('--limit', type=int, default=0)
+    ap.add_argument('--embed', action='store_true', help='페이지 안 1440px 사본(화면에 보이는 것)을 다듬는다')
     ap.add_argument('--remote', help='배포 사이트 주소 — 그 서버의 /api/upscale 로 돌린다')
     a = ap.parse_args()
     global REMOTE
     REMOTE = a.remote
+    if a.embed: return run_embed(a)
     names = a.only or sorted(f for f in os.listdir(IMG) if f.lower().endswith(('.webp', '.png', '.jpg')))
     names = [n for n in names if max(Image.open(os.path.join(IMG, n)).size) < 1400]
     if a.pilot: names = [n for n in names if a.pilot in n]

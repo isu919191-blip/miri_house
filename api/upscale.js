@@ -1,6 +1,7 @@
 /* 미리하우스 — 샘플 시안 사진 고화질화 (관리용, 임시)
  *
- *   POST /api/upscale  { name: "entry-p10-slide-keep-porcelain.webp" }
+ *   POST /api/upscale  { name: "entry-p10-slide-keep-porcelain.webp", data?: "<base64>" }
+ *     data 를 주면 그 사진(페이지에 넣어 둔 1440px 사본)을, 없으면 사이트 images/<name> 파일을 다듬는다
  *   헤더 x-upscale-token: <UPSCALE_TOKEN>
  *   → { image: base64 WebP(1440px, 원본 비율), from:[w,h], to:[w,h] }
  *
@@ -45,14 +46,18 @@ module.exports = async function handler(req, res) {
   if (!IMG.ready()) return C.send(res, 500, { error: 'NO_SHARP' });
 
   let body;
-  try { body = await C.readBody(req, 4096); } catch (e) { return C.send(res, 400, { error: 'BODY' }); }
+  try { body = await C.readBody(req, 3 * 1024 * 1024); } catch (e) { return C.send(res, 400, { error: 'BODY' }); }
   const name = String(body.name || '');
   if (!/^[A-Za-z0-9._-]+\.(webp|png|jpg)$/.test(name)) return C.send(res, 400, { error: 'NAME' });
 
   try {
-    const sr = await fetch(C.origin(req) + '/images/' + encodeURIComponent(name));
-    if (!sr.ok) return C.send(res, 404, { error: 'NO_IMAGE' });
-    const src = Buffer.from(await sr.arrayBuffer());
+    let src;
+    if (typeof body.data === 'string' && /^[A-Za-z0-9+/=]+$/.test(body.data.slice(0, 200))) src = Buffer.from(body.data, 'base64');
+    else {
+      const sr = await fetch(C.origin(req) + '/images/' + encodeURIComponent(name));
+      if (!sr.ok) return C.send(res, 404, { error: 'NO_IMAGE' });
+      src = Buffer.from(await sr.arrayBuffer());
+    }
     const sz = await IMG.sizeOf(src);
     if (!sz) return C.send(res, 400, { error: 'IMAGE' });
     const png = await require('sharp')(src).png().toBuffer();
