@@ -17775,7 +17775,7 @@
   function acct() { return window.MiriAccount || { ready: {}, user: null }; }
   function dayLimit() { return acct().user ? USER_PER_DAY : FREE_PER_DAY; }
   var SOFT_WAIT = 10;            // 이 초가 지나면 '표준 실사 먼저 보기'를 띄운다
-  var HARD_WAIT = 60;            // 이 초가 지나면 끊고 다시 시도를 안내한다
+  var HARD_WAIT = 120;           // 이 초가 지나면 끊고 다시 시도를 안내한다 (상위 모델 2K)
 
   var TYPES = [['p10', '18평'], ['p20', '25평'], ['p30', '34평'], ['p40', '45평'], ['p50', '54평']];
   var SPACES = [['living', '거실'], ['kitchen', '주방'], ['bath', '욕실'], ['master', '안방'], ['room', '방'], ['entry', '현관']];
@@ -18056,7 +18056,7 @@
     if (usedToday() >= dayLimit()) { limitMsg($('phFormMsg')); return; }
     var token = ++st.token; st.busy = true; nightCut = ''; st.after = '';
     var c = conceptOf(st.concept);
-    showOut('시안을 만들고 있어요', typeName(st.type) + ' · ' + spaceName(st.space) + ' · ' + c.n + ' 컨셉 — 구조는 그대로, 마감만 바꿔요. 보통 10~30초 걸려요.');
+    showOut('시안을 만들고 있어요', typeName(st.type) + ' · ' + spaceName(st.space) + ' · ' + c.n + ' 컨셉 — 구조는 그대로, 마감만 바꿔요. 보통 20~60초 걸려요.');
     $('phKick').textContent = 'STEP 01 · AI 시안';
     stageBefore();
     runUI(true);

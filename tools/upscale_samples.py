@@ -9,6 +9,8 @@
   python3 tools/upscale_samples.py --pilot p10            # 18평(p10) 이름이 든 파일만, 원본은 그대로 두고 qa/<날짜>/upscale-pilot 에 전/후 저장
   python3 tools/upscale_samples.py --apply                # 1440px 미만 전부, images/ 에 덮어쓰기 (원본은 git 기록에 남는다)
   python3 tools/upscale_samples.py --apply --only a.webp b.webp
+  # 키를 이 기기에 두지 않고 배포 사이트(Vercel에 키 있음)로 돌릴 때 — UPSCALE_TOKEN 은 Vercel 에 넣은 값과 같게
+  UPSCALE_TOKEN=... python3 tools/upscale_samples.py --remote https://mirihouse.vercel.app --pilot p10 --limit 5
 """
 import argparse, base64, io, json, math, os, sys, time, datetime
 import numpy as np
@@ -86,12 +88,29 @@ def call(im):
     raise RuntimeError('busy')
 
 
+REMOTE = None
+
+
+def call_remote(name):
+    for attempt in range(3):
+        r = requests.post(REMOTE.rstrip('/') + '/api/upscale', json={'name': name},
+                          headers={'x-upscale-token': os.environ.get('UPSCALE_TOKEN', '')}, timeout=320,
+                          verify=CA if os.path.exists(CA) else True)
+        j = r.json() if r.headers.get('content-type', '').startswith('application/json') else {}
+        if r.status_code in (429, 502, 503, 504) and attempt < 2 and j.get('error') != 'EMPTY':
+            time.sleep(10 * (attempt + 1)); continue
+        if r.status_code != 200 or not j.get('image'):
+            raise RuntimeError('%s %s' % (r.status_code, json.dumps(j, ensure_ascii=False)[:200]))
+        return Image.open(io.BytesIO(base64.b64decode(j['image']))).convert('RGB')
+    raise RuntimeError('busy')
+
+
 def process(name, out_dir, apply):
     path = os.path.join(IMG, name)
     src = Image.open(path)
     has_alpha = src.mode in ('RGBA', 'LA')
     w, h = src.size
-    gen = call(src)
+    gen = call_remote(name) if REMOTE else call(src)
     tw = min(TARGET, max(gen.width, w)) if w >= h else round(min(TARGET, max(gen.height, h)) * w / h)
     th = round(tw * h / w)
     res = gen.resize((tw, th), Image.LANCZOS)          # 원본 비율에 정확히 맞춘다
@@ -118,7 +137,10 @@ def main():
     ap.add_argument('--apply', action='store_true')
     ap.add_argument('--only', nargs='*')
     ap.add_argument('--limit', type=int, default=0)
+    ap.add_argument('--remote', help='배포 사이트 주소 — 그 서버의 /api/upscale 로 돌린다')
     a = ap.parse_args()
+    global REMOTE
+    REMOTE = a.remote
     names = a.only or sorted(f for f in os.listdir(IMG) if f.lower().endswith(('.webp', '.png', '.jpg')))
     names = [n for n in names if max(Image.open(os.path.join(IMG, n)).size) < 1400]
     if a.pilot: names = [n for n in names if a.pilot in n]

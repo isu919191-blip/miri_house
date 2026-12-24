@@ -15,6 +15,7 @@
  */
 'use strict';
 const C = require('./_lib/common');
+const IMG = require('./_lib/img');
 const LIMIT_ANON = 3;
 const LIMIT_USER = 15;
 
@@ -30,7 +31,7 @@ function ratioOf(w, h) {
   return best;
 }
 const MAX_B64 = 6 * 1024 * 1024; // base64 글자 수 기준 (약 4.5MB 이미지)
-const TIMEOUT_MS = 55000;
+const TIMEOUT_MS = 110000;   // 상위 모델 2K는 30~60초 걸릴 수 있다
 
 const STRUCTURE_RULES = [
   'This is an interior renovation preview. Edit the FIRST image (the customer\'s real room photo).',
@@ -157,11 +158,13 @@ module.exports = async function handler(req, res) {
     const blocked = /SAFETY|PROHIBITED|BLOCK/i.test(cand.finishReason || '');
     return bad(res, blocked ? 422 : 502, blocked ? 'BLOCKED' : 'EMPTY', blocked ? '이 사진은 변환할 수 없습니다. 다른 사진으로 시도해 주세요.' : 'AI가 이미지를 만들지 못했습니다. 다시 시도해 주세요.');
   }
+  /* 2K 결과는 PNG 수 MB — WebP(긴 변 2048, q86)로 줄여 응답 한도 안에 넣는다 */
+  const small = await IMG.toWebp(img.data, 2048, 86);
   res.statusCode = 200;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store');
-  res.end(JSON.stringify({ image: 'data:' + (img.mimeType || img.mime_type || 'image/png') + ';base64,' + img.data, model: MODEL }));
+  res.end(JSON.stringify({ image: small ? 'data:image/webp;base64,' + small : 'data:' + (img.mimeType || img.mime_type || 'image/png') + ';base64,' + img.data, model: MODEL }));
 };
 
-module.exports.config = { maxDuration: 60 };
+module.exports.config = { maxDuration: 120 };
 module.exports.buildPrompt = buildPrompt;

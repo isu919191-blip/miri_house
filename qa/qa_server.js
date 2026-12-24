@@ -48,9 +48,9 @@ global.fetch=async(url,opt)=>{
 };
 if(MODE!=='nokey') process.env.GEMINI_API_KEY='test';
 if(KEYS==='all'){
-  Object.assign(process.env,{KAKAO_REST_KEY:'test-rest',SESSION_SECRET:'qa-secret-qa-secret-qa-secret-1234',JUSO_API_KEY:'test',BLD_API_KEY:'test',SUPABASE_URL:'https://qa.supabase.co',SUPABASE_SERVICE_ROLE_KEY:'test'});
+  Object.assign(process.env,{UPSCALE_TOKEN:'qa-upscale-token-123456',KAKAO_REST_KEY:'test-rest',SESSION_SECRET:'qa-secret-qa-secret-qa-secret-1234',JUSO_API_KEY:'test',BLD_API_KEY:'test',SUPABASE_URL:'https://qa.supabase.co',SUPABASE_SERVICE_ROLE_KEY:'test'});
 }
-const H={render:require(ROOT+'/api/miri-render.js'),auth:require(ROOT+'/api/auth/[a].js'),address:require(ROOT+'/api/address.js'),store:require(ROOT+'/api/store.js')};
+const H={render:require(ROOT+'/api/miri-render.js'),auth:require(ROOT+'/api/auth/[a].js'),address:require(ROOT+'/api/address.js'),store:require(ROOT+'/api/store.js'),upscale:require(ROOT+'/api/upscale.js')};
 const types={'.html':'text/html; charset=utf-8','.webp':'image/webp','.js':'text/javascript','.png':'image/png','.jpg':'image/jpeg'};
 http.createServer((req,res)=>{
   const u=new URL(req.url,'http://x'), q={}; u.searchParams.forEach((v,k)=>q[k]=v);
@@ -62,6 +62,7 @@ http.createServer((req,res)=>{
   if(u.pathname.startsWith('/api/auth/')){q.a=u.pathname.split('/')[3];return run(H.auth);}
   if(u.pathname==='/api/address') return run(H.address);
   if(u.pathname==='/api/store') return run(H.store);
+  if(u.pathname==='/api/upscale') return run(H.upscale);
   if(u.pathname==='/__prompt'){res.end(JSON.stringify({p:global.__lastPrompt,n:global.__nparts}));return;}
   if(u.pathname==='/__db'){res.end(JSON.stringify(DB));return;}
   // 카카오 동의 화면 흉내: 바로 callback 으로 돌려보낸다
